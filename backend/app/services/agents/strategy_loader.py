@@ -75,18 +75,6 @@ def load_strategy_group(
     )
 
 
-def load_non_imposter_clue_strategies(
-    technique: str | None = None,
-) -> tuple[dict[str, str], ...]:
-    return _without_technique(load_strategy_group("non_imposter", technique))
-
-
-def load_imposter_clue_strategies(
-    technique: str | None = None,
-) -> tuple[dict[str, str], ...]:
-    return _without_technique(load_strategy_group("imposter", technique))
-
-
 def assign_non_imposter_clue_strategy(technique: str | None = None) -> dict[str, str]:
     return random.choice(load_strategy_group("non_imposter", technique))
 
@@ -104,13 +92,6 @@ def _imposter_strategy_weights_for_previous_clues(previous_clue_count: int) -> d
     return IMPOSTER_STRATEGY_WEIGHTS_BY_PREVIOUS_CLUE_COUNT[
         max(0, min(previous_clue_count, 4))
     ]
-
-
-def _without_technique(strategies: tuple[dict[str, str], ...]) -> tuple[dict[str, str], ...]:
-    return tuple(
-        {"name": strategy["name"], "prompt": strategy["prompt"]}
-        for strategy in strategies
-    )
 
 
 def _weighted_strategy_choice(

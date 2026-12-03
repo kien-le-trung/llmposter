@@ -48,7 +48,7 @@ def make_state():
         imposter_player_id=agents[0].id, status="generating_clues", playing_order=ids,
         player_names_by_id={"human": "You", **{a.id: a.name for a in agents}},
         prompt_technique="few_shot", current_player_index=0, turns=[],
-        created_at=datetime.now(UTC), human_clue="circles earth",
+        created_at=datetime.now(UTC),
         discussion=chat.DiscussionState(),
     )
     state.completed_clues = {
@@ -335,7 +335,6 @@ def test_vote_persistence_failure_rolls_back_and_can_retry(client, monkeypatch):
     response = client.post(f"/rounds/{state.id}/vote", json={"agent_id": "agent_a"})
     assert response.status_code == 503
     assert state.status == "ready_to_vote"
-    assert state.voted_agent_id is None
     assert not state.discussion._voting
     assert rolled_back == [True]
     monkeypatch.setattr(FakeSession, "commit", original)

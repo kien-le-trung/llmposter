@@ -315,18 +315,16 @@ def test_agent_only_round_votes_without_human_placeholder(monkeypatch) -> None:
     assert body["round_winner"] == "players"
 
 
-def test_llm_votes_never_embed(monkeypatch):
-    async def fail_embed(*args, **kwargs):
-        raise AssertionError("Live voting must not embed clues")
-
-    monkeypatch.setattr(engine.InferenceClient, "embed", fail_embed)
+def test_fake_inference_supplies_agent_votes():
     client = build_test_client()
     response = client.post("/rounds", json={"include_human": False})
     round_id = response.json()["id"]
     game_state.ROUNDS[round_id].discussion.deadline = datetime.now(UTC) - timedelta(seconds=1)
     response = client.post(f"/rounds/{round_id}/vote", json={})
     assert response.status_code == 200
-    assert all(v["inference_mode"] == "fake" for v in response.json()["agent_votes"])
+    votes = response.json()["agent_votes"]
+    assert len(votes) == len(game_state.ROUNDS[round_id].playing_order)
+    assert all(v["inference_mode"] == "fake" for v in votes)
 
 
 def test_group_vote_decides_round_outcome(monkeypatch) -> None:

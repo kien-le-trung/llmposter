@@ -55,14 +55,9 @@ class Settings(BaseSettings):
         default="postgresql+psycopg://postgres:postgres@localhost:5432/llmposter",
         alias="DATABASE_URL",
     )
-    embedding_model_server_url: str | None = Field(
-        default="http://localhost:11434",
-        alias="EMBEDDING_MODEL_SERVER_URL",
-    )
     agent_config_source: str = Field(default="static", alias="AGENT_CONFIG_SOURCE")
     # Experiment-tunable settings.
     llm_config: LLMConfig = DEFAULT_LLM_CONFIG
-    embedding_model_name: str = Field(default="nomic-embed-text")
     inference_mode: str = Field(default="remote")
     discussion_duration_seconds: int = Field(default=120, ge=1, le=600)
     discussion_debounce_seconds: float = Field(default=0.5, gt=0, le=60)

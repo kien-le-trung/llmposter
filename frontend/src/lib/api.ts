@@ -10,19 +10,6 @@ function getApiBaseUrl() {
   return process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 }
 
-export type HealthResponse = {
-  status: string;
-  app: string;
-  environment: string;
-};
-
-export type Agent = {
-  id: string;
-  name: string;
-  role: string;
-  version: string;
-};
-
 export type AgentTurnResponse = {
   agent_id: string;
   agent_name: string;
@@ -114,14 +101,6 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   return response.json() as Promise<T>;
-}
-
-export function getHealth() {
-  return request<HealthResponse>("/health");
-}
-
-export function getAgents() {
-  return request<Agent[]>("/agents");
 }
 
 export function createRound(humanName: string) {

@@ -6,6 +6,7 @@ import {
   submitRoundClue, submitWordFeedback, voteRound,
 } from "@/lib/api";
 import { playerDisplayName } from "@/lib/player-names";
+import { DiscussionComposer } from "./discussion-composer";
 
 export function GameConsole() {
   const [humanName, setHumanName] = useState("");
@@ -352,15 +353,8 @@ export function GameConsole() {
                   {isSubmittingClue ? "Submitting..." : "Lock Clue"}
                 </button></div>
               </form>}
-              {discussionOpen && <form className="game-form" onSubmit={handleDiscussion}>
-                <label className="field"><span>Your comment</span>
-                  <textarea maxLength={500} value={commentDraft} disabled={discussionBusy}
-                    onChange={(event) => setCommentDraft(event.target.value)} placeholder="Ask a question or share a suspicion..." />
-                </label>
-                <div className="composer-actions"><span>{commentDraft.length}/500</span>
-                  <button type="submit" disabled={discussionBusy || !commentDraft.trim()}>{discussionBusy ? "Sending..." : "Send"}</button>
-                </div>
-              </form>}
+              {discussionOpen && <DiscussionComposer key={round.id} draft={commentDraft}
+                onChange={setCommentDraft} busy={discussionBusy} onSubmit={handleDiscussion} />}
               {!discussionOpen && commentDraft && <div className="unsent-draft"><strong>Unsent draft</strong><p>{commentDraft}</p></div>}
               {round.discussion.error && <p role="alert" className="error">{round.discussion.error}</p>}
             </div>

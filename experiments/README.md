@@ -16,6 +16,12 @@ and experiment runners.
 - `run_configs/voting_algo_configs/`: voting algorithm components.
 - `src/runners/`: experiment runner and config composition scripts.
 
+## Offline model training
+
+From the repository root, install the training dependencies with
+`python -m pip install -e "./backend[training]"`. Use `./backend[dev,training]`
+if you also need the experiment runner and MLflow dependencies.
+
 ## Runners
 
 Start the backend with a run config:

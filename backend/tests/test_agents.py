@@ -12,7 +12,7 @@ from app.services.agents.clue_agent import (
     build_instruction_clue_user_prompt,
 )
 from app.services.agents.strategy_loader import (
-    load_imposter_clue_strategies,
+    load_strategy_group,
 )
 from app.services.agents.inference import (
     AgentConfig,
@@ -105,7 +105,7 @@ def test_instruction_imposter_clue_prompt_can_include_strategy() -> None:
 
 
 def test_imposter_strategies_are_loaded_from_json() -> None:
-    strategies = load_imposter_clue_strategies()
+    strategies = load_strategy_group("imposter")
     strategy_names = {strategy["name"] for strategy in strategies}
 
     assert strategy_names == {

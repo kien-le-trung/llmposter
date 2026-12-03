@@ -140,7 +140,7 @@ async def _run_clue_generation(
         for agent in agents:
             if agent.id != state.imposter_player_id and agent.id not in existing_ids:
                 task = asyncio.create_task(
-                    generate_agent_clue(state, agent, [], settings, client=client)
+                    generate_agent_clue(state, agent, [], client=client)
                 )
                 tasks[task] = agent.id
 
@@ -165,7 +165,7 @@ async def _run_clue_generation(
                 for player_id in prerequisite_ids
             ]
             task = asyncio.create_task(
-                generate_agent_clue(state, imposter, preceding, settings, client=client)
+                generate_agent_clue(state, imposter, preceding, client=client)
             )
             tasks[task] = imposter.id
             imposter_task_started = True
@@ -207,7 +207,6 @@ async def generate_agent_clue(
     round_state: RoundState,
     agent: AgentConfig,
     previous_responses: list[AgentTurnResponse],
-    settings: Settings,
     *, client: InferenceClient,
 ) -> AgentTurnResponse:
     with latency.span("clue_graph", round_id=round_state.id, phase="clues",
@@ -435,7 +434,6 @@ async def submit_clue(
         agent_id=HUMAN_PLAYER_ID, agent_name=round_state.player_names_by_id[HUMAN_PLAYER_ID],
         agent_response=human_clue, inference_mode="human",
     )
-    round_state.human_clue = human_clue
     round_state.completed_clues[HUMAN_PLAYER_ID] = human_response
     db.add(ClueModel(
         id=str(uuid4()), round_id=round_id, player_id=HUMAN_PLAYER_ID,
@@ -513,7 +511,6 @@ async def vote(
         ))
         with latency.span("vote_persistence", round_id=round_id, phase="voting"):
             db.commit()
-        round_state.voted_agent_id = result.voted_agent_id
         round_state.status = "complete"
         latency.emit("round_complete", round_id=round_id, phase="voting")
         return result

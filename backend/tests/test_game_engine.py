@@ -78,7 +78,11 @@ def test_create_lookup_and_human_clue_schedule_without_fastapi(monkeypatch):
         assert result.status == "discussion"
         assert len(jobs) == 2
         assert jobs[1][0] is engine.continue_clue_generation
-        assert state.ROUNDS[result.id].human_clue == "orbiting object"
+        human_response = next(
+            response for response in result.turns[0].responses
+            if response.agent_id == state.HUMAN_PLAYER_ID
+        )
+        assert human_response.agent_response == "orbiting object"
         assert db.saved[0].clue == "orbiting object"
         assert db.commits == 1
     asyncio.run(run())
@@ -114,7 +118,7 @@ def test_imposter_waits_and_clues_reveal_in_order(monkeypatch):
         imposter_started = asyncio.Event()
         calls = []
 
-        async def generate(round_state, agent, preceding, config, client=None):
+        async def generate(round_state, agent, preceding, *, client):
             calls.append(agent.id)
             if agent.id == first:
                 await release_first.wait()
@@ -158,7 +162,7 @@ def test_generation_failure_cancels_pending_work_and_clears_guard(monkeypatch):
         pending_started = asyncio.Event()
         pending_cancelled = asyncio.Event()
 
-        async def generate(round_state, agent, preceding, config, client=None):
+        async def generate(round_state, agent, preceding, *, client):
             if agent.id == agents[0].id:
                 await pending_started.wait()
                 raise InferenceServiceError("failed")
@@ -243,7 +247,9 @@ def test_round_names_flow_through_prompts_clues_discussion_votes_and_persistence
             agent_id="human", agent_name="stale", agent_response="circles earth",
             inference_mode="human",
         )
-        clue = await engine.generate_agent_clue(current, agents[0], [previous], settings(), client=InferenceClient(settings()))
+        clue = await engine.generate_agent_clue(
+            current, agents[0], [previous], client=InferenceClient(settings()),
+        )
         assert "Riley: circles earth" in requests[0].prompt
         assert "stale" not in requests[0].prompt
         assert clue.agent_id == agents[0].id and clue.agent_name == names[agents[0].id]

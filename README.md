@@ -1,3 +1,5 @@
+ 
+
 # LLMposter
 
 Multi-agent LLM social deduction game with a Next.js frontend, FastAPI backend, PostgreSQL, and configured remote inference providers.
@@ -50,10 +52,9 @@ Start the live-editing environment:
 scripts\dev.cmd
 ```
 
-This migrates the Neon database configured in `backend/.env`, then opens separate
-backend and frontend dev-server windows with autoreload enabled. Local development
-writes to that database; use a separate Neon development branch for isolation
-from production.
+This opens separate backend and frontend dev-server windows with autoreload
+enabled. Local development writes to the Neon database configured in `backend/.env`.
+Use a separate Neon development branch for isolation from production.
 
 Rounds use a random backend-selected noun by default. For repeatable testing, set:
 
@@ -63,14 +64,16 @@ FIXED_SECRET_WORD=satellite
 FIXED_IMPOSTER_HINT=Space, signals, or orbit
 ```
 
-Run the backend locally (manual equivalent):
+Run the backend locally if you only need the API:
 
 ```powershell
 cd backend
 .\venv\Scripts\activate
-python -m alembic upgrade head
 python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
+
+Run `python -m alembic upgrade head` manually from the `backend` directory with
+the virtual environment active when the development database needs a migration.
 
 Run the frontend locally:
 

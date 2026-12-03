@@ -12,8 +12,6 @@ dependencies = [
     "psycopg[binary]>=3.2.0",
     "sqlalchemy>=2.0.0",
     "uvicorn[standard]>=0.30.0",
-    "joblib>=1.4.0",
-    "scikit-learn==1.7.2",
 ]
 
 [tool.setuptools.packages.find]
@@ -32,9 +30,14 @@ dev = [
     "wordfreq>=3.1.1",
     "wn>=0.11.0",
 ]
+training = [
+    "joblib>=1.4.0",
+    "scikit-learn==1.7.2",
+]
 notebooks = [
     "ipykernel>=6.29.0",
     "jupyterlab>=4.2.0",
+    "joblib>=1.4.0",
     "matplotlib>=3.9.0",
     "nbformat>=5.10.0",
     "numpy>=2.0.0",

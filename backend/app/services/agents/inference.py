@@ -2,7 +2,6 @@ import asyncio
 import json
 import random
 from dataclasses import dataclass
-from hashlib import sha256
 from typing import Any, Callable, TypeVar
 
 import httpx
@@ -44,12 +43,6 @@ class InferenceResult:
     inference_mode: str
 
 
-@dataclass(frozen=True)
-class EmbeddingResult:
-    embeddings: list[list[float]]
-    inference_mode: str
-
-
 class InferenceServiceError(Exception):
     """Raised when the model inference service cannot return a usable response."""
 
@@ -69,101 +62,6 @@ class InferenceClient:
         if self._http_client is None:
             raise InferenceServiceError("Remote inference requires an injected HTTP client")
         return self._http_client
-
-    async def embed(self, texts: list[str]) -> EmbeddingResult:
-        if self.settings.inference_mode == "fake":
-            return EmbeddingResult(
-                embeddings=[_fake_embedding(text) for text in texts],
-                inference_mode="fake",
-            )
-
-        api_key = self.settings.get_env_value("GEMINI_API_KEY")
-        if not api_key:
-            raise InferenceServiceError("GEMINI_API_KEY is not configured")
-
-        model_name = self.settings.embedding_model_name
-        model_server_url = self.settings.embedding_model_server_url
-        if not model_server_url:
-            raise InferenceServiceError("EMBEDDING_MODEL_SERVER_URL is not configured")
-
-        headers = {
-            "Content-Type": "application/json",
-            "x-goog-api-key": api_key,
-        }
-
-        payload = {
-            "requests": [
-                {
-                    "model": f"models/{model_name}",
-                    "taskType": "SEMANTIC_SIMILARITY",
-                    "outputDimensionality": 768,
-                    "content": {
-                        "parts": [
-                            {"text": text},
-                        ],
-                    },
-                }
-                for text in texts
-            ],
-        }
-
-        embedding_url = (
-            f"{model_server_url.rstrip('/')}/models/"
-            f"{model_name}:batchEmbedContents"
-        )
-
-        try:
-            client = self.require_transport()
-            with measure_stage(
-                "embedding_http",
-                {"model": self.settings.embedding_model_name, "count": str(len(texts))},
-            ):
-                response = await client.post(
-                    embedding_url,
-                    headers=headers,
-                    json=payload,
-                )
-            response.raise_for_status()
-            with measure_stage("embedding_response_parse"):
-                data = response.json()
-
-            embedding_objects = data.get("embeddings")
-            if not isinstance(embedding_objects, list):
-                raise ValueError("missing embeddings")
-
-            embeddings = []
-            for embedding_object in embedding_objects:
-                if not isinstance(embedding_object, dict):
-                    raise TypeError("unexpected embedding object")
-
-                values = embedding_object.get("values")
-                if not isinstance(values, list):
-                    raise ValueError("missing embedding values")
-
-                embeddings.append([float(value) for value in values])
-
-            if len(embeddings) != len(texts):
-                raise ValueError("wrong number of embeddings")
-
-            return EmbeddingResult(
-                embeddings=embeddings,
-                inference_mode="gemini",
-            )
-
-        except httpx.TimeoutException as exc:
-            raise InferenceServiceError("Embedding model request timed out") from exc
-        except httpx.RequestError as exc:
-            raise InferenceServiceError("Embedding model server is unavailable") from exc
-        except httpx.HTTPStatusError as exc:
-            response_text = exc.response.text.strip()
-            detail = f": {response_text}" if response_text else ""
-            raise InferenceServiceError(
-                f"Embedding model returned HTTP {exc.response.status_code}{detail}"
-            ) from exc
-        except ValueError as exc:
-            raise InferenceServiceError("Embedding model returned invalid JSON") from exc
-        except TypeError as exc:
-            raise InferenceServiceError("Embedding model returned an unexpected response") from exc
 
     async def generate(self, request: InferenceRequest) -> InferenceResult:
         if self.settings.inference_mode == "fake":
@@ -392,21 +290,6 @@ class InferenceClient:
     def _fake_generate(self, request: InferenceRequest) -> InferenceResult:
         if request.response_schema is not None:
             properties = request.response_schema.get("properties", {})
-            if "clues" in properties:
-                return InferenceResult(
-                    text=json.dumps(
-                        {
-                            "clues": {
-                                "Agent A": "fake clue",
-                                "Agent B": "fake clue",
-                                "Agent C": "fake clue",
-                                "Agent D": "fake clue",
-                            }
-                        }
-                    ),
-                    inference_mode="fake",
-                )
-
             if "clue" in properties:
                 return InferenceResult(
                     text=json.dumps({"clue": "fake clue"}),
@@ -421,22 +304,12 @@ class InferenceClient:
                     inference_mode="fake",
                 )
 
-            if "comment" in properties:
-                return InferenceResult(
-                    text='{"comment":"Could you explain how your clue fits?"}', inference_mode="fake",
-                )
             if "target_id" in properties:
                 context, _ = json.JSONDecoder().raw_decode(
                     request.prompt.split("GAME_CONTEXT:\n", 1)[1]
                 )
                 target = next(p["id"] for p in context["players"] if p["id"] != context["your_id"])
                 return InferenceResult(text=json.dumps({"target_id": target}), inference_mode="fake")
-
-            if "vote" in properties:
-                return InferenceResult(
-                    text=json.dumps({"vote": _choose_fake_vote(request.prompt)}),
-                    inference_mode="fake",
-                )
 
         return InferenceResult(
             text=(
@@ -499,29 +372,3 @@ def _extract_json_object(text: str) -> str:
         raise ValueError("No JSON object found")
 
     return stripped[start_index : end_index + 1]
-
-
-def _choose_fake_vote(prompt: str) -> str:
-    allowed_answers_marker = "Allowed answers:\n"
-    if allowed_answers_marker not in prompt:
-        return "You"
-
-    allowed_answers_block = prompt.split(allowed_answers_marker, 1)[1].split("\n\n", 1)[0]
-    allowed_answers = [
-        line.strip()
-        for line in allowed_answers_block.splitlines()
-        if line.strip()
-    ]
-    if "Agent A" in allowed_answers:
-        return "Agent A"
-
-    for allowed_answer in allowed_answers:
-        if allowed_answer != "You":
-            return allowed_answer
-
-    return allowed_answers[0] if allowed_answers else "You"
-
-
-def _fake_embedding(text: str) -> list[float]:
-    digest = sha256(text.strip().lower().encode("utf-8")).digest()
-    return [((byte / 255.0) * 2.0) - 1.0 for byte in digest[:16]]

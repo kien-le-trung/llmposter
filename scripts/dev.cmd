@@ -19,13 +19,6 @@ if not exist "%FRONTEND_DIR%\node_modules" (
   exit /b 1
 )
 
-echo Migrating the database configured in backend/.env...
-"%BACKEND_DIR%\venv\Scripts\python.exe" -m alembic -c "%BACKEND_DIR%\alembic.ini" upgrade head
-if errorlevel 1 (
-  echo Database migration failed. Check backend/.env DATABASE_URL and Neon connectivity.
-  exit /b 1
-)
-
 echo Starting backend dev server in a new window...
 start "LLMposter Backend" cmd /k "cd /d ""%BACKEND_DIR%"" && call venv\Scripts\activate.bat && python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000"
 

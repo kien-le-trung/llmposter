@@ -28,9 +28,3 @@ def get_db() -> Generator[Session]:
         yield db
     finally:
         db.close()
-
-
-def create_db_and_tables() -> None:
-    from app.db import models  # noqa: F401
-
-    Base.metadata.create_all(bind=engine)

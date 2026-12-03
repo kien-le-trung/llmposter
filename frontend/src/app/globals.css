@@ -580,6 +580,18 @@ textarea::placeholder { color: var(--muted); }
 .game-status:last-child { margin-bottom: 0; }
 .composer-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .composer-actions > span { color: var(--muted); font-size: .8rem; }
+.dictation-status:not([hidden]) { display: flex; align-items: center; gap: 8px; }
+.dictation-waveform { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); }
+.dictation-waveform > span {
+  --bar-height: .42;
+  background: currentColor;
+  border-radius: 2px;
+  height: 20px;
+  width: 3px;
+  transform: scaleY(calc(.15 + var(--mic-level, 0) * var(--bar-height)));
+}
+.dictation-waveform > span:is(:nth-child(2), :nth-child(4)) { --bar-height: .66; }
+.dictation-waveform > span:nth-child(3) { --bar-height: .85; }
 .unsent-draft { color: var(--muted); font-size: .9rem; }
 .unsent-draft p { white-space: pre-wrap; overflow-wrap: anywhere; }
 .round-panel .vote-panel { margin: 18px 0 0; }
@@ -625,4 +637,5 @@ textarea::placeholder { color: var(--muted); }
 }
 @media (prefers-reduced-motion: reduce) {
   .typing-dots > span { animation: none; opacity: .75; }
+  .dictation-waveform > span { transform: scaleY(var(--bar-height)); }
 }
