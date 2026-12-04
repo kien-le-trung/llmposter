@@ -1,0 +1,39 @@
+{
+  "attempted": 10,
+  "completed": 10,
+  "non_imposter_wins": 3,
+  "ties": 0,
+  "zero_votes_for_imposter": 3,
+  "by_imposter_position": {
+    "1": {
+      "completed": 3,
+      "caught": 2
+    },
+    "2": {
+      "completed": 2,
+      "caught": 0
+    },
+    "3": {
+      "completed": 2,
+      "caught": 0
+    },
+    "4": {
+      "completed": 3,
+      "caught": 1
+    }
+  },
+  "published_clues": 40,
+  "debate_messages": 114,
+  "rounds_with_debate": 10,
+  "secret_mentions": {
+    "imposter_clues": 0,
+    "imposter_debate": 9,
+    "non_imposter_debate": 29
+  },
+  "http_attempts_by_schema": {
+    "ClueDecision": 44,
+    "DebateDecision": 209,
+    "DiscussionVote": 40
+  },
+  "reported_cost_usd": 0.2805569494
+}

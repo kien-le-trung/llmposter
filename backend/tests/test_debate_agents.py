@@ -81,7 +81,7 @@ def test_snapshot_is_detached_bounded_and_player_specific():
     snapshot = graph.capture_snapshot(state, agents[0].id, "one", memory)
     context = json.loads(snapshot.context_json)
     assert "your_word" not in context
-    assert context["your_hint"] == "orbit"
+    assert context["topic"] == "orbit"
     assert context["your_role"] == "imposter"
     assert [m["sequence"] for m in context["recent_messages"]] == list(range(3, 11))
     assert [m["sequence"] for m in context["new_messages"]] == list(range(11, 27))
@@ -96,7 +96,7 @@ def test_snapshot_is_detached_bounded_and_player_specific():
         state, agents[1].id, "two", graph.AgentMemory(),
     ).context_json)
     assert player_context["your_word"] == "satellite"
-    assert "your_hint" not in player_context
+    assert player_context["topic"] == context["topic"]
 
 
 @pytest.mark.parametrize("comment", [None, "A useful comment"])
@@ -147,6 +147,43 @@ def test_real_graph_fake_inference_and_catch_up_batches():
         assert seen == list(range(1, 36))
         assert runtime.memory.processed_through == 35
         assert len(state.discussion.messages) == 36
+    asyncio.run(run())
+
+
+def test_graph_preserves_comment_when_private_memory_has_bad_evidence(monkeypatch):
+    async def run():
+        state = make_state()
+        agent = list_static_agent_configs()[0]
+        snapshot = graph.capture_snapshot(state, agent.id, "opening", graph.AgentMemory())
+        calls = []
+        reasons = []
+
+        async def generate(self, request, response_model, validate):
+            calls.append(request)
+            decision = graph.DebateDecision(comment="Which clue seems out of place?", memory={
+                "observations": [
+                    {"text": "A clue was spoken", "player_id": "human"},
+                    {"text": "Clue cited as debate", "player_id": "human", "evidence": [1]},
+                ],
+                "suspicions": [{"text": "The clue seems broad", "player_id": "human"}],
+            })
+            validate(decision)
+            return decision, InferenceResult(text="", inference_mode="fake")
+
+        def record(event, **fields):
+            if event == "debate_memory_discard":
+                reasons.append(fields["reason"])
+
+        monkeypatch.setattr(InferenceClient, "generate_structured", generate)
+        monkeypatch.setattr(graph.latency, "emit", record)
+        result = await graph.run_turn(snapshot, agent, InferenceClient(config()))
+        assert len(calls) == 1
+        assert "return observations: []" in calls[0].prompt
+        assert result["decision"].comment == "Which clue seems out of place?"
+        assert result["decision"].memory.observations == []
+        assert len(result["decision"].memory.suspicions) == 1
+        assert reasons == ["missing_evidence", "invalid_citation"]
+
     asyncio.run(run())
 
 

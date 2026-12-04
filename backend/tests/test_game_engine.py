@@ -60,8 +60,19 @@ def test_create_lookup_and_human_clue_schedule_without_fastapi(monkeypatch):
         monkeypatch.setattr(engine.random, "shuffle", lambda ids: None)
         monkeypatch.setattr(engine, "choice", lambda ids: "human")
         jobs = []
+        calls = []
         db = FakeSession()
         config = settings()
+
+        async def generate(round_state, agent, preceding, *, client, avoid_clues=(), **kwargs):
+            calls.append((agent.id, avoid_clues))
+            first_ai = round_state.playing_order[1]
+            clue = "orbiting object" if agent.id == first_ai and not avoid_clues else f"clue {agent.id}"
+            return schemas.AgentTurnResponse(
+                agent_id=agent.id, agent_name=agent.name, agent_response=clue, inference_mode="fake",
+            )
+
+        monkeypatch.setattr(engine, "generate_agent_clue", generate)
         response = await engine.create_round(
             None, config, db, schedule=lambda *args: jobs.append(args),
         )
@@ -71,11 +82,12 @@ def test_create_lookup_and_human_clue_schedule_without_fastapi(monkeypatch):
         assert jobs[0][1] == response.id
         await jobs[0][0](*jobs[0][1:])
         assert (await engine.get_round(response.id)).status == "awaiting_human_clue"
+        assert state.ROUNDS[response.id]._pending_clues
         result = await engine.submit_clue(
             response.id, schemas.SubmitClueRequest(clue="  orbiting object  "), db, config,
             schedule=lambda *args: jobs.append(args),
         )
-        assert result.status == "discussion"
+        assert result.status == "generating_clues"
         assert len(jobs) == 2
         assert jobs[1][0] is engine.continue_clue_generation
         human_response = next(
@@ -85,6 +97,13 @@ def test_create_lookup_and_human_clue_schedule_without_fastapi(monkeypatch):
         assert human_response.agent_response == "orbiting object"
         assert db.saved[0].clue == "orbiting object"
         assert db.commits == 1
+        await jobs[1][0](*jobs[1][1:])
+        assert (await engine.get_round(response.id)).status == "discussion"
+        assert not state.ROUNDS[response.id]._pending_clues
+        assert [avoid for _, avoid in calls if avoid] == [("orbiting object",)]
+        assert sorted(agent_id for agent_id, avoid in calls if not avoid) == sorted(
+            state.ROUNDS[response.id].playing_order[1:]
+        )
     asyncio.run(run())
 
 
@@ -113,6 +132,8 @@ def test_imposter_waits_and_clues_reveal_in_order(monkeypatch):
         agents = list_static_agent_configs()[:3]
         first, imposter, last = [a.id for a in agents]
         current = make_state([first, imposter, last], imposter)
+        db = FakeSession()
+        monkeypatch.setattr(engine, "SessionLocal", lambda: db)
         release_first = asyncio.Event()
         last_started = asyncio.Event()
         imposter_started = asyncio.Event()
@@ -130,7 +151,7 @@ def test_imposter_waits_and_clues_reveal_in_order(monkeypatch):
                 imposter_started.set()
             return schemas.AgentTurnResponse(
                 agent_id=agent.id, agent_name=agent.name,
-                agent_response="a clue", inference_mode="fake",
+                agent_response=f"clue from {agent.id}", inference_mode="fake",
             )
 
         monkeypatch.setattr(engine, "generate_agent_clue", generate)
@@ -149,6 +170,10 @@ def test_imposter_waits_and_clues_reveal_in_order(monkeypatch):
             assert sorted(calls) == sorted(current.playing_order)
             assert current.status == "discussion"
             assert current.id not in state.ACTIVE_GENERATION_ROUNDS
+            example, = [row for row in db.saved if isinstance(row, engine.ImposterClueExampleModel)]
+            assert example.round_id == current.id and example.hint == "orbit"
+            assert example.previous_clues == [f"clue from {first}"]
+            assert example.clue == f"clue from {imposter}" and not example.is_opening
         finally:
             task.cancel()
             await asyncio.gather(task, return_exceptions=True)
@@ -179,6 +204,56 @@ def test_generation_failure_cancels_pending_work_and_clears_guard(monkeypatch):
         assert pending_cancelled.is_set()
         assert current.status == "generation_failed"
         assert current.id not in state.ACTIVE_GENERATION_ROUNDS
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("replacement_succeeds", [True, False])
+def test_duplicate_retries_before_publication_and_unblocks_imposter(monkeypatch, caplog, replacement_succeeds):
+    async def run():
+        agents = list_static_agent_configs()[:3]
+        first, second, imposter = [a.id for a in agents]
+        current = make_state([first, second, imposter], imposter)
+        db = FakeSession()
+        monkeypatch.setattr(engine, "SessionLocal", lambda: db)
+        monkeypatch.setattr(engine.chat, "ensure_discussion_tasks", lambda *args, **kwargs: None)
+        second_generated = asyncio.Event()
+        retries = []
+
+        async def generate(round_state, agent, preceding, *, client, avoid_clues=(), **kwargs):
+            if agent.id == first:
+                await second_generated.wait()
+                assert db.saved == []
+                clue = "Big Ben"
+            elif agent.id == second:
+                second_generated.set()
+                clue = "big-ben"
+                if avoid_clues:
+                    retries.append(avoid_clues)
+                    assert [r.agent_id for r in current.turns[0].responses] == [first]
+                    if len(retries) == 1:
+                        raise InferenceServiceError("retry unavailable")
+                    if replacement_succeeds:
+                        clue = "clock tower"
+            else:
+                expected = [first, second] if replacement_succeeds else [first]
+                assert [r.agent_id for r in preceding] == expected
+                clue = "bell chime"
+            return schemas.AgentTurnResponse(
+                agent_id=agent.id, agent_name=agent.name, agent_response=clue, inference_mode="fake",
+            )
+
+        monkeypatch.setattr(engine, "generate_agent_clue", generate)
+        await asyncio.wait_for(engine.continue_clue_generation(current.id, agents, settings()), 2)
+        assert retries == [("Big Ben",)] * 2
+        assert current.status == "discussion"
+        expected_clues = ["Big Ben", "clock tower", "bell chime"] if replacement_succeeds else ["Big Ben", "bell chime"]
+        result = await engine.get_round(current.id)
+        assert [r.agent_response for r in result.turns[0].responses] == expected_clues
+        assert [row.clue for row in db.saved if isinstance(row, engine.ClueModel)] == expected_clues
+        assert [row.clue for row in db.saved if isinstance(row, engine.NonImposterClueExampleModel)] == expected_clues[:-1]
+        assert len(result.playing_order) == 3
+        assert ("Skipped duplicate clue" in caplog.text) is not replacement_succeeds
+
     asyncio.run(run())
 
 

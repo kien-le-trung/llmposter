@@ -47,6 +47,7 @@ experiments/voting_benchmarking/results/*.csv
 # Local database exports may contain research participant data and credentials-adjacent metadata.
 data/raw/
 data/processed/
+experiments/artifacts/human_clues/source/
 experiments/notebooks/human_vs_machine/results/
 experiments/voting_benchmarking/results/*.md
 experiments/voting_benchmarking/mlflow.db

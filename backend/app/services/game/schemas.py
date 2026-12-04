@@ -1,9 +1,10 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import AliasChoices, BaseModel, Field, field_validator
 
 from app.services.agents import discussion as chat
+from app.services.word_bank import normalize_topic
 
 
 class AgentTurnResponse(BaseModel):
@@ -30,6 +31,7 @@ class PlayerResponse(BaseModel):
 class RoundResponse(BaseModel):
     id: str
     visible_word: str | None
+    topic: str
     imposter_hint: str | None
     user_role: str
     prompt_technique: str
@@ -45,7 +47,10 @@ class RoundResponse(BaseModel):
 class CreateRoundRequest(BaseModel):
     human_name: str | None = Field(default=None, min_length=1, max_length=40)
     secret_word: str | None = Field(default=None, min_length=1, max_length=80)
-    imposter_hint: str | None = Field(default=None, min_length=1, max_length=160)
+    topic: str | None = Field(
+        default=None, min_length=1, max_length=160,
+        validation_alias=AliasChoices("topic", "imposter_hint"),
+    )
     prompt_technique: str | None = Field(default=None, min_length=1, max_length=80)
     include_human: bool = True
 
@@ -53,6 +58,11 @@ class CreateRoundRequest(BaseModel):
     @classmethod
     def trim_human_name(cls, value):
         return value.strip() if isinstance(value, str) else value
+
+    @field_validator("topic", mode="before")
+    @classmethod
+    def clean_topic(cls, value):
+        return normalize_topic(value) if isinstance(value, str) else value
 
 
 class VoteRequest(BaseModel):

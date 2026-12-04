@@ -1,0 +1,109 @@
+{
+  "model": "z-ai/glm-5.3",
+  "cases": [
+    {
+      "secret_word": "history",
+      "imposter_hint": "past",
+      "case_id": "12"
+    },
+    {
+      "secret_word": "london",
+      "imposter_hint": "capital",
+      "case_id": "24"
+    },
+    {
+      "secret_word": "idea",
+      "imposter_hint": "noesis",
+      "case_id": "13"
+    },
+    {
+      "secret_word": "money",
+      "imposter_hint": "standard",
+      "case_id": "1"
+    },
+    {
+      "secret_word": "video",
+      "imposter_hint": "telecom",
+      "case_id": "8"
+    },
+    {
+      "secret_word": "development",
+      "imposter_hint": "improvement",
+      "case_id": "16"
+    },
+    {
+      "secret_word": "data",
+      "imposter_hint": "information",
+      "case_id": "15"
+    },
+    {
+      "secret_word": "road",
+      "imposter_hint": "way",
+      "case_id": "28"
+    },
+    {
+      "secret_word": "food",
+      "imposter_hint": "matter",
+      "case_id": "9"
+    },
+    {
+      "secret_word": "street",
+      "imposter_hint": "thoroughfare",
+      "case_id": "22"
+    }
+  ],
+  "frozen_examples": null,
+  "agents": [
+    {
+      "id": "agent_a",
+      "name": "Agent A",
+      "role": "candidate",
+      "system_prompt": "You are a player in a word-based imposter game.",
+      "temperature": 0.3,
+      "top_p": 0.8,
+      "max_tokens": 24,
+      "version": "prompt-v3"
+    },
+    {
+      "id": "agent_b",
+      "name": "Agent B",
+      "role": "candidate",
+      "system_prompt": "You are a player in a word-based imposter game.",
+      "temperature": 0.3,
+      "top_p": 0.8,
+      "max_tokens": 24,
+      "version": "prompt-v3"
+    },
+    {
+      "id": "agent_c",
+      "name": "Agent C",
+      "role": "candidate",
+      "system_prompt": "You are a player in a word-based imposter game.",
+      "temperature": 0.3,
+      "top_p": 0.8,
+      "max_tokens": 24,
+      "version": "prompt-v3"
+    },
+    {
+      "id": "agent_d",
+      "name": "Agent D",
+      "role": "candidate",
+      "system_prompt": "You are a player in a word-based imposter game.",
+      "temperature": 0.3,
+      "top_p": 0.8,
+      "max_tokens": 24,
+      "version": "prompt-v3"
+    }
+  ],
+  "seed": 0,
+  "smoke_only": false,
+  "smoke_case": {
+    "secret_word": "moment",
+    "imposter_hint": "point",
+    "case_id": "27"
+  },
+  "conditions": [
+    "zero_shot",
+    "few_shot_human"
+  ]
+}

@@ -238,7 +238,7 @@ export function GameConsole() {
           <h2 id="help-title">How to play</h2>
           <p>One player is the imposter. Everyone else knows the same secret word.</p>
           <ol>
-            <li><strong>Read your briefing.</strong> You receive the secret word, or a hint if you are the imposter. Keep it private.</li>
+            <li><strong>Read your briefing.</strong> Everyone sees the topic. If you receive the secret word, keep it private.</li>
             <li><strong>Give a clue.</strong> On your turn, share a short clue of 2–5 words. Show you know the word without saying it outright. As the imposter, blend in.</li>
             <li><strong>Talk it out.</strong> During the timed debate, ask questions and share suspicions. You can send comments freely while the AI players discuss.</li>
             <li><strong>Cast your vote.</strong> When discussion ends, choose the player you suspect. Catch the imposter to win; as the imposter, avoid the group vote.</li>
@@ -271,8 +271,8 @@ export function GameConsole() {
         aria-labelledby="word-feedback-title" aria-describedby="word-feedback-question"
         aria-busy={feedbackSaving} onCancel={(event) => { if (feedbackSaving) event.preventDefault(); }}>
         <h2 id="word-feedback-title">Quick word feedback</h2>
-        <p>{round.user_role === "imposter" ? "Your hint" : "Your word"}: <strong>{round.visible_word ?? round.imposter_hint}</strong></p>
-        <p id="word-feedback-question">Is the {round.user_role === "imposter" ? "hint" : "word"} you were given a good word for The Chameleon?</p>
+        <p>{round.user_role === "imposter" ? "Topic" : "Your word"}: <strong>{round.visible_word ?? round.topic}</strong></p>
+        <p id="word-feedback-question">{round.user_role === "imposter" ? "Was this topic useful for the round?" : "Was this a good secret word for the round?"}</p>
         <div className="actions">
           <button type="button" disabled={feedbackSaving} onClick={() => handleWordFeedback("yes")}>Yes</button>
           <button type="button" className="secondary-button" disabled={feedbackSaving} onClick={() => handleWordFeedback("no")}>No</button>
@@ -307,8 +307,9 @@ export function GameConsole() {
         <section className="round-panel" aria-labelledby="round-heading">
           <div className="panel-heading"><p className="eyebrow">Round {round.id.slice(0, 8)}</p><h2 id="round-heading">Find the imposter</h2></div>
           <div className="round-brief">
-            <span>Your private briefing</span>
-            <strong>{round.user_role === "imposter" ? `You are the imposter. Hint: ${round.imposter_hint}` : `Your word: ${round.visible_word}`}</strong>
+            <span>Public topic</span>
+            <strong>{round.topic}</strong>
+            <span>{round.user_role === "imposter" ? "You are the imposter" : `Your secret word: ${round.visible_word}`}</span>
           </div>
           <section className="chat-panel" aria-labelledby="conversation-heading">
             <div className="chat-heading conversation-heading">

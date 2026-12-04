@@ -48,7 +48,7 @@ def build_test_settings(**overrides) -> Settings:
     settings.inference_mode = "fake"
     settings.word_selection_mode = "fixed"
     settings.fixed_secret_word = "satellite"
-    settings.fixed_imposter_hint = "orbit"
+    settings.fixed_topic = "Space and astronomy"
     settings.clue_prompt_technique = "few_shot"
     for name, value in overrides.items():
         setattr(settings, name, value)
@@ -77,7 +77,7 @@ def test_create_round_rejects_invalid_human_name(name):
 
 
 def test_entered_name_reaches_round_roster_and_clue(monkeypatch):
-    monkeypatch.setattr(engine.random, "sample", lambda pool, count: list(pool))
+    monkeypatch.setattr(engine.random, "sample", lambda pool, k: list(pool)[:k])
     monkeypatch.setattr(engine.random, "shuffle", lambda order: None)
     monkeypatch.setattr(engine, "choice", lambda ids: "human")
     client = build_test_client()
@@ -108,7 +108,7 @@ def test_create_round_selects_random_word_when_enabled(monkeypatch) -> None:
     assert response.status_code == 201
     body = response.json()
     assert game_state.ROUNDS[body["id"]].secret_word == "forest"
-    assert game_state.ROUNDS[body["id"]].imposter_hint == "Trees"
+    assert game_state.ROUNDS[body["id"]].topic == "Trees and shade"
 
 
 def test_create_round_payload_word_overrides_random_mode(monkeypatch) -> None:
@@ -125,7 +125,7 @@ def test_create_round_payload_word_overrides_random_mode(monkeypatch) -> None:
     assert response.status_code == 201
     body = response.json()
     assert game_state.ROUNDS[body["id"]].secret_word == "satellite"
-    assert game_state.ROUNDS[body["id"]].imposter_hint == "Space"
+    assert game_state.ROUNDS[body["id"]].topic == "Space and signals"
 
 
 def test_create_round_hides_word_when_human_is_imposter(monkeypatch) -> None:
@@ -143,7 +143,7 @@ def test_create_round_hides_word_when_human_is_imposter(monkeypatch) -> None:
     body = response.json()
     assert body["user_role"] == "imposter"
     assert body["visible_word"] is None
-    assert body["imposter_hint"] == "Space"
+    assert body["topic"] == body["imposter_hint"] == "Space and signals"
 
 
 def test_create_round_reveals_word_when_human_is_player(monkeypatch) -> None:
@@ -160,6 +160,26 @@ def test_create_round_reveals_word_when_human_is_player(monkeypatch) -> None:
     assert body["user_role"] == "player"
     assert body["visible_word"] == "satellite"
     assert body["imposter_hint"] is None
+    assert body["topic"] == "Space and astronomy"
+
+
+def test_create_round_prefers_topic_and_keeps_the_whole_phrase():
+    response = build_test_client().post("/rounds", json={
+        "secret_word": "untested custom word",
+        "topic": "  A   broad theme  ",
+        "imposter_hint": "old hint",
+    })
+    assert response.status_code == 201
+    assert response.json()["topic"] == "A broad theme"
+
+
+def test_custom_word_uses_corpus_topic_or_requires_one():
+    client = build_test_client()
+    response = client.post("/rounds", json={"secret_word": "street"})
+    assert response.status_code == 201
+    assert response.json()["topic"] == "Urban infrastructure"
+    assert client.post("/rounds", json={"secret_word": "absent custom word"}).status_code == 422
+    assert client.post("/rounds", json={"secret_word": "street", "topic": "Street map"}).status_code == 422
 
 
 def test_create_round_rejects_unknown_prompt_technique() -> None:
@@ -185,7 +205,7 @@ def test_prompt_technique_override_is_stored_and_reused_after_human_clue(
         return {"name": "Recorded", "prompt": "Write a recorded clue.\n"}
 
     async def record_prompt(self, request):
-        return InferenceResult(text='{"clue":"clue"}', inference_mode="fake")
+        return InferenceResult(text=f'{{"clue":"clue {request.agent.id}"}}', inference_mode="fake")
 
     monkeypatch.setattr(clue_agent, "assign_non_imposter_clue_strategy", record_non_imposter_strategy)
     monkeypatch.setattr(engine.InferenceClient, "generate", record_prompt)

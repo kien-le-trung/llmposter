@@ -1,13 +1,19 @@
 from __future__ import annotations
 
 import json
+import logging
 import random
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from app.core.config import HumanClueExample
+
 STRATEGIES_PATH = Path(__file__).resolve().parents[2] / "prompts" / "strategies.json"
+HUMAN_CLUES_PATH = STRATEGIES_PATH.with_name("human_clues_by_strategy.json")
 PROMPT_TECHNIQUES = ("zero_shot", "few_shot", "reasoning_guided", "meta")
 DEFAULT_PROMPT_TECHNIQUE = "few_shot"
+logger = logging.getLogger(__name__)
 
 IMPOSTER_STRATEGY_WEIGHTS_BY_PREVIOUS_CLUE_COUNT: dict[int, dict[str, int]] = {
     0: {
@@ -77,6 +83,26 @@ def load_strategy_group(
 
 def assign_non_imposter_clue_strategy(technique: str | None = None) -> dict[str, str]:
     return random.choice(load_strategy_group("non_imposter", technique))
+
+
+@lru_cache(maxsize=1)
+def _load_classified_human_clues() -> dict[str, tuple[HumanClueExample, ...]]:
+    groups = json.loads(HUMAN_CLUES_PATH.read_text(encoding="utf-8"))
+    return {
+        strategy: tuple(HumanClueExample.model_validate(row) for row in rows)
+        for strategy, rows in groups.items()
+    }
+
+
+def sample_human_clues(strategy: str, secret_word: str) -> list[HumanClueExample]:
+    word = secret_word.casefold()
+    eligible = [
+        example for example in _load_classified_human_clues().get(strategy, ())
+        if word not in (example.target.casefold(), example.clue.casefold())
+    ]
+    if len(eligible) < 3:
+        logger.warning("Strategy %r has only %d eligible human clue examples.", strategy, len(eligible))
+    return random.sample(eligible, k=min(3, len(eligible)))
 
 
 def assign_imposter_clue_strategy(

@@ -142,11 +142,11 @@ def test_context_allowlist_for_both_roles():
     state = make_state()
     imposter = json.loads(chat.player_context(state, "agent_a"))
     ordinary = json.loads(chat.player_context(state, "agent_b"))
-    assert imposter["your_hint"] == "orbit"
+    assert imposter["topic"] == "orbit"
     assert "satellite" not in json.dumps(imposter)
     assert "your_word" not in imposter
     assert ordinary["your_word"] == "satellite"
-    assert "orbit" not in json.dumps(ordinary)
+    assert ordinary["topic"] == imposter["topic"]
     for context in [imposter, ordinary]:
         assert "imposter_player_id" not in context
         assert "completed_clues" not in context

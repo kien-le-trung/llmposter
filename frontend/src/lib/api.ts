@@ -48,7 +48,7 @@ export type Discussion = {
 export type Round = {
   id: string;
   visible_word: string | null;
-  imposter_hint: string | null;
+  topic: string;
   user_role: "player" | "imposter";
   status: string;
   playing_order: RoundPlayer[];

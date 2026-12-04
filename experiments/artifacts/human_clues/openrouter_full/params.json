@@ -1,0 +1,809 @@
+{
+  "model": "google/gemma-4-26b-a4b-it:free",
+  "cases": [
+    {
+      "secret_word": "family",
+      "imposter_hint": "organization",
+      "case_id": "0"
+    },
+    {
+      "secret_word": "money",
+      "imposter_hint": "standard",
+      "case_id": "1"
+    },
+    {
+      "secret_word": "music",
+      "imposter_hint": "sound",
+      "case_id": "2"
+    },
+    {
+      "secret_word": "country",
+      "imposter_hint": "territory",
+      "case_id": "3"
+    },
+    {
+      "secret_word": "car",
+      "imposter_hint": "vehicle",
+      "case_id": "4"
+    },
+    {
+      "secret_word": "story",
+      "imposter_hint": "message",
+      "case_id": "5"
+    },
+    {
+      "secret_word": "health",
+      "imposter_hint": "welfare",
+      "case_id": "6"
+    },
+    {
+      "secret_word": "news",
+      "imposter_hint": "information",
+      "case_id": "7"
+    },
+    {
+      "secret_word": "video",
+      "imposter_hint": "telecom",
+      "case_id": "8"
+    },
+    {
+      "secret_word": "food",
+      "imposter_hint": "matter",
+      "case_id": "9"
+    },
+    {
+      "secret_word": "office",
+      "imposter_hint": "establishment",
+      "case_id": "10"
+    },
+    {
+      "secret_word": "problem",
+      "imposter_hint": "difficulty",
+      "case_id": "11"
+    },
+    {
+      "secret_word": "history",
+      "imposter_hint": "past",
+      "case_id": "12"
+    },
+    {
+      "secret_word": "idea",
+      "imposter_hint": "noesis",
+      "case_id": "13"
+    },
+    {
+      "secret_word": "series",
+      "imposter_hint": "order",
+      "case_id": "14"
+    },
+    {
+      "secret_word": "data",
+      "imposter_hint": "information",
+      "case_id": "15"
+    },
+    {
+      "secret_word": "development",
+      "imposter_hint": "improvement",
+      "case_id": "16"
+    },
+    {
+      "secret_word": "child",
+      "imposter_hint": "juvenile",
+      "case_id": "17"
+    },
+    {
+      "secret_word": "fun",
+      "imposter_hint": "recreation",
+      "case_id": "18"
+    },
+    {
+      "secret_word": "media",
+      "imposter_hint": "instrumentation",
+      "case_id": "19"
+    },
+    {
+      "secret_word": "art",
+      "imposter_hint": "creation",
+      "case_id": "20"
+    },
+    {
+      "secret_word": "education",
+      "imposter_hint": "noesis",
+      "case_id": "21"
+    },
+    {
+      "secret_word": "street",
+      "imposter_hint": "thoroughfare",
+      "case_id": "22"
+    },
+    {
+      "secret_word": "college",
+      "imposter_hint": "body",
+      "case_id": "23"
+    },
+    {
+      "secret_word": "london",
+      "imposter_hint": "capital",
+      "case_id": "24"
+    },
+    {
+      "secret_word": "song",
+      "imposter_hint": "piece",
+      "case_id": "25"
+    },
+    {
+      "secret_word": "month",
+      "imposter_hint": "amount",
+      "case_id": "26"
+    },
+    {
+      "secret_word": "moment",
+      "imposter_hint": "point",
+      "case_id": "27"
+    },
+    {
+      "secret_word": "road",
+      "imposter_hint": "way",
+      "case_id": "28"
+    },
+    {
+      "secret_word": "department",
+      "imposter_hint": "division",
+      "case_id": "29"
+    }
+  ],
+  "frozen_examples": {
+    "source": "https://github.com/SALT-NLP/codenames",
+    "source_sha256": {
+      "target_rationales": "3dfcc326c1be0b17a93b6aac77221dc25472c931182523fe1a36a74822b07968",
+      "correct_guesses": "3e359d6753e9b7bae1494d533caf6340f3bbf7467b0182a50a85c2a75ab74a03"
+    },
+    "embedding_model": "gemini-embedding-001",
+    "examples_by_word": {
+      "family": [
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8508523422555399
+        },
+        {
+          "target": "sub",
+          "clue": "railway",
+          "rationale": "railway is a type of sub",
+          "similarity": 0.8470522818090895
+        },
+        {
+          "target": "trip",
+          "clue": "stumble",
+          "rationale": "stumble is the same as trip",
+          "similarity": 0.8468646826895602
+        }
+      ],
+      "money": [
+        {
+          "target": "millionaire",
+          "clue": "welathy",
+          "rationale": "millionaire is a wealthy person",
+          "similarity": 0.8887542135265167
+        },
+        {
+          "target": "capital",
+          "clue": "state",
+          "rationale": "state has a capital",
+          "similarity": 0.8589926896733284
+        },
+        {
+          "target": "stock",
+          "clue": "investment",
+          "rationale": "stock can be an investment",
+          "similarity": 0.8543673564473662
+        }
+      ],
+      "music": [
+        {
+          "target": "sound",
+          "clue": "hear",
+          "rationale": "hear sound",
+          "similarity": 0.9275952886703523
+        },
+        {
+          "target": "play",
+          "clue": "song",
+          "rationale": "song to play is a favorite",
+          "similarity": 0.8968540384632046
+        },
+        {
+          "target": "opera",
+          "clue": "theater",
+          "rationale": "opera has a theater environment",
+          "similarity": 0.8833444049977026
+        }
+      ],
+      "country": [
+        {
+          "target": "field",
+          "clue": "football",
+          "rationale": "football is a type of field",
+          "similarity": 0.8659102340577348
+        },
+        {
+          "target": "embassy",
+          "clue": "ministry",
+          "rationale": "ministry is the same as embassy",
+          "similarity": 0.857267806435874
+        },
+        {
+          "target": "state",
+          "clue": "florida",
+          "rationale": "florida is a state",
+          "similarity": 0.8547816119182191
+        }
+      ],
+      "car": [
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8544569713553817
+        },
+        {
+          "target": "crash",
+          "clue": "mixer",
+          "rationale": "mixer is used to crash stone",
+          "similarity": 0.8484915263148229
+        },
+        {
+          "target": "trip",
+          "clue": "stumble",
+          "rationale": "stumble is the same as trip",
+          "similarity": 0.8454013773035818
+        }
+      ],
+      "story": [
+        {
+          "target": "plot",
+          "clue": "map",
+          "rationale": "map plots an area",
+          "similarity": 0.9028264496153685
+        },
+        {
+          "target": "novel",
+          "clue": "book",
+          "rationale": "book is a novel",
+          "similarity": 0.8903459780884209
+        },
+        {
+          "target": "comic",
+          "clue": "funny",
+          "rationale": "comic is funny",
+          "similarity": 0.8744604284524702
+        }
+      ],
+      "health": [
+        {
+          "target": "disease",
+          "clue": "virus",
+          "rationale": "virus is a type of disease",
+          "similarity": 0.8978616670268628
+        },
+        {
+          "target": "well",
+          "clue": "timmy",
+          "rationale": "timmy is associated with a well",
+          "similarity": 0.8892786451500105
+        },
+        {
+          "target": "life",
+          "clue": "living",
+          "rationale": "living describes life",
+          "similarity": 0.8582652160788915
+        }
+      ],
+      "news": [
+        {
+          "target": "press",
+          "clue": "squeeze",
+          "rationale": "squeeze is the same as press",
+          "similarity": 0.8592320451939648
+        },
+        {
+          "target": "novel",
+          "clue": "book",
+          "rationale": "book is a novel",
+          "similarity": 0.8520874477823372
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8361462332159936
+        }
+      ],
+      "video": [
+        {
+          "target": "figure",
+          "clue": "skating",
+          "rationale": "figure skating is a type of skating",
+          "similarity": 0.8607760067175563
+        },
+        {
+          "target": "sound",
+          "clue": "hear",
+          "rationale": "hear sound",
+          "similarity": 0.8512066171267274
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8477061845865932
+        }
+      ],
+      "food": [
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8637887159761576
+        },
+        {
+          "target": "sub",
+          "clue": "railway",
+          "rationale": "railway is a type of sub",
+          "similarity": 0.8488426089599753
+        },
+        {
+          "target": "plot",
+          "clue": "map",
+          "rationale": "map plots an area",
+          "similarity": 0.8430119432780651
+        }
+      ],
+      "office": [
+        {
+          "target": "embassy",
+          "clue": "ministry",
+          "rationale": "ministry is the same as embassy",
+          "similarity": 0.8577617448377227
+        },
+        {
+          "target": "agent",
+          "clue": "secret",
+          "rationale": "secret agent is a kind of spy",
+          "similarity": 0.8543706526843957
+        },
+        {
+          "target": "space",
+          "clue": "universe",
+          "rationale": "universe is a kind of space",
+          "similarity": 0.849984902088289
+        }
+      ],
+      "problem": [
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8649264297017611
+        },
+        {
+          "target": "disease",
+          "clue": "virus",
+          "rationale": "virus is a type of disease",
+          "similarity": 0.8612228272891647
+        },
+        {
+          "target": "sub",
+          "clue": "railway",
+          "rationale": "railway is a type of sub",
+          "similarity": 0.8469410203890975
+        }
+      ],
+      "history": [
+        {
+          "target": "time",
+          "clue": "clock",
+          "rationale": "clock measures time",
+          "similarity": 0.8476053412058319
+        },
+        {
+          "target": "novel",
+          "clue": "book",
+          "rationale": "book is a novel",
+          "similarity": 0.845530600386746
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.843339219023113
+        }
+      ],
+      "idea": [
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8744368333974474
+        },
+        {
+          "target": "figure",
+          "clue": "skating",
+          "rationale": "figure skating is a type of skating",
+          "similarity": 0.8708308761532829
+        },
+        {
+          "target": "novel",
+          "clue": "book",
+          "rationale": "book is a novel",
+          "similarity": 0.86600723519374
+        }
+      ],
+      "series": [
+        {
+          "target": "plot",
+          "clue": "map",
+          "rationale": "map plots an area",
+          "similarity": 0.870045226129687
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8613780118636162
+        },
+        {
+          "target": "sub",
+          "clue": "railway",
+          "rationale": "railway is a type of sub",
+          "similarity": 0.8602405072580614
+        }
+      ],
+      "data": [
+        {
+          "target": "code",
+          "clue": "password",
+          "rationale": "password is a kind of code",
+          "similarity": 0.8627853682507428
+        },
+        {
+          "target": "figure",
+          "clue": "skating",
+          "rationale": "figure skating is a type of skating",
+          "similarity": 0.8599500659340109
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.853796051779894
+        }
+      ],
+      "development": [
+        {
+          "target": "change",
+          "clue": "coins",
+          "rationale": "coins are a type of change",
+          "similarity": 0.8596372779341889
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8565232920174044
+        },
+        {
+          "target": "code",
+          "clue": "password",
+          "rationale": "password is a kind of code",
+          "similarity": 0.8564205310338594
+        }
+      ],
+      "child": [
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.856894797444402
+        },
+        {
+          "target": "sub",
+          "clue": "railway",
+          "rationale": "railway is a type of sub",
+          "similarity": 0.8484412172116814
+        },
+        {
+          "target": "figure",
+          "clue": "skating",
+          "rationale": "figure skating is a type of skating",
+          "similarity": 0.8419373713266439
+        }
+      ],
+      "fun": [
+        {
+          "target": "play",
+          "clue": "song",
+          "rationale": "song to play is a favorite",
+          "similarity": 0.9036788356217343
+        },
+        {
+          "target": "comic",
+          "clue": "funny",
+          "rationale": "comic is funny",
+          "similarity": 0.8909476634598194
+        },
+        {
+          "target": "sound",
+          "clue": "hear",
+          "rationale": "hear sound",
+          "similarity": 0.8630174430155294
+        }
+      ],
+      "media": [
+        {
+          "target": "press",
+          "clue": "squeeze",
+          "rationale": "squeeze is the same as press",
+          "similarity": 0.8815456943946826
+        },
+        {
+          "target": "play",
+          "clue": "song",
+          "rationale": "song to play is a favorite",
+          "similarity": 0.8600079305732168
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.857448699245527
+        }
+      ],
+      "art": [
+        {
+          "target": "figure",
+          "clue": "skating",
+          "rationale": "figure skating is a type of skating",
+          "similarity": 0.8742679338999975
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8723090315831072
+        },
+        {
+          "target": "comic",
+          "clue": "funny",
+          "rationale": "comic is funny",
+          "similarity": 0.8618772241127596
+        }
+      ],
+      "education": [
+        {
+          "target": "degree",
+          "clue": "bachelor's",
+          "rationale": "bachelor's degree is a kind of degree",
+          "similarity": 0.8842149465290282
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8502503603335148
+        },
+        {
+          "target": "scientist",
+          "clue": "invention",
+          "rationale": "scientist makes invention",
+          "similarity": 0.843208052137361
+        }
+      ],
+      "street": [
+        {
+          "target": "field",
+          "clue": "football",
+          "rationale": "football is a type of field",
+          "similarity": 0.8369078502236752
+        },
+        {
+          "target": "day",
+          "clue": "weekend",
+          "rationale": "weekend is a type of day",
+          "similarity": 0.8358477730030618
+        },
+        {
+          "target": "light",
+          "clue": "bright",
+          "rationale": "bright light",
+          "similarity": 0.8337213508146447
+        }
+      ],
+      "college": [
+        {
+          "target": "degree",
+          "clue": "bachelor's",
+          "rationale": "bachelor's degree is a kind of degree",
+          "similarity": 0.8866568468580157
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8440259580286715
+        },
+        {
+          "target": "club",
+          "clue": "party",
+          "rationale": "party starts at a club",
+          "similarity": 0.8398104633303956
+        }
+      ],
+      "london": [
+        {
+          "target": "capital",
+          "clue": "state",
+          "rationale": "state has a capital",
+          "similarity": 0.8428799609628277
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8240009330760062
+        },
+        {
+          "target": "sub",
+          "clue": "railway",
+          "rationale": "railway is a type of sub",
+          "similarity": 0.8191277252403366
+        }
+      ],
+      "song": [
+        {
+          "target": "sound",
+          "clue": "hear",
+          "rationale": "hear sound",
+          "similarity": 0.9025474793380173
+        },
+        {
+          "target": "play",
+          "clue": "song",
+          "rationale": "song to play is a favorite",
+          "similarity": 0.881166010970203
+        },
+        {
+          "target": "opera",
+          "clue": "theater",
+          "rationale": "opera has a theater environment",
+          "similarity": 0.8709917804902372
+        }
+      ],
+      "month": [
+        {
+          "target": "march",
+          "clue": "season",
+          "rationale": "march is a season",
+          "similarity": 0.8857476573636581
+        },
+        {
+          "target": "time",
+          "clue": "clock",
+          "rationale": "clock measures time",
+          "similarity": 0.8673943371561221
+        },
+        {
+          "target": "date",
+          "clue": "today",
+          "rationale": "today is a date",
+          "similarity": 0.8525148371338274
+        }
+      ],
+      "moment": [
+        {
+          "target": "time",
+          "clue": "clock",
+          "rationale": "clock measures time",
+          "similarity": 0.8911852642120648
+        },
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8831027806917975
+        },
+        {
+          "target": "point",
+          "clue": "spot",
+          "rationale": "spot is the same as point",
+          "similarity": 0.8703578818313
+        }
+      ],
+      "road": [
+        {
+          "target": "trip",
+          "clue": "stumble",
+          "rationale": "stumble is the same as trip",
+          "similarity": 0.8579133712610619
+        },
+        {
+          "target": "field",
+          "clue": "football",
+          "rationale": "football is a type of field",
+          "similarity": 0.8445831043309071
+        },
+        {
+          "target": "row",
+          "clue": "arrange",
+          "rationale": "arrange in a row",
+          "similarity": 0.8416715467455155
+        }
+      ],
+      "department": [
+        {
+          "target": "part",
+          "clue": "portion",
+          "rationale": "portion is the same as part",
+          "similarity": 0.8759626785004972
+        },
+        {
+          "target": "agent",
+          "clue": "secret",
+          "rationale": "secret agent is a kind of spy",
+          "similarity": 0.8485308762277595
+        },
+        {
+          "target": "sub",
+          "clue": "railway",
+          "rationale": "railway is a type of sub",
+          "similarity": 0.8471829509061554
+        }
+      ]
+    }
+  },
+  "agents": [
+    {
+      "id": "agent_a",
+      "name": "Agent A",
+      "role": "candidate",
+      "system_prompt": "You are a player in a word-based imposter game.",
+      "temperature": 0.3,
+      "top_p": 0.8,
+      "max_tokens": 24,
+      "version": "prompt-v3"
+    },
+    {
+      "id": "agent_b",
+      "name": "Agent B",
+      "role": "candidate",
+      "system_prompt": "You are a player in a word-based imposter game.",
+      "temperature": 0.3,
+      "top_p": 0.8,
+      "max_tokens": 24,
+      "version": "prompt-v3"
+    },
+    {
+      "id": "agent_c",
+      "name": "Agent C",
+      "role": "candidate",
+      "system_prompt": "You are a player in a word-based imposter game.",
+      "temperature": 0.3,
+      "top_p": 0.8,
+      "max_tokens": 24,
+      "version": "prompt-v3"
+    },
+    {
+      "id": "agent_d",
+      "name": "Agent D",
+      "role": "candidate",
+      "system_prompt": "You are a player in a word-based imposter game.",
+      "temperature": 0.3,
+      "top_p": 0.8,
+      "max_tokens": 24,
+      "version": "prompt-v3"
+    }
+  ],
+  "seed": 0,
+  "smoke_only": false
+}

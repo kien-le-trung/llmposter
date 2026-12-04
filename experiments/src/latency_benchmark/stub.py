@@ -9,6 +9,8 @@ from fastapi.responses import JSONResponse
 
 
 def decision(prompt: str) -> dict:
+    if "Guess the secret word from the public hint and clues." in prompt:
+        return {"guess": "fixture guess"}
     schema, _ = json.JSONDecoder().raw_decode(prompt.split("JSON schema:\n", 1)[1])
     properties = schema.get("properties", {})
     if "clue" in properties:
@@ -32,6 +34,10 @@ def create_app(delay: float | None = None, scenario: str | None = None):
     @app.get("/health")
     def health():
         return {"status": "ok", "peak": app.state.peak}
+
+    @app.get("/v1/models")
+    def models():
+        return {"data": [{"id": "latency-stub"}]}
 
     @app.post("/v1/chat/completions")
     async def chat(request: Request):

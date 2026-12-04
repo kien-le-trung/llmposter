@@ -28,13 +28,15 @@ def config_for(connection):
     return config
 
 
-@pytest.mark.parametrize("existing", ["empty", "baseline", "current"])
+@pytest.mark.parametrize("existing", [
+    "empty", "baseline", "current", "0003_word_feedback", "0004_imposter_clue_examples",
+])
 def test_upgrade_preserves_data_and_matches_models(existing):
     engine = create_engine("sqlite:///:memory:")
     with engine.begin() as connection:
         if existing != "empty":
             tables = [AgentConfigModel.__table__, ClueModel.__table__, VoteModel.__table__]
-            if existing == "current":
+            if existing in ("current", "0003_word_feedback", "0004_imposter_clue_examples"):
                 tables.append(DiscussionMessageModel.__table__)
             Base.metadata.create_all(connection, tables=tables)
             connection.execute(
@@ -48,10 +50,13 @@ def test_upgrade_preserves_data_and_matches_models(existing):
                 )
             )
         config = config_for(connection)
+        if existing.startswith("000"):
+            command.upgrade(config, existing)
         command.upgrade(config, "head")
         command.upgrade(config, "head")
         assert (
-            connection.scalar(text("SELECT version_num FROM alembic_version")) == "0003_word_feedback"
+            connection.scalar(text("SELECT version_num FROM alembic_version"))
+            == "0005_non_imposter_clue_examples"
         )
         assert compare_metadata(MigrationContext.configure(connection), Base.metadata) == []
         if existing != "empty":

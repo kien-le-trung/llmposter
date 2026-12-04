@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, Float, Integer, String, Text, UniqueConstraint, func
+from sqlalchemy import JSON, Boolean, CheckConstraint, DateTime, Float, Integer, String, Text, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.session import Base
@@ -43,6 +43,29 @@ class ClueModel(Base):
     inference_mode: Mapped[str | None] = mapped_column(String(64))
     sequence: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class ImposterClueExampleModel(Base):
+    __tablename__ = "imposter_clue_examples"
+
+    round_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    hint: Mapped[str] = mapped_column(Text, nullable=False)
+    previous_clues: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    clue: Mapped[str] = mapped_column(Text, nullable=False)
+    is_opening: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    embedding: Mapped[list[float] | None] = mapped_column(JSON(none_as_null=True))
+    embedding_model: Mapped[str | None] = mapped_column(String(120))
+
+
+class NonImposterClueExampleModel(Base):
+    __tablename__ = "non_imposter_clue_examples"
+
+    round_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    player_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    secret_word: Mapped[str] = mapped_column(Text, nullable=False)
+    clue: Mapped[str] = mapped_column(Text, nullable=False)
+    embedding: Mapped[list[float] | None] = mapped_column(JSON(none_as_null=True))
+    embedding_model: Mapped[str | None] = mapped_column(String(120))
 
 
 class VoteModel(Base):

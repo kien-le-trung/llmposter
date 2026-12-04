@@ -1,0 +1,12 @@
+Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.
+{"your_id": "agent_d", "your_name": "Sofia", "players": [{"id": "agent_d", "name": "Sofia"}, {"id": "agent_a", "name": "Jamie"}, {"id": "agent_c", "name": "Oscar"}, {"id": "agent_b", "name": "Leo"}]}
+You are the imposter. You do not know the secret word.
+Hint: organization
+Previous clues: none
+Write a broad but meaningful clue that fits the hint and previous clues without overcommitting to one exact word. Examples: phone + screen glow, pocket buzz -> daily technology; forest + pine shade, muddy trail -> natural place; coffee + morning cup, bitter smell -> warm drink.Constraints:
+- Return JSON with exactly this shape: {"clue":"your clue"}
+
+
+Return valid JSON only. Do not include markdown or explanation.
+JSON schema:
+{"properties":{"clue":{"minLength":1,"title":"Clue","type":"string"}},"required":["clue"],"title":"ClueDecision","type":"object"}

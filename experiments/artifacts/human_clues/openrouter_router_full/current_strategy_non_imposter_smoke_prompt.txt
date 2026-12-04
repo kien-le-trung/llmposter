@@ -1,0 +1,12 @@
+Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.
+{"your_id": "agent_a", "your_name": "Jamie", "players": [{"id": "agent_d", "name": "Sofia"}, {"id": "agent_a", "name": "Jamie"}, {"id": "agent_c", "name": "Oscar"}, {"id": "agent_b", "name": "Leo"}]}
+Write a phrase naming a specific instance, person, brand, place, or example strongly associated with the secret word. Examples: social media -> Mark Zuckerberg; online marketplace -> Jeff Bezos; electric car -> Elon Musk.Word: family
+Previous clues: none
+Output requirements:
+- Do not use the word itself.
+- Return JSON with exactly this shape: {"clue":"your phrase"}
+
+
+Return valid JSON only. Do not include markdown or explanation.
+JSON schema:
+{"properties":{"clue":{"minLength":1,"title":"Clue","type":"string"}},"required":["clue"],"title":"ClueDecision","type":"object"}

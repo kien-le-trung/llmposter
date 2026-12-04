@@ -1,5 +1,6 @@
 import asyncio
 import json
+import math
 import random
 from dataclasses import dataclass
 from typing import Any, Callable, TypeVar
@@ -16,6 +17,7 @@ StructuredModel = TypeVar("StructuredModel", bound=BaseModel)
 
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 DEFAULT_MAX_ATTEMPTS = 3
+EMBEDDING_DIMENSIONS = 768
 
 
 @dataclass(frozen=True)
@@ -62,6 +64,40 @@ class InferenceClient:
         if self._http_client is None:
             raise InferenceServiceError("Remote inference requires an injected HTTP client")
         return self._http_client
+
+    async def embed(self, texts: list[str]) -> list[list[float]]:
+        key = self.settings.gemini_api_key
+        api_key = key.get_secret_value() if key is not None else ""
+        if not api_key:
+            raise InferenceServiceError("GEMINI_API_KEY is not configured")
+        model = f"models/{self.settings.embedding_model_name}"
+        url = f"{self.settings.embedding_model_server_url.rstrip('/')}/{model}:batchEmbedContents"
+        payload = {"requests": [
+            {
+                "model": model,
+                "taskType": "SEMANTIC_SIMILARITY",
+                "outputDimensionality": EMBEDDING_DIMENSIONS,
+                "content": {"parts": [{"text": text}]},
+            }
+            for text in texts
+        ]}
+        try:
+            response = await self.require_transport().post(
+                url, headers={"x-goog-api-key": api_key}, json=payload,
+            )
+            response.raise_for_status()
+            vectors = [[float(value) for value in item["values"]]
+                       for item in response.json()["embeddings"]]
+            if len(vectors) != len(texts) or any(
+                len(vector) != EMBEDDING_DIMENSIONS
+                or not all(math.isfinite(value) for value in vector)
+                or not any(vector)
+                for vector in vectors
+            ):
+                raise ValueError("Invalid embedding vectors")
+            return vectors
+        except (httpx.HTTPError, KeyError, TypeError, ValueError, OverflowError) as exc:
+            raise InferenceServiceError("Embedding request failed") from exc
 
     async def generate(self, request: InferenceRequest) -> InferenceResult:
         if self.settings.inference_mode == "fake":
@@ -269,18 +305,25 @@ class InferenceClient:
                         last_error = str(exc)
                         continue
 
+                validation_reason = "invalid_json"
                 try:
                     with measure_stage("schema_validation", {"attempt": str(attempt + 1)}), latency.span(
                         "schema_validation", structured_attempt=attempt + 1,
                     ):
                         json_text = _extract_json_object(result.text)
+                        validation_reason = "schema_validation"
                         structured_response = response_model.model_validate_json(json_text)
+                        validation_reason = "domain_validation"
                         if validate is not None:
                             validate(structured_response)
                     return structured_response, result
                 except (ValueError, ValidationError) as exc:
+                    if isinstance(exc, ValidationError) and any(
+                        error["type"] == "json_invalid" for error in exc.errors(include_input=False)
+                    ):
+                        validation_reason = "invalid_json"
                     latency.emit("validation_retry", structured_attempt=attempt + 1,
-                                 reason="schema_or_domain_validation")
+                                 reason=validation_reason)
                     last_error = str(exc)
 
         raise InferenceServiceError(

@@ -1,0 +1,14 @@
+{
+  "1": {
+    "a": "current_strategy",
+    "b": "human_examples"
+  },
+  "2": {
+    "a": "current_strategy",
+    "b": "human_examples"
+  },
+  "3": {
+    "a": "human_examples",
+    "b": "current_strategy"
+  }
+}

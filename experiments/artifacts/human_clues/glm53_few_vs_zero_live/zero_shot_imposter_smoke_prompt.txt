@@ -1,0 +1,17 @@
+Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.
+{"your_id": "agent_a", "your_name": "Nina", "players": [{"id": "agent_c", "name": "Luca"}, {"id": "agent_b", "name": "Ethan"}, {"id": "agent_d", "name": "Zoe"}, {"id": "agent_a", "name": "Nina"}]}
+You are the imposter. You do not know the secret word.
+Hint: point
+Previous clues:
+Luca: perfect timing
+Ethan: decisive instant
+Zoe: eternity
+Guess the likely secret word from the hint and previous clues, then give a normal clue for that guess. Examples: social + followers count, photo likes -> square photos; marketplace + shipping box, online cart -> doorstep package; wizard + magic school, lightning scar -> wand lesson.
+Constraints:
+- Write a fresh clue of 1 to 3 words.
+- Return JSON with exactly this shape: {"clue":"your clue"}
+
+
+Return valid JSON only. Do not include markdown or explanation.
+JSON schema:
+{"properties":{"clue":{"minLength":1,"title":"Clue","type":"string"}},"required":["clue"],"title":"ClueDecision","type":"object"}

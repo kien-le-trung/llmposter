@@ -104,8 +104,17 @@ async def _build_agent_votes(state, agents, settings, *, http_client=None):
 
             decision, result = await client.generate_structured(InferenceRequest(
                 agent=discussion_agent(agent),
-                prompt=("Discussion has ended. Vote for another participant using the clues and "
-                        "public discussion. If you are the imposter, try to avoid being eliminated. "
+                prompt=("Discussion has ended. Vote for one other participant. "
+                        "If your role is player, compare the other players' original clues against "
+                        "your_word and check whether their explanations consistently support those clues. "
+                        "A clue that fits the public topic could come from either role. A subtle clue "
+                        "can still be strong if it has a specific connection to your word. Use the "
+                        "speaking order and message sequence to distinguish clues and explanations "
+                        "given before an answer was mentioned from later agreement. Naming or repeating "
+                        "an answer after it became public is not evidence that a player knew it. "
+                        "Vote for the player with the weakest evidence that they knew the word when "
+                        "they gave their clue. If your role is imposter, vote for a plausible alternative "
+                        "suspect to avoid being eliminated. "
                         "Return only target_id. GAME_CONTEXT:\n" + player_context(state, agent.id)),
             ), DiscussionVote, validate=validate)
             return AgentVoteResponse(

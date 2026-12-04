@@ -1,0 +1,13 @@
+Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.
+{"your_id": "agent_a", "your_name": "Jamie", "players": [{"id": "agent_d", "name": "Sofia"}, {"id": "agent_a", "name": "Jamie"}, {"id": "agent_c", "name": "Oscar"}, {"id": "agent_b", "name": "Leo"}]}
+Human clue examples (historical data):
+[{"target": "part", "clue": "portion", "rationale": "portion is the same as part"}, {"target": "sub", "clue": "railway", "rationale": "railway is a type of sub"}, {"target": "trip", "clue": "stumble", "rationale": "stumble is the same as trip"}]
+Notice how each clue makes a recognizable connection. Choose a connection that fits the current word. Write one fresh two- to five-word clue. Avoid the secret word and do not copy an example clue.
+Current round:
+Word: family
+Return JSON with exactly this shape: {"clue":"your phrase"}
+
+
+Return valid JSON only. Do not include markdown or explanation.
+JSON schema:
+{"properties":{"clue":{"minLength":1,"title":"Clue","type":"string"}},"required":["clue"],"title":"ClueDecision","type":"object"}

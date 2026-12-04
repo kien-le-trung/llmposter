@@ -1,0 +1,58 @@
+{
+  "model": "z-ai/glm-5.3",
+  "discussion_seconds": 20,
+  "seed": 53,
+  "cases": [
+    {
+      "word": "london",
+      "topic": "Geography",
+      "imposter_position": 1
+    },
+    {
+      "word": "data",
+      "topic": "Computing",
+      "imposter_position": 2
+    },
+    {
+      "word": "street",
+      "topic": "Urban infrastructure",
+      "imposter_position": 3
+    },
+    {
+      "word": "music",
+      "topic": "Art and culture",
+      "imposter_position": 3
+    },
+    {
+      "word": "development",
+      "topic": "Business and work",
+      "imposter_position": 1
+    },
+    {
+      "word": "apple",
+      "topic": "Food and drink",
+      "imposter_position": 2
+    },
+    {
+      "word": "baseball",
+      "topic": "Sport and competition",
+      "imposter_position": 1
+    },
+    {
+      "word": "cancer",
+      "topic": "Health and medicine",
+      "imposter_position": 4
+    },
+    {
+      "word": "mountain",
+      "topic": "Natural landscapes",
+      "imposter_position": 4
+    },
+    {
+      "word": "aircraft",
+      "topic": "Travel and mobility",
+      "imposter_position": 4
+    }
+  ],
+  "request_cap_per_round": 60
+}

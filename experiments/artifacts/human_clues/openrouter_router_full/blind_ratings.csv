@@ -1,0 +1,4 @@
+pair_id,secret_word,clue_a,clue_b,naturalness_a_b_tie,a_recognizable_yes_no,b_recognizable_yes_no
+1,office,domestic versus commercial,desk job,,,
+2,office,cubicle farm,place of work,,,
+3,office,place of work,swivel chair squeak,,,

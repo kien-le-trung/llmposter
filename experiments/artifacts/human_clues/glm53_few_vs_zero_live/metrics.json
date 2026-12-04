@@ -1,0 +1,47 @@
+{
+  "zero_shot": {
+    "completed": 9,
+    "failed": 1,
+    "imposter_caught": 0,
+    "guesses_scored": 9,
+    "guess_failures": 0,
+    "secret_guessed": 6,
+    "secret_guess_rate": 0.6666666666666666,
+    "clue_count": 36,
+    "invalid_clues": 0,
+    "missing_clues": 0,
+    "duplicate_clues": 8,
+    "clue_only_non_imposter_win_rate": 0.0
+  },
+  "few_shot_human": {
+    "completed": 10,
+    "failed": 0,
+    "imposter_caught": 2,
+    "guesses_scored": 10,
+    "guess_failures": 0,
+    "secret_guessed": 6,
+    "secret_guess_rate": 0.6,
+    "clue_count": 40,
+    "invalid_clues": 0,
+    "missing_clues": 0,
+    "duplicate_clues": 7,
+    "clue_only_non_imposter_win_rate": 0.2
+  },
+  "matched_comparison": {
+    "completed_pairs": 9,
+    "pairs_excluded_for_game_failure": 1,
+    "in_progress_pairs": 0,
+    "win_rates": {
+      "zero_shot": 0.0,
+      "few_shot_human": 0.2222222222222222
+    },
+    "few_shot_minus_zero_shot_win_rate": 0.2222222222222222
+  },
+  "quota": {
+    "http_attempts": 197,
+    "request_cap": 330,
+    "last_daily_allowance": null,
+    "reported_cost_usd": 0.052613186299999996,
+    "attempts_with_reported_cost": 194
+  }
+}

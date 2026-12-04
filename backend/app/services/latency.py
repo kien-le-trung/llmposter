@@ -20,7 +20,7 @@ round_id phase agent_id turn_id request_id structured_attempt attempt message_id
 model response_model provider routed_provider prompt_characters prompt_tokens completion_tokens total_tokens
 status_code outcome reason duration_ms start_ns end_ns started_at delay_ms
 capacity client_limit processed_messages publication_sequence snapshot_sequence
-playing_order imposter_player_id discussion_seconds error_type warmup
+playing_order imposter_player_id discussion_seconds error_type warmup match_count fallback_reason
 """.split())
 
 

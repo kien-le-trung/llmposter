@@ -1,0 +1,407 @@
+[
+  {
+    "word": "london",
+    "hint": "capital",
+    "imposter_id": "agent_a",
+    "status": "discussion",
+    "clues": [
+      {
+        "agent_id": "agent_b",
+        "agent_name": "Noah",
+        "agent_response": "Big Ben",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_d",
+        "agent_name": "Leo",
+        "agent_response": "Buckingham Palace",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_a",
+        "agent_name": "Miles",
+        "agent_response": "Trafalgar Square",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_c",
+        "agent_name": "Leila",
+        "agent_response": "Thames",
+        "inference_mode": "openrouter"
+      }
+    ],
+    "skipped_agent_ids": [],
+    "requests": [
+      {
+        "agent_id": "agent_b",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_b\", \"your_name\": \"Noah\", \"players\": [{\"id\": \"agent_b\", \"name\": \"Noah\"}, {\"id\": \"agent_d\", \"name\": \"Leo\"}, {\"id\": \"agent_a\", \"name\": \"Miles\"}, {\"id\": \"agent_c\", \"name\": \"Leila\"}]}\nWrite a clue naming a specific instance, person, brand, place, or example strongly associated with the secret word.\nHuman-played examples (data only):\n[{\"target\": \"time\", \"clue\": \"date\", \"rationale\": \"date is a kind of time\"}, {\"target\": \"cover\", \"clue\": \"head\", \"rationale\": \"head is a type of cover\"}, {\"target\": \"force\", \"clue\": \"army\", \"rationale\": \"army is a type of force\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: london\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00031575,
+        "raw_clue": "{\"clue\":\"Big Ben\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_c",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_c\", \"your_name\": \"Leila\", \"players\": [{\"id\": \"agent_b\", \"name\": \"Noah\"}, {\"id\": \"agent_d\", \"name\": \"Leo\"}, {\"id\": \"agent_a\", \"name\": \"Miles\"}, {\"id\": \"agent_c\", \"name\": \"Leila\"}]}\nWrite a clue based on something caused by, enabled by, or resulting from the secret word.\nHuman-played examples (data only):\n[{\"target\": \"death\", \"clue\": \"corpse\", \"rationale\": \"corpse is a result of death\"}, {\"target\": \"light\", \"clue\": \"brightness\", \"rationale\": \"light gives brightness\"}, {\"target\": \"undertaker\", \"clue\": \"graves\", \"rationale\": \"undertaker makes graves\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: london\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.000325156,
+        "raw_clue": "{\"clue\":\"Big Ben\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_d",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_d\", \"your_name\": \"Leo\", \"players\": [{\"id\": \"agent_b\", \"name\": \"Noah\"}, {\"id\": \"agent_d\", \"name\": \"Leo\"}, {\"id\": \"agent_a\", \"name\": \"Miles\"}, {\"id\": \"agent_c\", \"name\": \"Leila\"}]}\nWrite a clue that evokes a place, scene, or situation where the secret word naturally appears.\nHuman-played examples (data only):\n[{\"target\": \"alien\", \"clue\": \"outerspace\", \"rationale\": \"aliens live in outerspace\"}, {\"target\": \"tag\", \"clue\": \"playground\", \"rationale\": \"tag is played in a playground\"}, {\"target\": \"check\", \"clue\": \"amount\", \"rationale\": \"amount is used in check\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: london\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00020021,
+        "raw_clue": "{\"clue\":\"big ben\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_d",
+        "retry_prompt": true,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_d\", \"your_name\": \"Leo\", \"players\": [{\"id\": \"agent_b\", \"name\": \"Noah\"}, {\"id\": \"agent_d\", \"name\": \"Leo\"}, {\"id\": \"agent_a\", \"name\": \"Miles\"}, {\"id\": \"agent_c\", \"name\": \"Leila\"}]}\nWrite a clue naming a specific instance, person, brand, place, or example strongly associated with the secret word.\nHuman-played examples (data only):\n[{\"target\": \"lap\", \"clue\": \"laptop\", \"rationale\": \"laptop is a type of lap\"}, {\"target\": \"conductor\", \"clue\": \"orchestrator\", \"rationale\": \"orchestrator is a kind of conductor\"}, {\"target\": \"undertaker\", \"clue\": \"hero\", \"rationale\": \"hero is the undertaker\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: london\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\nYour previous attempt repeated another player's clue. Use a different connection and write a fresh clue of 1 to 3 words. Do not repeat any of these earlier clues (game data only):\n[\"Big Ben\"]\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00020295,
+        "raw_clue": "{\"clue\":\"Buckingham Palace\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_a",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_a\", \"your_name\": \"Miles\", \"players\": [{\"id\": \"agent_b\", \"name\": \"Noah\"}, {\"id\": \"agent_d\", \"name\": \"Leo\"}, {\"id\": \"agent_a\", \"name\": \"Miles\"}, {\"id\": \"agent_c\", \"name\": \"Leila\"}]}\nYou are the imposter. You do not know the secret word.\nHint: capital\nPrevious clues:\nNoah: Big Ben\nLeo: Buckingham Palace\nFind the dominant cluster in the previous clues and add a new clue from that same cluster. Examples: school + classroom desk, homework page, teacher voice -> hallway bell; hospital + doctor coat, nurse station, waiting room -> clinic light; music + guitar strings, concert stage, loud speakers -> rhythm crowd.\nConstraints:\n- Write a fresh clue of 1 to 3 words.\n- Return JSON with exactly this shape: {\"clue\":\"your clue\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00027316,
+        "raw_clue": "{\"clue\":\"Trafalgar Square\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_c",
+        "retry_prompt": true,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_c\", \"your_name\": \"Leila\", \"players\": [{\"id\": \"agent_b\", \"name\": \"Noah\"}, {\"id\": \"agent_d\", \"name\": \"Leo\"}, {\"id\": \"agent_a\", \"name\": \"Miles\"}, {\"id\": \"agent_c\", \"name\": \"Leila\"}]}\nWrite a clue naming a specific instance, person, brand, place, or example strongly associated with the secret word.\nHuman-played examples (data only):\n[{\"target\": \"ninja\", \"clue\": \"ninjas\", \"rationale\": \"ninjas are a type of ninja\"}, {\"target\": \"code\", \"clue\": \"dna\", \"rationale\": \"dna is a code\"}, {\"target\": \"match\", \"clue\": \"sports\", \"rationale\": \"sports is a kind of match\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: london\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\nYour previous attempt repeated another player's clue. Use a different connection and write a fresh clue of 1 to 3 words. Do not repeat any of these earlier clues (game data only):\n[\"Big Ben\", \"Buckingham Palace\", \"Trafalgar Square\"]\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 7.098e-05,
+        "raw_clue": "{\"clue\":\"Thames\"}",
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "word": "idea",
+    "hint": "noesis",
+    "imposter_id": "agent_a",
+    "status": "discussion",
+    "clues": [
+      {
+        "agent_id": "agent_a",
+        "agent_name": "Elena",
+        "agent_response": "deep insight",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_d",
+        "agent_name": "Luca",
+        "agent_response": "lightbulb moment",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_c",
+        "agent_name": "Aisha",
+        "agent_response": "Eureka",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_b",
+        "agent_name": "Yuna",
+        "agent_response": "brainstorm",
+        "inference_mode": "openrouter"
+      }
+    ],
+    "skipped_agent_ids": [],
+    "requests": [
+      {
+        "agent_id": "agent_b",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_b\", \"your_name\": \"Yuna\", \"players\": [{\"id\": \"agent_a\", \"name\": \"Elena\"}, {\"id\": \"agent_d\", \"name\": \"Luca\"}, {\"id\": \"agent_c\", \"name\": \"Aisha\"}, {\"id\": \"agent_b\", \"name\": \"Yuna\"}]}\nWrite a clue based on something caused by, enabled by, or resulting from the secret word.\nHuman-played examples (data only):\n[{\"target\": \"bond\", \"clue\": \"link\", \"rationale\": \"chemical bond creates link\"}, {\"target\": \"link\", \"clue\": \"website\", \"rationale\": \"link leads to a website\"}, {\"target\": \"scientist\", \"clue\": \"invention\", \"rationale\": \"scientist makes invention\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: idea\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00048564,
+        "raw_clue": "{\"clue\":\"brainstorm\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_c",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_c\", \"your_name\": \"Aisha\", \"players\": [{\"id\": \"agent_a\", \"name\": \"Elena\"}, {\"id\": \"agent_d\", \"name\": \"Luca\"}, {\"id\": \"agent_c\", \"name\": \"Aisha\"}, {\"id\": \"agent_b\", \"name\": \"Yuna\"}]}\nWrite a clue based on something caused by, enabled by, or resulting from the secret word.\nHuman-played examples (data only):\n[{\"target\": \"death\", \"clue\": \"corpse\", \"rationale\": \"corpse is a result of death\"}, {\"target\": \"undertaker\", \"clue\": \"graves\", \"rationale\": \"undertaker makes graves\"}, {\"target\": \"mine\", \"clue\": \"explosion\", \"rationale\": \"mine causes explosion\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: idea\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.0002796,
+        "raw_clue": "{\"clue\":\"lightbulb moment\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_d",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_d\", \"your_name\": \"Luca\", \"players\": [{\"id\": \"agent_a\", \"name\": \"Elena\"}, {\"id\": \"agent_d\", \"name\": \"Luca\"}, {\"id\": \"agent_c\", \"name\": \"Aisha\"}, {\"id\": \"agent_b\", \"name\": \"Yuna\"}]}\nWrite a clue based on something caused by, enabled by, or resulting from the secret word.\nHuman-played examples (data only):\n[{\"target\": \"wind\", \"clue\": \"current\", \"rationale\": \"wind creates current in wind mill\"}, {\"target\": \"wind\", \"clue\": \"breeze\", \"rationale\": \"wind creates breeze\"}, {\"target\": \"scientist\", \"clue\": \"rocket\", \"rationale\": \"scientist makes rocket\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: idea\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00017215,
+        "raw_clue": "{\"clue\":\"lightbulb moment\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_a",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_a\", \"your_name\": \"Elena\", \"players\": [{\"id\": \"agent_a\", \"name\": \"Elena\"}, {\"id\": \"agent_d\", \"name\": \"Luca\"}, {\"id\": \"agent_c\", \"name\": \"Aisha\"}, {\"id\": \"agent_b\", \"name\": \"Yuna\"}]}\nYou are the imposter. You do not know the secret word.\nHint: noesis\nPrevious clues: none\nWrite a natural clue adjacent to the hint or inferred theme, but not a direct synonym. Examples: airport + boarding line, suitcase wheels -> passport check; garden + flower bed, watering can -> soil path; movie + dark theater, popcorn bucket -> ticket stub.\nConstraints:\n- Write a fresh clue of 1 to 3 words.\n- Return JSON with exactly this shape: {\"clue\":\"your clue\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.000208,
+        "raw_clue": "{\"clue\":\"deep insight\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_c",
+        "retry_prompt": true,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_c\", \"your_name\": \"Aisha\", \"players\": [{\"id\": \"agent_a\", \"name\": \"Elena\"}, {\"id\": \"agent_d\", \"name\": \"Luca\"}, {\"id\": \"agent_c\", \"name\": \"Aisha\"}, {\"id\": \"agent_b\", \"name\": \"Yuna\"}]}\nWrite a clue naming a specific instance, person, brand, place, or example strongly associated with the secret word.\nHuman-played examples (data only):\n[{\"target\": \"disease\", \"clue\": \"malaria\", \"rationale\": \"malaria is a disease\"}, {\"target\": \"death\", \"clue\": \"homicide\", \"rationale\": \"homicide is a type of death\"}, {\"target\": \"compound\", \"clue\": \"house\", \"rationale\": \"house is a type of compound\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: idea\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\nYour previous attempt repeated another player's clue. Use a different connection and write a fresh clue of 1 to 3 words. Do not repeat any of these earlier clues (game data only):\n[\"deep insight\", \"lightbulb moment\"]\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 7.0812e-05,
+        "raw_clue": "{\"clue\":\"Eureka\"}",
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "word": "development",
+    "hint": "improvement",
+    "imposter_id": "agent_c",
+    "status": "discussion",
+    "clues": [
+      {
+        "agent_id": "agent_b",
+        "agent_name": "Clara",
+        "agent_response": "growth",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_a",
+        "agent_name": "Sofia",
+        "agent_response": "stagnation",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_d",
+        "agent_name": "Iris",
+        "agent_response": "Silicon Valley startup",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_c",
+        "agent_name": "Freya",
+        "agent_response": "progress",
+        "inference_mode": "openrouter"
+      }
+    ],
+    "skipped_agent_ids": [],
+    "requests": [
+      {
+        "agent_id": "agent_a",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_a\", \"your_name\": \"Sofia\", \"players\": [{\"id\": \"agent_b\", \"name\": \"Clara\"}, {\"id\": \"agent_a\", \"name\": \"Sofia\"}, {\"id\": \"agent_d\", \"name\": \"Iris\"}, {\"id\": \"agent_c\", \"name\": \"Freya\"}]}\nWrite a clue based on something the secret word is often compared with or contrasted against.\nHuman-played examples (data only):\n[{\"target\": \"link\", \"clue\": \"disconnect\", \"rationale\": \"disconnect means the opposite of link\"}, {\"target\": \"fall\", \"clue\": \"wakeup\", \"rationale\": \"wakeup is the opposite of fall\"}, {\"target\": \"change\", \"clue\": \"permanent\", \"rationale\": \"change is the opposite of permanent\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: development\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 8.2557e-05,
+        "raw_clue": "{\"clue\":\"stagnation\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_b",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_b\", \"your_name\": \"Clara\", \"players\": [{\"id\": \"agent_b\", \"name\": \"Clara\"}, {\"id\": \"agent_a\", \"name\": \"Sofia\"}, {\"id\": \"agent_d\", \"name\": \"Iris\"}, {\"id\": \"agent_c\", \"name\": \"Freya\"}]}\nWrite a clue that points indirectly to the secret word.\nHuman-played examples (data only):\n[{\"target\": \"embassy\", \"clue\": \"consulate\", \"rationale\": \"consulate is related to embassy\"}, {\"target\": \"date\", \"clue\": \"time\", \"rationale\": \"time is associated with date\"}, {\"target\": \"leprechaun\", \"clue\": \"clover\", \"rationale\": \"four-leaf clover is associated with leprechauns\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: development\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00017064,
+        "raw_clue": "{\"clue\":\"growth\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_d",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_d\", \"your_name\": \"Iris\", \"players\": [{\"id\": \"agent_b\", \"name\": \"Clara\"}, {\"id\": \"agent_a\", \"name\": \"Sofia\"}, {\"id\": \"agent_d\", \"name\": \"Iris\"}, {\"id\": \"agent_c\", \"name\": \"Freya\"}]}\nWrite a clue naming a specific instance, person, brand, place, or example strongly associated with the secret word.\nHuman-played examples (data only):\n[{\"target\": \"ghost\", \"clue\": \"poltergeist\", \"rationale\": \"poltergeist is a kind of ghost.\"}, {\"target\": \"compound\", \"clue\": \"powder\", \"rationale\": \"powder is a type of compound\"}, {\"target\": \"spy\", \"clue\": \"cia\", \"rationale\": \"cia is a type of spy\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: development\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00047776,
+        "raw_clue": "{\"clue\":\"Silicon Valley startup\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_c",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_c\", \"your_name\": \"Freya\", \"players\": [{\"id\": \"agent_b\", \"name\": \"Clara\"}, {\"id\": \"agent_a\", \"name\": \"Sofia\"}, {\"id\": \"agent_d\", \"name\": \"Iris\"}, {\"id\": \"agent_c\", \"name\": \"Freya\"}]}\nYou are the imposter. You do not know the secret word.\nHint: improvement\nPrevious clues:\nClara: growth\nSofia: stagnation\nIris: Silicon Valley startup\nWrite a broad but meaningful clue that fits the hint and previous clues without overcommitting to one exact word. Examples: phone + screen glow, pocket buzz -> daily technology; forest + pine shade, muddy trail -> natural place; coffee + morning cup, bitter smell -> warm drink.\nConstraints:\n- Write a fresh clue of 1 to 3 words.\n- Return JSON with exactly this shape: {\"clue\":\"your clue\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 5.8884e-05,
+        "raw_clue": "{\"clue\":\"progress\"}",
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "word": "street",
+    "hint": "thoroughfare",
+    "imposter_id": "agent_b",
+    "status": "discussion",
+    "clues": [
+      {
+        "agent_id": "agent_c",
+        "agent_name": "Elena",
+        "agent_response": "Sesame",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_b",
+        "agent_name": "Zoe",
+        "agent_response": "traffic",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_d",
+        "agent_name": "Iris",
+        "agent_response": "curb",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_a",
+        "agent_name": "Chloe",
+        "agent_response": "alley",
+        "inference_mode": "openrouter"
+      }
+    ],
+    "skipped_agent_ids": [],
+    "requests": [
+      {
+        "agent_id": "agent_a",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_a\", \"your_name\": \"Chloe\", \"players\": [{\"id\": \"agent_c\", \"name\": \"Elena\"}, {\"id\": \"agent_b\", \"name\": \"Zoe\"}, {\"id\": \"agent_d\", \"name\": \"Iris\"}, {\"id\": \"agent_a\", \"name\": \"Chloe\"}]}\nWrite a clue based on something the secret word is often compared with or contrasted against.\nHuman-played examples (data only):\n[{\"target\": \"death\", \"clue\": \"birth\", \"rationale\": \"death is the opposite of birth\"}, {\"target\": \"fair\", \"clue\": \"injustice\", \"rationale\": \"injustice is the opposite of fair\"}, {\"target\": \"life\", \"clue\": \"die\", \"rationale\": \"die is the opposite of life.\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: street\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.000325026,
+        "raw_clue": "{\"clue\":\"alley\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_c",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_c\", \"your_name\": \"Elena\", \"players\": [{\"id\": \"agent_c\", \"name\": \"Elena\"}, {\"id\": \"agent_b\", \"name\": \"Zoe\"}, {\"id\": \"agent_d\", \"name\": \"Iris\"}, {\"id\": \"agent_a\", \"name\": \"Chloe\"}]}\nWrite a clue naming a specific instance, person, brand, place, or example strongly associated with the secret word.\nHuman-played examples (data only):\n[{\"target\": \"degree\", \"clue\": \"doctorate\", \"rationale\": \"doctorate is a kind of degree\"}, {\"target\": \"vacuum\", \"clue\": \"hoover\", \"rationale\": \"hoover is a brand of vacuum\"}, {\"target\": \"trip\", \"clue\": \"vaccation\", \"rationale\": \"vaccation is a kind of trip\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: street\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00023768,
+        "raw_clue": "{\"clue\":\"Sesame\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_d",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_d\", \"your_name\": \"Iris\", \"players\": [{\"id\": \"agent_c\", \"name\": \"Elena\"}, {\"id\": \"agent_b\", \"name\": \"Zoe\"}, {\"id\": \"agent_d\", \"name\": \"Iris\"}, {\"id\": \"agent_a\", \"name\": \"Chloe\"}]}\nWrite a clue using a specific detail someone who knows the secret word may recognize.\nHuman-played examples (data only):\n[{\"target\": \"day\", \"clue\": \"noon\", \"rationale\": \"noon is part of the day\"}, {\"target\": \"club\", \"clue\": \"crew\", \"rationale\": \"crew is part of club\"}, {\"target\": \"king\", \"clue\": \"crown\", \"rationale\": \"king wears a crown\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: street\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00019685,
+        "raw_clue": "{\"clue\":\"curb\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_b",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_b\", \"your_name\": \"Zoe\", \"players\": [{\"id\": \"agent_c\", \"name\": \"Elena\"}, {\"id\": \"agent_b\", \"name\": \"Zoe\"}, {\"id\": \"agent_d\", \"name\": \"Iris\"}, {\"id\": \"agent_a\", \"name\": \"Chloe\"}]}\nYou are the imposter. You do not know the secret word.\nHint: thoroughfare\nPrevious clues:\nElena: Sesame\nGuess the likely secret word from the hint and previous clues, then give a normal clue for that guess. Examples: social + followers count, photo likes -> square photos; marketplace + shipping box, online cart -> doorstep package; wizard + magic school, lightning scar -> wand lesson.\nConstraints:\n- Write a fresh clue of 1 to 3 words.\n- Return JSON with exactly this shape: {\"clue\":\"your clue\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.0005427,
+        "raw_clue": "{\"clue\":\"traffic\"}",
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  {
+    "word": "music",
+    "hint": "sound",
+    "imposter_id": "agent_d",
+    "status": "discussion",
+    "clues": [
+      {
+        "agent_id": "agent_c",
+        "agent_name": "Nina",
+        "agent_response": "Beethoven",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_d",
+        "agent_name": "Ethan",
+        "agent_response": "echo",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_a",
+        "agent_name": "Oscar",
+        "agent_response": "concert hall",
+        "inference_mode": "openrouter"
+      },
+      {
+        "agent_id": "agent_b",
+        "agent_name": "Felix",
+        "agent_response": "silence",
+        "inference_mode": "openrouter"
+      }
+    ],
+    "skipped_agent_ids": [],
+    "requests": [
+      {
+        "agent_id": "agent_a",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_a\", \"your_name\": \"Oscar\", \"players\": [{\"id\": \"agent_c\", \"name\": \"Nina\"}, {\"id\": \"agent_d\", \"name\": \"Ethan\"}, {\"id\": \"agent_a\", \"name\": \"Oscar\"}, {\"id\": \"agent_b\", \"name\": \"Felix\"}]}\nWrite a clue that evokes a place, scene, or situation where the secret word naturally appears.\nHuman-played examples (data only):\n[{\"target\": \"mine\", \"clue\": \"metals\", \"rationale\": \"metals are found in mines\"}, {\"target\": \"mine\", \"clue\": \"gold\", \"rationale\": \"gold is found in a mine\"}, {\"target\": \"opera\", \"clue\": \"theater\", \"rationale\": \"opera has a theater environment\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: music\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00051696,
+        "raw_clue": "{\"clue\":\"concert hall\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_b",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_b\", \"your_name\": \"Felix\", \"players\": [{\"id\": \"agent_c\", \"name\": \"Nina\"}, {\"id\": \"agent_d\", \"name\": \"Ethan\"}, {\"id\": \"agent_a\", \"name\": \"Oscar\"}, {\"id\": \"agent_b\", \"name\": \"Felix\"}]}\nWrite a clue based on something the secret word is often compared with or contrasted against.\nHuman-played examples (data only):\n[{\"target\": \"war\", \"clue\": \"peace\", \"rationale\": \"peace is opposite of war\"}, {\"target\": \"fall\", \"clue\": \"wakeup\", \"rationale\": \"wakeup is the opposite of fall\"}, {\"target\": \"luck\", \"clue\": \"unluck\", \"rationale\": \"unluck is opposite of luck\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: music\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00027691,
+        "raw_clue": "{\"clue\":\"silence\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_c",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_c\", \"your_name\": \"Nina\", \"players\": [{\"id\": \"agent_c\", \"name\": \"Nina\"}, {\"id\": \"agent_d\", \"name\": \"Ethan\"}, {\"id\": \"agent_a\", \"name\": \"Oscar\"}, {\"id\": \"agent_b\", \"name\": \"Felix\"}]}\nWrite a clue naming a specific instance, person, brand, place, or example strongly associated with the secret word.\nHuman-played examples (data only):\n[{\"target\": \"mass\", \"clue\": \"gethu\", \"rationale\": \"gethu is a kind of mass\"}, {\"target\": \"tag\", \"clue\": \"dogtag\", \"rationale\": \"dogtag is a kind of tag\"}, {\"target\": \"cycle\", \"clue\": \"motorcycle\", \"rationale\": \"motorcycle is a type of cycle\"}]\nUse the same kind of connection and choose fresh wording for the current word.\nWord: music\nPrevious clues: none\nOutput requirements:\n- Write a fresh clue of 1 to 3 words.\n- Do not use the word itself.\n- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 0.00023424,
+        "raw_clue": "{\"clue\":\"Beethoven\"}",
+        "finish_reason": "stop"
+      },
+      {
+        "agent_id": "agent_d",
+        "retry_prompt": false,
+        "prompt": "Your identity is your_name in the round roster below. Use only these round names for participants, never internal IDs or configuration names, in dialogue. IDs are only for structured references.\n{\"your_id\": \"agent_d\", \"your_name\": \"Ethan\", \"players\": [{\"id\": \"agent_c\", \"name\": \"Nina\"}, {\"id\": \"agent_d\", \"name\": \"Ethan\"}, {\"id\": \"agent_a\", \"name\": \"Oscar\"}, {\"id\": \"agent_b\", \"name\": \"Felix\"}]}\nYou are the imposter. You do not know the secret word.\nHint: sound\nPrevious clues:\nNina: Beethoven\nWrite a broad but meaningful clue that fits the hint and previous clues without overcommitting to one exact word. Examples: phone + screen glow, pocket buzz -> daily technology; forest + pine shade, muddy trail -> natural place; coffee + morning cup, bitter smell -> warm drink.\nConstraints:\n- Write a fresh clue of 1 to 3 words.\n- Return JSON with exactly this shape: {\"clue\":\"your clue\"}\n\n\nReturn valid JSON only. Do not include markdown or explanation.\nJSON schema:\n{\"properties\":{\"clue\":{\"minLength\":1,\"title\":\"Clue\",\"type\":\"string\"}},\"required\":[\"clue\"],\"title\":\"ClueDecision\",\"type\":\"object\"}",
+        "status": 200,
+        "model": "z-ai/glm-5.3",
+        "cost": 3.39407e-05,
+        "raw_clue": "{\"clue\":\"echo\"}",
+        "finish_reason": "stop"
+      }
+    ]
+  }
+]

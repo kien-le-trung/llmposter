@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from fastapi import Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, PrivateAttr, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -36,7 +36,16 @@ DEFAULT_LLM_CONFIG = LLMConfig(
 )
 
 
+class HumanClueExample(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    target: str = Field(min_length=1)
+    clue: str = Field(min_length=1)
+    rationale: str = Field(min_length=1)
+
+
 class Settings(BaseSettings):
+    _human_clue_examples: dict[str, tuple[HumanClueExample, ...]] = PrivateAttr(default_factory=dict)
 
     # Application metadata.
     app_name: str = "LLMposter API"
@@ -65,9 +74,17 @@ class Settings(BaseSettings):
     discussion_silence_seconds: float = Field(default=10, gt=0, le=600)
     discussion_max_concurrent_turns: int = Field(default=4, ge=1, le=64)
     clue_prompt_technique: str = Field(default="few_shot")
+    imposter_clue_rag_enabled: bool = False
+    non_imposter_clue_rag_enabled: bool = False
+    embedding_model_name: str = "gemini-embedding-001"
+    embedding_model_server_url: str = "https://generativelanguage.googleapis.com/v1beta"
+    gemini_api_key: SecretStr | None = None
     word_selection_mode: str = Field(default="random")
     fixed_secret_word: str = Field(default="satellite")
-    fixed_imposter_hint: str = Field(default="orbit")
+    fixed_topic: str = Field(
+        default="Space and astronomy",
+        validation_alias=AliasChoices("fixed_topic", "fixed_imposter_hint"),
+    )
 
     model_config = SettingsConfigDict(
         env_file=BACKEND_ENV_FILE,

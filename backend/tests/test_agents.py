@@ -72,7 +72,7 @@ def test_list_agents() -> None:
 def test_instruction_clue_prompt_uses_constraints_without_examples() -> None:
     prompt = build_instruction_clue_user_prompt(
         secret_word="satellite",
-        imposter_hint=None,
+        topic=None,
         previous_clues=[],
         strategy={
             "name": "Indirect association",
@@ -89,7 +89,7 @@ def test_instruction_clue_prompt_uses_constraints_without_examples() -> None:
 def test_instruction_imposter_clue_prompt_can_include_strategy() -> None:
     prompt = build_instruction_clue_user_prompt(
         secret_word=None,
-        imposter_hint="space",
+        topic="space",
         previous_clues=[("Agent A", "moon orbit")],
         strategy={
             "name": "Ride previous clues",
@@ -98,10 +98,21 @@ def test_instruction_imposter_clue_prompt_can_include_strategy() -> None:
     )
 
     assert "You are the imposter." in prompt
-    assert "Hint: space" in prompt
+    assert "Public topic: space" in prompt
     assert "Agent A: moon orbit" in prompt
     assert "Use previous clues without copying them." in prompt
     assert '{"clue":"your clue"}' in prompt
+
+
+def test_opening_imposter_prompt_has_the_public_topic_without_a_secret_word():
+    prompt = build_instruction_clue_user_prompt(
+        secret_word=None, topic="Space and astronomy", previous_clues=[],
+        strategy=load_strategy_group("imposter", "few_shot")[1],
+    )
+    assert "Public topic: Space and astronomy" in prompt
+    assert "Previous clues: none" in prompt
+    assert "many possible secret words" in prompt
+    assert "\nWord:" not in prompt
 
 
 def test_imposter_strategies_are_loaded_from_json() -> None:

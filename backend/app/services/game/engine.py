@@ -1,8 +1,11 @@
 import asyncio
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import UTC, datetime
+import logging
 import random
 from random import choice
+import re
 from typing import Literal
 from uuid import uuid4
 
@@ -10,11 +13,16 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
-from app.db.models import ClueModel, VoteModel, WordFeedbackModel
+from app.db.models import (
+    ClueModel, ImposterClueExampleModel, NonImposterClueExampleModel, VoteModel, WordFeedbackModel,
+)
 from app.db.session import SessionLocal
 from app.services import latency
 from app.services.agents import discussion as chat
 from app.services.agents.clue_agent import ClueContext, run_clue
+from app.services.agents.clue_retrieval import (
+    NonImposterClueExample, retrieve_clue_examples, retrieve_non_imposter_examples,
+)
 from app.services.agents.strategy_loader import (
     PROMPT_TECHNIQUES,
     normalize_prompt_technique,
@@ -23,7 +31,7 @@ from app.services.agents.inference import AgentConfig
 from app.services.agents.inference import InferenceClient, InferenceServiceError
 from app.services.agents.runtime_agents import get_runtime_agent_config, list_runtime_agent_configs
 from app.services.voting.voting import VoteResponse, submit_round_vote
-from app.services.word_bank import normalize_imposter_hint, select_random_word
+from app.services.word_bank import find_word_topic, normalize_topic, select_random_word, topic_mentions_word
 
 from app.services.game.schemas import (
     AgentTurnResponse, TurnResponse, PlayerResponse, RoundResponse,
@@ -42,6 +50,8 @@ ROUND_PLAYER_NAMES = (
 )
 
 OPENING_PROMPT = "Give your clue now."
+MAX_DUPLICATE_RETRIES = 2
+logger = logging.getLogger(__name__)
 
 
 class GameError(Exception):
@@ -64,7 +74,8 @@ def round_state_to_round_response(round_state: RoundState) -> RoundResponse:
     return RoundResponse(
         id=round_state.id,
         visible_word=None if human_is_imposter else round_state.secret_word,
-        imposter_hint=round_state.imposter_hint if human_is_imposter else None,
+        topic=round_state.topic,
+        imposter_hint=round_state.topic if human_is_imposter else None,
         user_role="imposter" if human_is_imposter else "player",
         prompt_technique=round_state.prompt_technique,
         status=round_state.status,
@@ -90,6 +101,9 @@ def reveal_available_clues(state: RoundState) -> None:
     opening_turn = get_or_create_opening_turn(state)
     while state.current_player_index < len(state.playing_order):
         player_id = state.playing_order[state.current_player_index]
+        if player_id in state._skipped_clue_ids:
+            state.current_player_index += 1
+            continue
         clue = state.completed_clues.get(player_id)
         if clue is None:
             state.status = (
@@ -128,79 +142,140 @@ async def _run_clue_generation(
     settings: Settings,
     http_client=None,
 ) -> None:
+    if state.current_player_index >= len(state.playing_order):
+        return
     with SessionLocal() as db:
         agents_by_id = {agent.id: agent for agent in agents}
-        existing_ids = set(state.completed_clues)
+        existing_ids = state.completed_clues.keys() | state._pending_clues.keys() | state._skipped_clue_ids
         limit = settings.llm_config.max_concurrent_requests
         if limit is None:
             limit = 1 if "localhost:8888" in settings.llm_config.chat_url else len(agents)
 
         client = InferenceClient(settings, max_concurrent_requests=max(1, limit), http_client=http_client)
         tasks: dict[asyncio.Task[AgentTurnResponse], str] = {}
-        for agent in agents:
-            if agent.id != state.imposter_player_id and agent.id not in existing_ids:
-                task = asyncio.create_task(
-                    generate_agent_clue(state, agent, [], client=client)
-                )
-                tasks[task] = agent.id
-
-        imposter_task_started = state.imposter_player_id == HUMAN_PLAYER_ID
-
-        def start_imposter_if_ready() -> None:
-            nonlocal imposter_task_started
-            if imposter_task_started:
-                return
-            imposter_index = state.playing_order.index(state.imposter_player_id)
-            prerequisite_ids = state.playing_order[:imposter_index]
-            if not all(player_id in state.completed_clues for player_id in prerequisite_ids):
-                return
-            imposter = agents_by_id[state.imposter_player_id]
-            preceding = [
-                AgentTurnResponse(
-                    agent_id=player_id,
-                    agent_name=state.player_names_by_id[player_id],
-                    agent_response=state.completed_clues[player_id].agent_response,
-                    inference_mode="stored",
-                )
-                for player_id in prerequisite_ids
-            ]
-            task = asyncio.create_task(
-                generate_agent_clue(state, imposter, preceding, client=client)
+        non_imposters = [
+            agent for agent in agents
+            if agent.id != state.imposter_player_id and agent.id not in existing_ids
+        ]
+        lookup = None
+        if settings.non_imposter_clue_rag_enabled and (
+            non_imposters or any(pid != state.imposter_player_id for pid in state._pending_clues)
+        ):
+            lookup = asyncio.create_task(
+                retrieve_non_imposter_examples(state.id, state.secret_word, client),
             )
-            tasks[task] = imposter.id
-            imposter_task_started = True
 
-        start_imposter_if_ready()
+        async def generate_non_imposter_clue(agent: AgentConfig) -> AgentTurnResponse:
+            if lookup is None:
+                return await generate_agent_clue(state, agent, [], client=client)
+            return await generate_agent_clue(
+                state, agent, [], client=client, non_imposter_examples=await lookup,
+            )
+
+        for agent in non_imposters:
+            tasks[asyncio.create_task(generate_non_imposter_clue(agent))] = agent.id
+
+        imposter_task_started = state.imposter_player_id in existing_ids
         try:
-            while tasks: # when there are still tasks to complete
-                # return the first completed task(s), process it. This will be called multiple times
-                done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-                for task in done:
-                    player_id = tasks.pop(task)
-                    response = task.result()
-                    state.completed_clues[player_id] = response
+            while True:
+                reveal_available_clues(state)
+                chat.ensure_discussion_tasks(state, agents, settings, http_client=http_client)
+                if state.current_player_index >= len(state.playing_order):
+                    break
+
+                player_id = state.playing_order[state.current_player_index]
+                preceding = list(get_or_create_opening_turn(state).responses)
+                is_imposter = player_id == state.imposter_player_id
+                if response := state._pending_clues.pop(player_id, None):
+                    earlier_clues = tuple(r.agent_response for r in preceding)
+                    earlier_keys = {_clue_key(clue) for clue in earlier_clues}
+                    if _clue_key(response.agent_response) in earlier_keys:
+                        response = await _regenerate_duplicate(
+                            state, agents_by_id[player_id], preceding, earlier_clues,
+                            client=client, lookup=lookup,
+                        )
+                        if response is None:
+                            state._skipped_clue_ids.add(player_id)
+                            continue
                     db.add(ClueModel(
                         id=str(uuid4()), round_id=state.id, player_id=player_id,
                         player_name=response.agent_name, clue=response.agent_response,
                         inference_mode=response.inference_mode, sequence=1,
                     ))
-                with latency.span("clue_persistence", round_id=state.id, phase="clues"):
-                    db.commit()
-                for task in done:
-                    response = task.result()
+                    if is_imposter:
+                        db.add(ImposterClueExampleModel(
+                            round_id=state.id,
+                            hint=state.topic,
+                            previous_clues=list(earlier_clues),
+                            clue=response.agent_response,
+                            is_opening=not earlier_clues,
+                        ))
+                    else:
+                        db.add(NonImposterClueExampleModel(
+                            round_id=state.id, player_id=player_id,
+                            secret_word=state.secret_word, clue=response.agent_response,
+                        ))
+                    with latency.span("clue_persistence", round_id=state.id, phase="clues"):
+                        db.commit()
+                    state.completed_clues[player_id] = response
                     latency.emit("clue_persisted", round_id=state.id, phase="clues",
-                                 agent_id=response.agent_id, turn_id=f"clue:{response.agent_id}")
-                start_imposter_if_ready()
-                reveal_available_clues(state)
-                chat.ensure_discussion_tasks(state, agents, settings, http_client=http_client)
-        except (InferenceServiceError, KeyError, ValueError):
-            for task in tasks:
-                task.cancel() # send a cancellation request to all remaining tasks
-            await asyncio.gather(*tasks, return_exceptions=True)
-            state.status = "generation_failed"
-            return
+                                 agent_id=player_id, turn_id=f"clue:{player_id}")
+                    continue
 
-        reveal_available_clues(state)
+                if is_imposter and player_id != HUMAN_PLAYER_ID and not imposter_task_started:
+                    task = asyncio.create_task(
+                        generate_agent_clue(state, agents_by_id[player_id], preceding, client=client),
+                    )
+                    tasks[task] = player_id
+                    imposter_task_started = True
+                if not tasks:
+                    break
+                done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+                for task in done:
+                    state._pending_clues[tasks.pop(task)] = task.result()
+        except (InferenceServiceError, SQLAlchemyError, KeyError, ValueError):
+            state.status = "generation_failed"
+        finally:
+            remaining = [*tasks, lookup] if lookup is not None else list(tasks)
+            for task in remaining:
+                if not task.done():
+                    task.cancel()
+            if remaining:
+                await asyncio.gather(*remaining, return_exceptions=True)
+
+
+def _clue_key(clue: str) -> tuple[str, ...]:
+    return tuple(re.findall(r"[^\W_]+", clue.casefold()))
+
+
+async def _regenerate_duplicate(
+    state: RoundState,
+    agent: AgentConfig,
+    preceding: list[AgentTurnResponse],
+    earlier_clues: tuple[str, ...],
+    *,
+    client: InferenceClient,
+    lookup: asyncio.Task[tuple[NonImposterClueExample, ...]] | None,
+) -> AgentTurnResponse | None:
+    earlier_keys = {_clue_key(clue) for clue in earlier_clues}
+    examples = await lookup if lookup is not None and agent.id != state.imposter_player_id else ()
+    outcome = "duplicate"
+    for attempt in range(1, MAX_DUPLICATE_RETRIES + 1):
+        try:
+            replacement = await generate_agent_clue(
+                state, agent, preceding, client=client,
+                non_imposter_examples=examples, avoid_clues=earlier_clues,
+            )
+            outcome = "duplicate" if _clue_key(replacement.agent_response) in earlier_keys else "accepted"
+        except InferenceServiceError:
+            outcome = "inference_error"
+        latency.emit("clue_regeneration", round_id=state.id, phase="clues",
+                     agent_id=agent.id, attempt=attempt, outcome=outcome)
+        if outcome == "accepted":
+            return replacement
+    logger.warning("Skipped duplicate clue for round %s, player %s after %d retries (%s).",
+                   state.id, agent.id, MAX_DUPLICATE_RETRIES, outcome)
+    return None
 
 
 async def generate_agent_clue(
@@ -208,13 +283,15 @@ async def generate_agent_clue(
     agent: AgentConfig,
     previous_responses: list[AgentTurnResponse],
     *, client: InferenceClient,
+    non_imposter_examples: tuple[NonImposterClueExample, ...] = (),
+    avoid_clues: tuple[str, ...] = (),
 ) -> AgentTurnResponse:
     with latency.span("clue_graph", round_id=round_state.id, phase="clues",
                       agent_id=agent.id, turn_id=f"clue:{agent.id}"):
         imposter = agent.id == round_state.imposter_player_id
         context = ClueContext(
             secret_word=None if imposter else round_state.secret_word,
-            imposter_hint=round_state.imposter_hint if imposter else None,
+            topic=round_state.topic,
             previous_clues=tuple(
                 (round_state.player_names_by_id[r.agent_id], r.agent_response)
                 for r in previous_responses
@@ -225,7 +302,19 @@ async def generate_agent_clue(
             players=tuple(
                 (pid, round_state.player_names_by_id[pid]) for pid in round_state.playing_order
             ),
+            non_imposter_examples=non_imposter_examples if not imposter else (),
+            avoid_clues=avoid_clues,
+            human_examples=(
+                client.settings._human_clue_examples.get(round_state.secret_word.casefold(), ())
+                if not imposter else ()
+            ),
         )
+        if imposter and client.settings.imposter_clue_rag_enabled:
+            examples = await retrieve_clue_examples(
+                round_state.id, round_state.topic,
+                tuple(clue for _, clue in context.previous_clues), client,
+            )
+            context = replace(context, examples=examples)
         result = await run_clue(context, agent, client)
         return AgentTurnResponse(
             agent_id=agent.id, agent_name=round_state.player_names_by_id[agent.id],
@@ -256,22 +345,18 @@ def select_round_word(
     payload: CreateRoundRequest | None,
     settings: Settings,
 ) -> tuple[str, str]:
-    if payload is not None and payload.secret_word:
-        secret_word = payload.secret_word
-        imposter_hint = (
-            payload.imposter_hint
-            if payload.imposter_hint
-            else settings.fixed_imposter_hint
-        )
-        return secret_word, normalize_imposter_hint(imposter_hint)
-
-    if settings.word_selection_mode == "fixed":
-        secret_word = payload.secret_word if payload and payload.secret_word else settings.fixed_secret_word
-        imposter_hint = payload.imposter_hint if payload and payload.imposter_hint else settings.fixed_imposter_hint
-        return secret_word, normalize_imposter_hint(imposter_hint)
-
-    secret_word, imposter_hint = select_random_word()
-    return secret_word, normalize_imposter_hint(imposter_hint)
+    if not (payload and payload.secret_word) and settings.word_selection_mode != "fixed":
+        return select_random_word()
+    secret_word = payload.secret_word if payload and payload.secret_word else settings.fixed_secret_word
+    topic = payload.topic if payload else None
+    if topic is None and secret_word.strip().casefold() == settings.fixed_secret_word.strip().casefold():
+        topic = settings.fixed_topic
+    topic = normalize_topic(topic if topic is not None else find_word_topic(secret_word) or "")
+    if not topic:
+        raise GameError("invalid_input", "Provide a broader topic for a custom word outside the word bank.")
+    if topic_mentions_word(topic, secret_word):
+        raise GameError("invalid_input", "The topic cannot contain the secret word.")
+    return secret_word, topic
 
 
 async def create_round(
@@ -314,7 +399,7 @@ async def create_round(
             player_names_by_id[agent.id] = name
             used_names.add(name.casefold())
 
-    secret_word, imposter_hint = select_round_word(payload, settings)
+    secret_word, topic = select_round_word(payload, settings)
     prompt_technique = (
         payload.prompt_technique.strip()
         if payload is not None and payload.prompt_technique is not None
@@ -332,7 +417,7 @@ async def create_round(
     round_state = RoundState(
         id=str(uuid4()),
         secret_word=secret_word,
-        imposter_hint=imposter_hint,
+        topic=topic,
         imposter_player_id=choice(player_ids),
         status="generating_clues",
         playing_order=playing_order,
@@ -382,7 +467,7 @@ async def submit_word_feedback(
                 feedback = WordFeedbackModel(
                     round_id=round_id,
                     secret_word=state.secret_word,
-                    given_word=state.imposter_hint if imposter else state.secret_word,
+                    given_word=state.topic if imposter else state.secret_word,
                     user_role="imposter" if imposter else "player",
                     answer=payload.answer,
                 )

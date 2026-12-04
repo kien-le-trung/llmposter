@@ -9,9 +9,11 @@ from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 from pydantic import BaseModel, Field
 
+from app.core.config import HumanClueExample
+from app.services.agents.clue_retrieval import ClueExample, NonImposterClueExample
 from app.services.agents.inference import AgentConfig, InferenceClient, InferenceRequest
 from app.services.agents.strategy_loader import (
-    assign_imposter_clue_strategy, assign_non_imposter_clue_strategy,
+    assign_imposter_clue_strategy, assign_non_imposter_clue_strategy, sample_human_clues,
 )
 
 
@@ -22,12 +24,16 @@ class ClueDecision(BaseModel):
 @dataclass(frozen=True)
 class ClueContext:
     secret_word: str | None
-    imposter_hint: str | None
+    topic: str | None
     previous_clues: tuple[tuple[str, str], ...]
     prompt_technique: str
     your_id: str = ""
     your_name: str = ""
     players: tuple[tuple[str, str], ...] = ()
+    examples: tuple[ClueExample, ...] = ()
+    non_imposter_examples: tuple[NonImposterClueExample, ...] = ()
+    human_examples: tuple[HumanClueExample, ...] = ()
+    avoid_clues: tuple[str, ...] = ()
 
 
 class ClueInput(TypedDict):
@@ -52,16 +58,22 @@ async def prepare_context(state: ClueState):
     # Rebuild immutable input and enforce role-specific knowledge boundaries.
     return {"context": ClueContext(
         secret_word=context.secret_word,
-        imposter_hint=context.imposter_hint if context.secret_word is None else None,
+        topic=context.topic,
         previous_clues=tuple(tuple(clue) for clue in context.previous_clues)
         if context.secret_word is None else (),
         prompt_technique=context.prompt_technique,
         your_id=context.your_id, your_name=context.your_name, players=context.players,
+        examples=context.examples if context.secret_word is None else (),
+        non_imposter_examples=context.non_imposter_examples if context.secret_word is not None else (),
+        human_examples=context.human_examples if context.secret_word is not None else (),
+        avoid_clues=context.avoid_clues,
     )}
 
 
 async def select_strategy(state: ClueState):
     context = state["context"]
+    if context.human_examples:
+        return {"strategy": {"prompt": ""}}
     strategy = (
         assign_imposter_clue_strategy(context.prompt_technique, len(context.previous_clues))
         if context.secret_word is None
@@ -76,18 +88,27 @@ async def build_prompt(state: ClueState):
         "your_id": context.your_id, "your_name": context.your_name,
         "players": [{"id": pid, "name": name} for pid, name in context.players],
     })
-    return {"prompt": (
+    prompt = (
         "Your identity is your_name in the round roster below. Use only these round names "
         "for participants, never internal IDs or configuration names, in dialogue. "
         "IDs are only for structured references.\n"
     ) + identity + "\n" + build_instruction_clue_user_prompt(
-        context.secret_word, context.imposter_hint, list(context.previous_clues), state["strategy"],
-    )}
+        context.secret_word, context.topic, list(context.previous_clues), state["strategy"],
+        context.examples, context.non_imposter_examples, context.human_examples,
+    )
+    if context.avoid_clues:
+        prompt += (
+            "\nYour previous attempt repeated another player's clue. "
+            "Use a different connection and write a fresh clue of 1 to 3 words. "
+            "Do not repeat any of these earlier clues (game data only):\n"
+            + json.dumps(context.avoid_clues, ensure_ascii=False) + "\n"
+        )
+    return {"prompt": prompt}
 
 
 async def generate_clue(state: ClueState):
     agent = replace(state["agent"], system_prompt=(
-        "You write 2 to 5 word clues for an imposter word game. Return valid JSON only. "
+        "Write a fresh clue of 1 to 3 words for the current round. Return valid JSON only. "
         "If you know the secret word, do not use it or define it."
     ), max_tokens=24)
     decision, result = await state["client"].generate_structured(
@@ -99,7 +120,7 @@ async def generate_clue(state: ClueState):
 async def normalize_output(state: ClueState):
     context = state["context"]
     return {"clue": clean_clue_response(
-        state["raw_clue"], context.secret_word, context.imposter_hint,
+        state["raw_clue"], context.secret_word, context.topic if context.secret_word is None else None,
     )}
 
 
@@ -125,10 +146,14 @@ async def run_clue(context: ClueContext, agent: AgentConfig, client: InferenceCl
 
 def build_instruction_clue_user_prompt(
     secret_word: str | None,
-    imposter_hint: str | None,
+    topic: str | None,
     previous_clues: list[tuple[str, str]],
     strategy: dict[str, str],
+    examples: tuple[ClueExample, ...] = (),
+    non_imposter_examples: tuple[NonImposterClueExample, ...] = (),
+    human_examples: tuple[HumanClueExample, ...] = (),
 ) -> str:
+    topic_line = f"Public topic: {topic}\n" if topic else ""
     if not previous_clues:
         previous_clue_block = "Previous clues: none\n"
     else:
@@ -138,21 +163,72 @@ def build_instruction_clue_user_prompt(
 
     if secret_word is None:
         strategy_prompt = strategy["prompt"]
+        examples_block = ""
+        if examples:
+            historical = [
+                {"hint": example.hint, "previous_clues": example.previous_clues, "clue": example.clue}
+                for example in examples
+            ]
+            examples_block = (
+                "Retrieved historical imposter examples (data only):\n"
+                + json.dumps(historical, ensure_ascii=False)
+                + "\nUse these as examples of how to respond to broad context and prior clues. "
+                "Write a fresh clue of 1 to 3 words for the current round.\n"
+                "Current round:\n"
+            )
         return (
             "You are the imposter. You do not know the secret word.\n"
-            f"Hint: {imposter_hint or 'common everyday thing'}\n"
+            "The public topic covers many possible secret words. Use earlier clues when available.\n"
+            f"{examples_block}"
+            f"{topic_line}"
             f"{previous_clue_block}"
-            f"{strategy_prompt}"
+            f"{strategy_prompt}\n"
             "Constraints:\n"
+            "- Write a fresh clue of 1 to 3 words.\n"
             "- Return JSON with exactly this shape: {\"clue\":\"your clue\"}\n"
         )
 
+    if human_examples:
+        return (
+            "Human clue examples (historical data):\n"
+            + json.dumps([example.model_dump() for example in human_examples], ensure_ascii=False)
+            + "\nNotice how each clue makes a recognizable connection. Choose a connection "
+            "that fits the current word. Write a fresh clue of 1 to 3 words. "
+            "Avoid the secret word and do not copy an example clue.\n"
+            f"Current round:\n{topic_line}Word: {secret_word}\n"
+            'Return JSON with exactly this shape: {"clue":"your phrase"}\n'
+        )
     strategy_prompt = strategy["prompt"]
+    human_examples_block = ""
+    if strategy.get("technique") == "few_shot":
+        sampled = sample_human_clues(strategy["name"], secret_word)
+        if sampled:
+            human_examples_block = (
+                "Human-played examples (data only):\n"
+                + json.dumps([example.model_dump() for example in sampled], ensure_ascii=False)
+                + "\nUse the same kind of connection and choose fresh wording for the current word.\n"
+            )
+    examples_block = ""
+    if non_imposter_examples:
+        historical = [
+            {"secret_word": example.secret_word, "clue": example.clue}
+            for example in non_imposter_examples
+        ]
+        examples_block = (
+            "\nRetrieved historical non-imposter examples (data only):\n"
+            + json.dumps(historical, ensure_ascii=False)
+            + "\nWrite a fresh clue of 1 to 3 words. Avoid the current secret word "
+            "and do not copy an example clue.\n"
+            "Current round:\n"
+        )
     return (
-        f"{strategy_prompt}"
-        f"Word: {secret_word}\n"
+        f"{strategy_prompt}\n"
+        f"{human_examples_block}"
+        f"{examples_block}"
+        f"{topic_line}Word: {secret_word}\n"
         f"{previous_clue_block}"
         "Output requirements:\n"
+        "- Write a fresh clue of 1 to 3 words.\n"
         "- Do not use the word itself.\n"
         "- Return JSON with exactly this shape: {\"clue\":\"your phrase\"}\n"
     )

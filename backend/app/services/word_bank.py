@@ -13,7 +13,7 @@ WORD_BANK_PATH = DATA_DIR / "word_bank.json"
 @dataclass(frozen=True)
 class WordBankEntry:
     word: str
-    hint: str
+    topic: str
 
 
 class WordBankError(Exception):
@@ -28,19 +28,27 @@ def select_random_word(
         raise WordBankError("Word bank is empty")
 
     entry = choice_func(entries)
-    return entry.word, entry.hint
+    return entry.word, entry.topic
 
 
 def list_word_bank_entries() -> list[WordBankEntry]:
     return list(_load_word_bank_entries())
 
 
-def normalize_imposter_hint(hint: str) -> str:
-    match = re.search(r"[A-Za-z0-9][A-Za-z0-9'-]*", hint)
-    if match is None:
-        return "thing"
+def normalize_topic(topic: str) -> str:
+    return " ".join(topic.split())
 
-    return match.group(0)
+
+def topic_mentions_word(topic: str, word: str) -> bool:
+    normalized_word = normalize_topic(word).casefold()
+    return bool(normalized_word and re.search(
+        rf"(?<!\w){re.escape(normalized_word)}(?!\w)", normalize_topic(topic).casefold(),
+    ))
+
+
+def find_word_topic(word: str) -> str | None:
+    key = " ".join(word.casefold().split())
+    return next((entry.topic for entry in _load_word_bank_entries() if entry.word == key), None)
 
 
 @lru_cache
@@ -59,6 +67,8 @@ def _load_word_bank_entries() -> tuple[WordBankEntry, ...]:
     if not entries:
         raise WordBankError("Word bank is empty")
 
+    if len({entry.word for entry in entries}) != len(entries):
+        raise WordBankError("Word bank contains duplicate words")
     return entries
 
 
@@ -67,19 +77,17 @@ def _parse_word_bank_entry(index: int, entry: object) -> WordBankEntry:
         raise WordBankError(f"Word bank entry {index} must be an object")
 
     word = entry.get("word")
-    hint = entry.get("hint")
-    if not isinstance(word, str) or not isinstance(hint, str):
-        raise WordBankError(f"Word bank entry {index} must contain word and hint strings")
+    topic = entry.get("topic")
+    if not isinstance(word, str) or not isinstance(topic, str):
+        raise WordBankError(f"Word bank entry {index} must contain word and topic strings")
 
-    normalized_word = word.strip().lower()
-    normalized_hint = normalize_imposter_hint(hint).strip().lower()
+    normalized_word = " ".join(word.casefold().split())
+    normalized_topic = normalize_topic(topic)
     if not normalized_word:
         raise WordBankError(f"Word bank entry {index} has an empty word")
-    if not normalized_hint:
-        raise WordBankError(f"Word bank entry {index} has an empty hint")
-    if normalized_word == normalized_hint:
-        raise WordBankError(f"Word bank entry {index} uses the word as its hint: {word}")
-    if not re.fullmatch(r"[a-z][a-z'-]*", normalized_hint):
-        raise WordBankError(f"Word bank entry {index} hint must be one word: {hint}")
+    if not normalized_topic:
+        raise WordBankError(f"Word bank entry {index} has an empty topic")
+    if topic_mentions_word(normalized_topic, normalized_word):
+        raise WordBankError(f"Word bank entry {index} reveals its word in its topic")
 
-    return WordBankEntry(word=normalized_word, hint=normalized_hint)
+    return WordBankEntry(word=normalized_word, topic=normalized_topic)

@@ -61,7 +61,7 @@ Rounds use a random backend-selected noun by default. For repeatable testing, se
 ```env
 WORD_SELECTION_MODE=fixed
 FIXED_SECRET_WORD=satellite
-FIXED_IMPOSTER_HINT=Space, signals, or orbit
+FIXED_TOPIC=Space and astronomy
 ```
 
 Run the backend locally if you only need the API:
@@ -217,6 +217,19 @@ GLM 5.3 Flash was selected for low output cost and broad provider coverage.
 Provider prices and availability vary; game-specific latency has not been
 benchmarked. See the [OpenRouter model listing](https://openrouter.ai/z-ai/glm-5.3-flash).
 
+## Clue retrieval
+
+AI imposter clues save the public topic and earlier clues for future retrieval.
+After applying Alembic migrations, run
+`python -m app.services.agents.clue_retrieval` from `backend` with
+`GEMINI_API_KEY` configured. The command indexes examples from completed imposter
+wins and can be rerun as more rounds finish. Set `IMPOSTER_CLUE_RAG_ENABLED=true`
+to use those examples in live prompts. The same command indexes non-imposter
+examples from rounds the regular players won. Set
+`NON_IMPOSTER_CLUE_RAG_ENABLED=true` to use one shared lookup per round based on
+the secret word. The two roles use separate example pools. A failed or empty
+lookup falls back to the ordinary clue prompt.
+
 ## Free-flow discussion
 
 Players enter their name before starting (1–40 characters, trimmed). The API accepts
@@ -232,9 +245,9 @@ there are no raised hands, floor grants, or personalities. Human messages are
 saved immediately, independently of AI requests.
 
 At the start of each round's discussion, a temporary Yes/No pop-up asks whether
-the given word is suitable for The Chameleon (the hint for an imposter). Answers
+the given word is suitable for The Chameleon (the topic for an imposter). Answers
 are saved through `POST /rounds/{round_id}/word-feedback` to Neon's `word_feedback`
-table, with the round ID, secret word, shown word/hint, role, and timestamps.
+table, with the round ID, secret word, shown word or topic, role, and timestamps.
 The request accepts `{"answer": "yes"}` or `{"answer": "no"}`; retries update the
 same row. The pop-up closes after a confirmed save and offers retry on failure.
 The debate timer continues while the pop-up is open. Previously collected
@@ -271,7 +284,7 @@ Latency improvement has not been benchmarked.
 The browser polls every 500 ms using ordinary HTTP requests. There are no
 WebSockets, token streams, or message queues. Live model latency is unmeasured.
 
-Each AI sees only its own role and word or hint, public identities, clues, and
+Each AI sees its own role, the shared topic, public identities, clues, and
 published discussion. Votes use the configured OpenRouter model.
 The timer closes discussion immediately; unsent human text stays as a draft.
 New messages scroll into view only when the reader is already near the bottom.

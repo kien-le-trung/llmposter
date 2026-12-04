@@ -1,2002 +1,1514 @@
 [
   {
     "word": "unc chapel hill",
-    "hint": "North Carolina"
+    "topic": "Schools and learning"
   },
   {
     "word": "day",
-    "hint": "sunlight"
-  },
-  {
-    "word": "life",
-    "hint": "existence"
+    "topic": "Calendar and time"
   },
   {
     "word": "family",
-    "hint": "relatives"
-  },
-  {
-    "word": "might",
-    "hint": "strength"
+    "topic": "Personal relationships"
   },
   {
     "word": "money",
-    "hint": "currency"
+    "topic": "Finance and trade"
   },
   {
     "word": "days",
-    "hint": "calendar"
+    "topic": "Calendar and time"
   },
   {
     "word": "night",
-    "hint": "darkness"
+    "topic": "Calendar and time"
   },
   {
     "word": "god",
-    "hint": "belief"
+    "topic": "Faith and beliefs"
   },
   {
     "word": "government",
-    "hint": "organization"
-  },
-  {
-    "word": "system",
-    "hint": "network"
-  },
-  {
-    "word": "person",
-    "hint": "individual"
+    "topic": "Civic life"
   },
   {
     "word": "music",
-    "hint": "sound"
+    "topic": "Art and culture"
   },
   {
     "word": "country",
-    "hint": "territory"
+    "topic": "Geography"
   },
   {
     "word": "children",
-    "hint": "juvenile"
-  },
-  {
-    "word": "area",
-    "hint": "region"
-  },
-  {
-    "word": "law",
-    "hint": "court"
+    "topic": "Personal relationships"
   },
   {
     "word": "car",
-    "hint": "highway"
+    "topic": "Travel and mobility"
   },
   {
     "word": "president",
-    "hint": "representative"
+    "topic": "Civic life"
   },
   {
     "word": "story",
-    "hint": "message"
-  },
-  {
-    "word": "health",
-    "hint": "welfare"
+    "topic": "Books and publishing"
   },
   {
     "word": "news",
-    "hint": "information"
+    "topic": "Language and communication"
   },
   {
     "word": "information",
-    "hint": "message"
+    "topic": "Thinking and learning"
   },
   {
     "word": "thanks",
-    "hint": "acknowledgement"
+    "topic": "Language and communication"
   },
   {
     "word": "video",
-    "hint": "telecom"
+    "topic": "Screen media"
   },
   {
     "word": "fact",
-    "hint": "information"
+    "topic": "Thinking and learning"
   },
   {
     "word": "death",
-    "hint": "solemn"
-  },
-  {
-    "word": "food",
-    "hint": "matter"
+    "topic": "Health and medicine"
   },
   {
     "word": "office",
-    "hint": "establishment"
-  },
-  {
-    "word": "problem",
-    "hint": "difficulty"
+    "topic": "Business and work"
   },
   {
     "word": "history",
-    "hint": "past"
-  },
-  {
-    "word": "girl",
-    "hint": "woman"
+    "topic": "Social sciences"
   },
   {
     "word": "friend",
-    "hint": "companion"
+    "topic": "Personal relationships"
   },
   {
     "word": "idea",
-    "hint": "thought"
+    "topic": "Thinking and learning"
   },
   {
     "word": "series",
-    "hint": "order"
-  },
-  {
-    "word": "woman",
-    "hint": "female"
+    "topic": "Screen media"
   },
   {
     "word": "data",
-    "hint": "information"
+    "topic": "Computing"
   },
   {
     "word": "development",
-    "hint": "improvement"
+    "topic": "Business and work"
   },
   {
     "word": "heart",
-    "hint": "pulse"
+    "topic": "Anatomy and senses"
   },
   {
     "word": "child",
-    "hint": "juvenile"
-  },
-  {
-    "word": "fun",
-    "hint": "recreation"
+    "topic": "Personal relationships"
   },
   {
     "word": "media",
-    "hint": "broadcast"
-  },
-  {
-    "word": "art",
-    "hint": "creation"
+    "topic": "Language and communication"
   },
   {
     "word": "education",
-    "hint": "learning"
+    "topic": "Schools and learning"
   },
   {
     "word": "son",
-    "hint": "almighty"
+    "topic": "Personal relationships"
   },
   {
     "word": "street",
-    "hint": "thoroughfare"
+    "topic": "Urban infrastructure"
   },
   {
     "word": "college",
-    "hint": "campus"
-  },
-  {
-    "word": "example",
-    "hint": "information"
+    "topic": "Schools and learning"
   },
   {
     "word": "london",
-    "hint": "capital"
+    "topic": "Geography"
   },
   {
     "word": "song",
-    "hint": "piece"
+    "topic": "Art and culture"
   },
   {
     "word": "month",
-    "hint": "amount"
+    "topic": "Calendar and time"
   },
   {
     "word": "moment",
-    "hint": "point"
+    "topic": "Calendar and time"
   },
   {
     "word": "road",
-    "hint": "way"
+    "topic": "Urban infrastructure"
   },
   {
     "word": "town",
-    "hint": "community"
+    "topic": "Urban infrastructure"
   },
   {
     "word": "department",
-    "hint": "division"
+    "topic": "Civic life"
   },
   {
     "word": "energy",
-    "hint": "strength"
+    "topic": "Science and environment"
   },
   {
     "word": "wife",
-    "hint": "woman"
+    "topic": "Personal relationships"
   },
   {
     "word": "america",
-    "hint": "land"
+    "topic": "Geography"
   },
   {
     "word": "eyes",
-    "hint": "vision"
+    "topic": "Anatomy and senses"
   },
   {
     "word": "period",
-    "hint": "amount"
+    "topic": "Calendar and time"
   },
   {
     "word": "county",
-    "hint": "region"
+    "topic": "Urban infrastructure"
   },
   {
     "word": "industry",
-    "hint": "enterprise"
+    "topic": "Business and work"
   },
   {
     "word": "player",
-    "hint": "contestant"
+    "topic": "Sport and competition"
   },
   {
     "word": "event",
-    "hint": "circumstance"
+    "topic": "Social gatherings"
   },
   {
     "word": "hour",
-    "hint": "amount"
-  },
-  {
-    "word": "member",
-    "hint": "associate"
-  },
-  {
-    "word": "boy",
-    "hint": "male"
+    "topic": "Calendar and time"
   },
   {
     "word": "policy",
-    "hint": "rule"
+    "topic": "Civic life"
   },
   {
     "word": "society",
-    "hint": "association"
+    "topic": "Social sciences"
   },
   {
     "word": "movie",
-    "hint": "show"
+    "topic": "Screen media"
   },
   {
     "word": "performance",
-    "hint": "show"
-  },
-  {
-    "word": "role",
-    "hint": "duty"
+    "topic": "Art and culture"
   },
   {
     "word": "director",
-    "hint": "administrator"
+    "topic": "Screen media"
   },
   {
     "word": "production",
-    "hint": "manufacturing"
+    "topic": "Business and work"
   },
   {
     "word": "management",
-    "hint": "leadership"
+    "topic": "Business and work"
   },
   {
     "word": "england",
-    "hint": "country"
+    "topic": "Geography"
   },
   {
     "word": "mom",
-    "hint": "mother"
-  },
-  {
-    "word": "science",
-    "hint": "experiment"
+    "topic": "Personal relationships"
   },
   {
     "word": "attention",
-    "hint": "process"
+    "topic": "Thinking and learning"
   },
   {
     "word": "brother",
-    "hint": "kinsman"
+    "topic": "Personal relationships"
   },
   {
     "word": "football",
-    "hint": "touchdown"
+    "topic": "Sport and competition"
   },
   {
     "word": "property",
-    "hint": "possession"
+    "topic": "Business and work"
   },
   {
     "word": "china",
-    "hint": "porcelain"
+    "topic": "Geography"
   },
   {
     "word": "hell",
-    "hint": "underworld"
-  },
-  {
-    "word": "language",
-    "hint": "text"
+    "topic": "Faith and beliefs"
   },
   {
     "word": "decision",
-    "hint": "choice"
-  },
-  {
-    "word": "situation",
-    "hint": "status"
+    "topic": "Thinking and learning"
   },
   {
     "word": "council",
-    "hint": "assembly"
+    "topic": "Civic life"
   },
   {
     "word": "door",
-    "hint": "barrier"
+    "topic": "Buildings and interiors"
   },
   {
     "word": "election",
-    "hint": "vote"
+    "topic": "Civic life"
   },
   {
     "word": "hair",
-    "hint": "cover"
+    "topic": "Anatomy and senses"
   },
   {
     "word": "daughter",
-    "hint": "kid"
+    "topic": "Personal relationships"
   },
   {
     "word": "hospital",
-    "hint": "doctor"
-  },
-  {
-    "word": "loss",
-    "hint": "possession"
-  },
-  {
-    "word": "version",
-    "hint": "interpretation"
+    "topic": "Health and medicine"
   },
   {
     "word": "army",
-    "hint": "soldiers"
+    "topic": "Military and conflict"
   },
   {
     "word": "australia",
-    "hint": "land"
+    "topic": "Geography"
   },
   {
     "word": "goal",
-    "hint": "objective"
+    "topic": "Sport and competition"
   },
   {
     "word": "sea",
-    "hint": "coast"
-  },
-  {
-    "word": "sir",
-    "hint": "patrician"
-  },
-  {
-    "word": "success",
-    "hint": "achievement"
-  },
-  {
-    "word": "ways",
-    "hint": "methods"
+    "topic": "Natural landscapes"
   },
   {
     "word": "truth",
-    "hint": "fact"
+    "topic": "Thinking and learning"
   },
   {
     "word": "europe",
-    "hint": "continent"
-  },
-  {
-    "word": "george",
-    "hint": "name"
+    "topic": "Geography"
   },
   {
     "word": "india",
-    "hint": "land"
+    "topic": "Geography"
   },
   {
     "word": "percent",
-    "hint": "proportion"
+    "topic": "Measurements"
   },
   {
     "word": "growth",
-    "hint": "process"
-  },
-  {
-    "word": "paul",
-    "hint": "apostle"
+    "topic": "Business and work"
   },
   {
     "word": "response",
-    "hint": "effect"
+    "topic": "Language and communication"
   },
   {
     "word": "river",
-    "hint": "stream"
+    "topic": "Natural landscapes"
   },
   {
     "word": "album",
-    "hint": "medium"
+    "topic": "Art and culture"
   },
   {
     "word": "century",
-    "hint": "hundred"
+    "topic": "Calendar and time"
   },
   {
     "word": "peace",
-    "hint": "order"
+    "topic": "Military and conflict"
   },
   {
     "word": "student",
-    "hint": "enrollee"
-  },
-  {
-    "word": "addition",
-    "hint": "element"
-  },
-  {
-    "word": "association",
-    "hint": "organization"
+    "topic": "Schools and learning"
   },
   {
     "word": "committee",
-    "hint": "panel"
+    "topic": "Civic life"
   },
   {
     "word": "conference",
-    "hint": "meeting"
-  },
-  {
-    "word": "difference",
-    "hint": "variation"
+    "topic": "Social gatherings"
   },
   {
     "word": "island",
-    "hint": "earth"
+    "topic": "Natural landscapes"
   },
   {
     "word": "population",
-    "hint": "people"
+    "topic": "Social sciences"
   },
   {
     "word": "treatment",
-    "hint": "attention"
-  },
-  {
-    "word": "ass",
-    "hint": "donkey"
+    "topic": "Health and medicine"
   },
   {
     "word": "california",
-    "hint": "state"
-  },
-  {
-    "word": "despite",
-    "hint": "although"
+    "topic": "Geography"
   },
   {
     "word": "region",
-    "hint": "piece"
+    "topic": "Geography"
   },
   {
     "word": "feet",
-    "hint": "bottom"
+    "topic": "Anatomy and senses"
   },
   {
     "word": "jesus",
-    "hint": "messiah"
+    "topic": "Faith and beliefs"
   },
   {
     "word": "sale",
-    "hint": "commerce"
+    "topic": "Business and work"
   },
   {
     "word": "nature",
-    "hint": "cause"
+    "topic": "Science and environment"
   },
   {
     "word": "canada",
-    "hint": "land"
+    "topic": "Geography"
   },
   {
     "word": "computer",
-    "hint": "processor"
+    "topic": "Computing"
   },
   {
     "word": "construction",
-    "hint": "creation"
+    "topic": "Buildings and interiors"
   },
   {
     "word": "episode",
-    "hint": "occurrence"
+    "topic": "Screen media"
   },
   {
     "word": "income",
-    "hint": "gain"
+    "topic": "Finance and trade"
   },
   {
     "word": "justice",
-    "hint": "judgement"
+    "topic": "Law and public safety"
   },
   {
     "word": "manager",
-    "hint": "administrator"
-  },
-  {
-    "word": "movement",
-    "hint": "change"
+    "topic": "Business and work"
   },
   {
     "word": "photo",
-    "hint": "representation"
-  },
-  {
-    "word": "safety",
-    "hint": "status"
+    "topic": "Art and culture"
   },
   {
     "word": "scene",
-    "hint": "area"
+    "topic": "Screen media"
   },
   {
     "word": "statement",
-    "hint": "message"
-  },
-  {
-    "word": "collection",
-    "hint": "gathering"
+    "topic": "Language and communication"
   },
   {
     "word": "friday",
-    "hint": "weekday"
+    "topic": "Calendar and time"
   },
   {
     "word": "dad",
-    "hint": "father"
+    "topic": "Personal relationships"
   },
   {
     "word": "hotel",
-    "hint": "edifice"
-  },
-  {
-    "word": "lady",
-    "hint": "woman"
+    "topic": "Social gatherings"
   },
   {
     "word": "leader",
-    "hint": "captain"
-  },
-  {
-    "word": "nobody",
-    "hint": "anonymous"
+    "topic": "Military and conflict"
   },
   {
     "word": "product",
-    "hint": "artifact"
+    "topic": "Business and work"
   },
   {
     "word": "secretary",
-    "hint": "assistant"
+    "topic": "Business and work"
   },
   {
     "word": "sister",
-    "hint": "brother"
+    "topic": "Personal relationships"
   },
   {
     "word": "unit",
-    "hint": "measure"
+    "topic": "Measurements"
   },
   {
     "word": "degree",
-    "hint": "angle"
+    "topic": "Schools and learning"
   },
   {
     "word": "france",
-    "hint": "europe"
+    "topic": "Geography"
   },
   {
     "word": "insurance",
-    "hint": "risk"
+    "topic": "Finance and trade"
   },
   {
     "word": "opinion",
-    "hint": "view"
+    "topic": "Language and communication"
   },
   {
     "word": "administration",
-    "hint": "government"
+    "topic": "Civic life"
   },
   {
     "word": "cancer",
-    "hint": "tumor"
+    "topic": "Health and medicine"
   },
   {
     "word": "defense",
-    "hint": "shield"
-  },
-  {
-    "word": "direction",
-    "hint": "north"
+    "topic": "Military and conflict"
   },
   {
     "word": "russia",
-    "hint": "siberia"
+    "topic": "Geography"
   },
   {
     "word": "africa",
-    "hint": "continent"
-  },
-  {
-    "word": "effort",
-    "hint": "work"
-  },
-  {
-    "word": "operation",
-    "hint": "procedure"
+    "topic": "Geography"
   },
   {
     "word": "organization",
-    "hint": "structure"
+    "topic": "Business and work"
   },
   {
     "word": "sunday",
-    "hint": "weekend"
+    "topic": "Calendar and time"
   },
   {
     "word": "analysis",
-    "hint": "examination"
+    "topic": "Thinking and learning"
   },
   {
     "word": "christmas",
-    "hint": "holiday"
-  },
-  {
-    "word": "competition",
-    "hint": "contest"
-  },
-  {
-    "word": "luck",
-    "hint": "fortune"
+    "topic": "Social gatherings"
   },
   {
     "word": "marriage",
-    "hint": "union"
+    "topic": "Personal relationships"
   },
   {
     "word": "congress",
-    "hint": "legislature"
+    "topic": "Civic life"
   },
   {
     "word": "disease",
-    "hint": "illness"
+    "topic": "Health and medicine"
   },
   {
     "word": "germany",
-    "hint": "europe"
+    "topic": "Geography"
   },
   {
     "word": "professor",
-    "hint": "teacher"
+    "topic": "Schools and learning"
   },
   {
     "word": "crime",
-    "hint": "felony"
-  },
-  {
-    "word": "smith",
-    "hint": "forge"
+    "topic": "Law and public safety"
   },
   {
     "word": "texas",
-    "hint": "state"
+    "topic": "Geography"
   },
   {
     "word": "advice",
-    "hint": "counsel"
+    "topic": "Language and communication"
   },
   {
     "word": "agreement",
-    "hint": "pact"
+    "topic": "Language and communication"
   },
   {
     "word": "equipment",
-    "hint": "gear"
+    "topic": "Business and work"
   },
   {
     "word": "nation",
-    "hint": "country"
-  },
-  {
-    "word": "peter",
-    "hint": "apostle"
+    "topic": "Geography"
   },
   {
     "word": "teacher",
-    "hint": "school"
+    "topic": "Schools and learning"
   },
   {
     "word": "theory",
-    "hint": "science"
+    "topic": "Science and environment"
   },
   {
     "word": "agency",
-    "hint": "bureau"
+    "topic": "Civic life"
   },
   {
     "word": "camera",
-    "hint": "photography"
+    "topic": "Art and culture"
   },
   {
     "word": "cell",
-    "hint": "biology"
+    "topic": "Science and environment"
   },
   {
     "word": "economy",
-    "hint": "trade"
-  },
-  {
-    "word": "environment",
-    "hint": "nature"
+    "topic": "Finance and trade"
   },
   {
     "word": "hall",
-    "hint": "corridor"
+    "topic": "Buildings and interiors"
   },
   {
     "word": "mission",
-    "hint": "assignment"
+    "topic": "Military and conflict"
   },
   {
     "word": "politics",
-    "hint": "government"
+    "topic": "Civic life"
   },
   {
     "word": "saturday",
-    "hint": "weekend"
+    "topic": "Calendar and time"
   },
   {
     "word": "trial",
-    "hint": "court"
+    "topic": "Law and public safety"
   },
   {
     "word": "application",
-    "hint": "software"
+    "topic": "Computing"
   },
   {
     "word": "coffee",
-    "hint": "caffeine"
-  },
-  {
-    "word": "division",
-    "hint": "split"
-  },
-  {
-    "word": "freedom",
-    "hint": "liberty"
+    "topic": "Food and drink"
   },
   {
     "word": "library",
-    "hint": "shelves"
-  },
-  {
-    "word": "location",
-    "hint": "place"
+    "topic": "Schools and learning"
   },
   {
     "word": "protection",
-    "hint": "shield"
-  },
-  {
-    "word": "robert",
-    "hint": "name"
+    "topic": "Law and public safety"
   },
   {
     "word": "speech",
-    "hint": "address"
+    "topic": "Language and communication"
   },
   {
     "word": "airport",
-    "hint": "runway"
+    "topic": "Urban infrastructure"
   },
   {
     "word": "engine",
-    "hint": "motor"
+    "topic": "Travel and mobility"
   },
   {
     "word": "investment",
-    "hint": "stock"
+    "topic": "Finance and trade"
   },
   {
     "word": "solution",
-    "hint": "puzzle"
-  },
-  {
-    "word": "thomas",
-    "hint": "twin"
+    "topic": "Thinking and learning"
   },
   {
     "word": "cent",
-    "hint": "penny"
+    "topic": "Finance and trade"
   },
   {
     "word": "chicago",
-    "hint": "illinois"
+    "topic": "Geography"
   },
   {
     "word": "lake",
-    "hint": "water"
+    "topic": "Natural landscapes"
   },
   {
     "word": "owner",
-    "hint": "master"
-  },
-  {
-    "word": "tom",
-    "hint": "name"
+    "topic": "Business and work"
   },
   {
     "word": "arms",
-    "hint": "limbs"
+    "topic": "Military and conflict"
   },
   {
     "word": "estate",
-    "hint": "property"
-  },
-  {
-    "word": "faith",
-    "hint": "trust"
+    "topic": "Business and work"
   },
   {
     "word": "generation",
-    "hint": "offspring"
-  },
-  {
-    "word": "louis",
-    "hint": "king"
+    "topic": "Social sciences"
   },
   {
     "word": "paris",
-    "hint": "eiffel"
+    "topic": "Geography"
   },
   {
     "word": "village",
-    "hint": "hamlet"
+    "topic": "Urban infrastructure"
   },
   {
     "word": "agent",
-    "hint": "spy"
-  },
-  {
-    "word": "basis",
-    "hint": "foundation"
-  },
-  {
-    "word": "dude",
-    "hint": "buddy"
-  },
-  {
-    "word": "foundation",
-    "hint": "base"
+    "topic": "Business and work"
   },
   {
     "word": "memory",
-    "hint": "recollection"
+    "topic": "Thinking and learning"
   },
   {
     "word": "soul",
-    "hint": "life"
+    "topic": "Faith and beliefs"
   },
   {
     "word": "artist",
-    "hint": "creator"
+    "topic": "Art and culture"
   },
   {
     "word": "edition",
-    "hint": "version"
-  },
-  {
-    "word": "method",
-    "hint": "procedure"
-  },
-  {
-    "word": "mike",
-    "hint": "name"
+    "topic": "Books and publishing"
   },
   {
     "word": "monday",
-    "hint": "week"
-  },
-  {
-    "word": "option",
-    "hint": "choice"
+    "topic": "Calendar and time"
   },
   {
     "word": "prison",
-    "hint": "jail"
-  },
-  {
-    "word": "remains",
-    "hint": "leftovers"
+    "topic": "Law and public safety"
   },
   {
     "word": "senate",
-    "hint": "legislature"
-  },
-  {
-    "word": "somebody",
-    "hint": "someone"
-  },
-  {
-    "word": "strength",
-    "hint": "power"
+    "topic": "Civic life"
   },
   {
     "word": "window",
-    "hint": "glass"
+    "topic": "Buildings and interiors"
   },
   {
     "word": "winner",
-    "hint": "prize"
+    "topic": "Sport and competition"
   },
   {
     "word": "christ",
-    "hint": "savior"
+    "topic": "Faith and beliefs"
   },
   {
     "word": "television",
-    "hint": "broadcast"
+    "topic": "Screen media"
   },
   {
     "word": "usa",
-    "hint": "country"
+    "topic": "Geography"
   },
   {
     "word": "dinner",
-    "hint": "meal"
-  },
-  {
-    "word": "mary",
-    "hint": "name"
+    "topic": "Food and drink"
   },
   {
     "word": "van",
-    "hint": "truck"
+    "topic": "Travel and mobility"
   },
   {
     "word": "wood",
-    "hint": "tree"
-  },
-  {
-    "word": "charles",
-    "hint": "name"
+    "topic": "Buildings and interiors"
   },
   {
     "word": "concept",
-    "hint": "idea"
-  },
-  {
-    "word": "inc",
-    "hint": "company"
+    "topic": "Thinking and learning"
   },
   {
     "word": "israel",
-    "hint": "jerusalem"
+    "topic": "Geography"
   },
   {
     "word": "journal",
-    "hint": "diary"
+    "topic": "Books and publishing"
   },
   {
     "word": "leadership",
-    "hint": "guidance"
+    "topic": "Business and work"
   },
   {
     "word": "length",
-    "hint": "distance"
+    "topic": "Measurements"
   },
   {
     "word": "software",
-    "hint": "program"
+    "topic": "Computing"
   },
   {
     "word": "apple",
-    "hint": "orchard"
+    "topic": "Food and drink"
   },
   {
     "word": "birthday",
-    "hint": "party"
-  },
-  {
-    "word": "connection",
-    "hint": "link"
-  },
-  {
-    "word": "fellow",
-    "hint": "companion"
+    "topic": "Personal relationships"
   },
   {
     "word": "florida",
-    "hint": "coast"
+    "topic": "Geography"
   },
   {
     "word": "vehicle",
-    "hint": "car"
+    "topic": "Travel and mobility"
   },
   {
     "word": "volume",
-    "hint": "size"
-  },
-  {
-    "word": "beauty",
-    "hint": "attractive"
+    "topic": "Measurements"
   },
   {
     "word": "conversation",
-    "hint": "chat"
+    "topic": "Language and communication"
   },
   {
     "word": "driver",
-    "hint": "vehicle"
+    "topic": "Travel and mobility"
   },
   {
     "word": "investigation",
-    "hint": "probe"
+    "topic": "Law and public safety"
   },
   {
     "word": "mexico",
-    "hint": "latin"
-  },
-  {
-    "word": "variety",
-    "hint": "diversity"
+    "topic": "Geography"
   },
   {
     "word": "violence",
-    "hint": "force"
+    "topic": "Law and public safety"
   },
   {
     "word": "youth",
-    "hint": "age"
-  },
-  {
-    "word": "henry",
-    "hint": "name"
+    "topic": "Personal relationships"
   },
   {
     "word": "injury",
-    "hint": "hurt"
+    "topic": "Health and medicine"
   },
   {
     "word": "magazine",
-    "hint": "periodical"
-  },
-  {
-    "word": "martin",
-    "hint": "name"
+    "topic": "Books and publishing"
   },
   {
     "word": "parliament",
-    "hint": "government"
+    "topic": "Civic life"
   },
   {
     "word": "religion",
-    "hint": "faith"
+    "topic": "Faith and beliefs"
   },
   {
     "word": "strategy",
-    "hint": "plan"
+    "topic": "Thinking and learning"
   },
   {
     "word": "audience",
-    "hint": "public"
+    "topic": "Art and culture"
   },
   {
     "word": "description",
-    "hint": "words"
-  },
-  {
-    "word": "jones",
-    "hint": "smith"
+    "topic": "Language and communication"
   },
   {
     "word": "mountain",
-    "hint": "summit"
-  },
-  {
-    "word": "presence",
-    "hint": "existence"
-  },
-  {
-    "word": "reaction",
-    "hint": "response"
+    "topic": "Natural landscapes"
   },
   {
     "word": "tea",
-    "hint": "coffee"
+    "topic": "Food and drink"
   },
   {
     "word": "victory",
-    "hint": "triumph"
+    "topic": "Sport and competition"
   },
   {
     "word": "afternoon",
-    "hint": "morning"
+    "topic": "Calendar and time"
   },
   {
     "word": "britain",
-    "hint": "england"
-  },
-  {
-    "word": "clothes",
-    "hint": "shirt"
+    "topic": "Geography"
   },
   {
     "word": "emergency",
-    "hint": "urgent"
-  },
-  {
-    "word": "failure",
-    "hint": "success"
+    "topic": "Health and medicine"
   },
   {
     "word": "festival",
-    "hint": "party"
+    "topic": "Social gatherings"
   },
   {
     "word": "hello",
-    "hint": "greeting"
-  },
-  {
-    "word": "johnson",
-    "hint": "smith"
+    "topic": "Language and communication"
   },
   {
     "word": "prince",
-    "hint": "royalty"
-  },
-  {
-    "word": "scott",
-    "hint": "william"
-  },
-  {
-    "word": "session",
-    "hint": "meeting"
+    "topic": "Civic life"
   },
   {
     "word": "valley",
-    "hint": "hill"
+    "topic": "Natural landscapes"
   },
   {
     "word": "accident",
-    "hint": "incident"
+    "topic": "Law and public safety"
   },
   {
     "word": "climate",
-    "hint": "weather"
+    "topic": "Science and environment"
   },
   {
     "word": "discussion",
-    "hint": "conversation"
-  },
-  {
-    "word": "duty",
-    "hint": "responsibility"
+    "topic": "Language and communication"
   },
   {
     "word": "governor",
-    "hint": "leader"
+    "topic": "Civic life"
   },
   {
     "word": "museum",
-    "hint": "gallery"
+    "topic": "Art and culture"
   },
   {
     "word": "path",
-    "hint": "trail"
-  },
-  {
-    "word": "vice",
-    "hint": "deputy"
+    "topic": "Urban infrastructure"
   },
   {
     "word": "arts",
-    "hint": "culture"
+    "topic": "Art and culture"
   },
   {
     "word": "beer",
-    "hint": "brewery"
-  },
-  {
-    "word": "dick",
-    "hint": "penis"
+    "topic": "Food and drink"
   },
   {
     "word": "enemy",
-    "hint": "foe"
+    "topic": "Military and conflict"
   },
   {
     "word": "intelligence",
-    "hint": "iq"
+    "topic": "Thinking and learning"
   },
   {
     "word": "ocean",
-    "hint": "tide"
-  },
-  {
-    "word": "appearance",
-    "hint": "dress"
+    "topic": "Natural landscapes"
   },
   {
     "word": "attorney",
-    "hint": "lawyer"
+    "topic": "Law and public safety"
   },
   {
     "word": "behavior",
-    "hint": "conduct"
-  },
-  {
-    "word": "ben",
-    "hint": "name"
+    "topic": "Social sciences"
   },
   {
     "word": "debt",
-    "hint": "loan"
+    "topic": "Finance and trade"
   },
   {
     "word": "tech",
-    "hint": "gadget"
+    "topic": "Computing"
   },
   {
     "word": "user",
-    "hint": "account"
+    "topic": "Computing"
   },
   {
     "word": "writer",
-    "hint": "author"
-  },
-  {
-    "word": "communication",
-    "hint": "message"
+    "topic": "Books and publishing"
   },
   {
     "word": "girlfriend",
-    "hint": "partner"
+    "topic": "Personal relationships"
   },
   {
     "word": "hero",
-    "hint": "villain"
+    "topic": "Art and culture"
   },
   {
     "word": "planet",
-    "hint": "star"
+    "topic": "Science and environment"
   },
   {
     "word": "restaurant",
-    "hint": "menu"
+    "topic": "Food and drink"
   },
   {
     "word": "scotland",
-    "hint": "highland"
+    "topic": "Geography"
   },
   {
     "word": "boston",
-    "hint": "massachusetts"
+    "topic": "Geography"
   },
   {
     "word": "device",
-    "hint": "gadget"
+    "topic": "Computing"
   },
   {
     "word": "drama",
-    "hint": "theater"
-  },
-  {
-    "word": "entry",
-    "hint": "door"
+    "topic": "Screen media"
   },
   {
     "word": "era",
-    "hint": "time"
+    "topic": "Calendar and time"
   },
   {
     "word": "lawyer",
-    "hint": "attorney"
+    "topic": "Law and public safety"
   },
   {
     "word": "legs",
-    "hint": "limbs"
+    "topic": "Anatomy and senses"
   },
   {
     "word": "platform",
-    "hint": "foundation"
+    "topic": "Computing"
   },
   {
     "word": "squad",
-    "hint": "team"
-  },
-  {
-    "word": "williams",
-    "hint": "john"
+    "topic": "Military and conflict"
   },
   {
     "word": "candidate",
-    "hint": "nominee"
+    "topic": "Civic life"
   },
   {
     "word": "ireland",
-    "hint": "eire"
+    "topic": "Geography"
   },
   {
     "word": "italy",
-    "hint": "rome"
+    "topic": "Geography"
   },
   {
     "word": "jersey",
-    "hint": "shirt"
+    "topic": "Sport and competition"
   },
   {
     "word": "leg",
-    "hint": "limb"
-  },
-  {
-    "word": "max",
-    "hint": "limit"
+    "topic": "Anatomy and senses"
   },
   {
     "word": "payment",
-    "hint": "fee"
+    "topic": "Finance and trade"
   },
   {
     "word": "sector",
-    "hint": "zone"
+    "topic": "Business and work"
   },
   {
     "word": "studio",
-    "hint": "set"
+    "topic": "Screen media"
   },
   {
     "word": "actor",
-    "hint": "role"
+    "topic": "Screen media"
   },
   {
     "word": "apartment",
-    "hint": "flat"
+    "topic": "Buildings and interiors"
   },
   {
     "word": "asia",
-    "hint": "continent"
+    "topic": "Geography"
   },
   {
     "word": "chapter",
-    "hint": "section"
+    "topic": "Books and publishing"
   },
   {
     "word": "confidence",
-    "hint": "trust"
+    "topic": "Thinking and learning"
   },
   {
     "word": "kitchen",
-    "hint": "cooking"
+    "topic": "Buildings and interiors"
   },
   {
     "word": "korea",
-    "hint": "asia"
-  },
-  {
-    "word": "acts",
-    "hint": "actions"
+    "topic": "Geography"
   },
   {
     "word": "aircraft",
-    "hint": "plane"
+    "topic": "Travel and mobility"
   },
   {
     "word": "argument",
-    "hint": "debate"
+    "topic": "Language and communication"
   },
   {
     "word": "distribution",
-    "hint": "delivery"
+    "topic": "Business and work"
   },
   {
     "word": "revenue",
-    "hint": "income"
-  },
-  {
-    "word": "sam",
-    "hint": "name"
-  },
-  {
-    "word": "talent",
-    "hint": "gift"
+    "topic": "Finance and trade"
   },
   {
     "word": "temperature",
-    "hint": "heat"
+    "topic": "Science and environment"
   },
   {
     "word": "authorities",
-    "hint": "police"
+    "topic": "Civic life"
   },
   {
     "word": "context",
-    "hint": "setting"
+    "topic": "Thinking and learning"
   },
   {
     "word": "coverage",
-    "hint": "news"
+    "topic": "Language and communication"
   },
   {
     "word": "meat",
-    "hint": "beef"
+    "topic": "Food and drink"
   },
   {
     "word": "ministry",
-    "hint": "government"
-  },
-  {
-    "word": "mode",
-    "hint": "setting"
+    "topic": "Civic life"
   },
   {
     "word": "stadium",
-    "hint": "field"
+    "topic": "Urban infrastructure"
   },
   {
     "word": "surgery",
-    "hint": "operation"
+    "topic": "Health and medicine"
   },
   {
     "word": "tuesday",
-    "hint": "week"
+    "topic": "Calendar and time"
   },
   {
     "word": "vision",
-    "hint": "sight"
-  },
-  {
-    "word": "crisis",
-    "hint": "emergency"
-  },
-  {
-    "word": "daniel",
-    "hint": "name"
+    "topic": "Anatomy and senses"
   },
   {
     "word": "editor",
-    "hint": "writer"
+    "topic": "Books and publishing"
   },
   {
     "word": "iran",
-    "hint": "country"
+    "topic": "Geography"
   },
   {
     "word": "kingdom",
-    "hint": "throne"
+    "topic": "Civic life"
   },
   {
     "word": "literature",
-    "hint": "book"
+    "topic": "Books and publishing"
   },
   {
     "word": "mayor",
-    "hint": "leader"
-  },
-  {
-    "word": "selection",
-    "hint": "choice"
+    "topic": "Civic life"
   },
   {
     "word": "suicide",
-    "hint": "self"
+    "topic": "Health and medicine"
   },
   {
     "word": "thursday",
-    "hint": "weekday"
+    "topic": "Calendar and time"
   },
   {
     "word": "virginia",
-    "hint": "jamestown"
+    "topic": "Geography"
   },
   {
     "word": "alcohol",
-    "hint": "beverage"
+    "topic": "Food and drink"
   },
   {
     "word": "assembly",
-    "hint": "gathering"
-  },
-  {
-    "word": "combination",
-    "hint": "mixture"
+    "topic": "Civic life"
   },
   {
     "word": "customer",
-    "hint": "client"
+    "topic": "Business and work"
   },
   {
     "word": "ohio",
-    "hint": "river"
+    "topic": "Geography"
   },
   {
     "word": "entertainment",
-    "hint": "show"
-  },
-  {
-    "word": "info",
-    "hint": "data"
+    "topic": "Art and culture"
   },
   {
     "word": "newspaper",
-    "hint": "journal"
+    "topic": "Books and publishing"
   },
   {
     "word": "territory",
-    "hint": "land"
+    "topic": "Geography"
   },
   {
     "word": "threat",
-    "hint": "risk"
-  },
-  {
-    "word": "assistance",
-    "hint": "help"
+    "topic": "Military and conflict"
   },
   {
     "word": "boyfriend",
-    "hint": "date"
+    "topic": "Personal relationships"
   },
   {
     "word": "corporation",
-    "hint": "company"
-  },
-  {
-    "word": "danger",
-    "hint": "hazard"
+    "topic": "Business and work"
   },
   {
     "word": "delivery",
-    "hint": "transport"
+    "topic": "Travel and mobility"
   },
   {
     "word": "dollar",
-    "hint": "money"
+    "topic": "Finance and trade"
   },
   {
     "word": "gender",
-    "hint": "sex"
+    "topic": "Social sciences"
   },
   {
     "word": "mile",
-    "hint": "kilometer"
-  },
-  {
-    "word": "resolution",
-    "hint": "decision"
+    "topic": "Measurements"
   },
   {
     "word": "spain",
-    "hint": "spanish"
+    "topic": "Geography"
   },
   {
     "word": "universe",
-    "hint": "galaxy"
+    "topic": "Science and environment"
   },
   {
     "word": "wednesday",
-    "hint": "thursday"
-  },
-  {
-    "word": "attitude",
-    "hint": "mindset"
+    "topic": "Calendar and time"
   },
   {
     "word": "brazil",
-    "hint": "samba"
+    "topic": "Geography"
   },
   {
     "word": "definition",
-    "hint": "meaning"
+    "topic": "Language and communication"
   },
   {
     "word": "guest",
-    "hint": "host"
+    "topic": "Personal relationships"
   },
   {
     "word": "heaven",
-    "hint": "paradise"
+    "topic": "Faith and beliefs"
   },
   {
     "word": "independence",
-    "hint": "freedom"
-  },
-  {
-    "word": "jackson",
-    "hint": "michael"
+    "topic": "Civic life"
   },
   {
     "word": "recovery",
-    "hint": "healing"
+    "topic": "Health and medicine"
   },
   {
     "word": "senator",
-    "hint": "congress"
+    "topic": "Civic life"
   },
   {
     "word": "teeth",
-    "hint": "mouth"
+    "topic": "Anatomy and senses"
   },
   {
     "word": "academy",
-    "hint": "school"
-  },
-  {
-    "word": "adam",
-    "hint": "eve"
-  },
-  {
-    "word": "andrew",
-    "hint": "name"
-  },
-  {
-    "word": "category",
-    "hint": "classification"
+    "topic": "Schools and learning"
   },
   {
     "word": "lane",
-    "hint": "road"
+    "topic": "Urban infrastructure"
   },
   {
     "word": "navy",
-    "hint": "military"
+    "topic": "Military and conflict"
   },
   {
     "word": "opposition",
-    "hint": "support"
-  },
-  {
-    "word": "pleasure",
-    "hint": "joy"
+    "topic": "Civic life"
   },
   {
     "word": "storage",
-    "hint": "warehouse"
+    "topic": "Computing"
   },
   {
     "word": "transportation",
-    "hint": "travel"
+    "topic": "Travel and mobility"
   },
   {
     "word": "yard",
-    "hint": "garden"
+    "topic": "Buildings and interiors"
   },
   {
     "word": "constitution",
-    "hint": "document"
+    "topic": "Civic life"
   },
   {
     "word": "consumer",
-    "hint": "buyer"
-  },
-  {
-    "word": "creation",
-    "hint": "innovation"
+    "topic": "Business and work"
   },
   {
     "word": "depression",
-    "hint": "sadness"
+    "topic": "Health and medicine"
   },
   {
     "word": "employment",
-    "hint": "job"
-  },
-  {
-    "word": "importance",
-    "hint": "significance"
+    "topic": "Business and work"
   },
   {
     "word": "personnel",
-    "hint": "staff"
+    "topic": "Business and work"
   },
   {
     "word": "perspective",
-    "hint": "view"
+    "topic": "Thinking and learning"
   },
   {
     "word": "revolution",
-    "hint": "rebellion"
+    "topic": "Civic life"
   },
   {
     "word": "tournament",
-    "hint": "competition"
+    "topic": "Sport and competition"
   },
   {
     "word": "turkey",
-    "hint": "bird"
+    "topic": "Geography"
   },
   {
     "word": "victim",
-    "hint": "sufferer"
-  },
-  {
-    "word": "amazon",
-    "hint": "river"
+    "topic": "Law and public safety"
   },
   {
     "word": "carbon",
-    "hint": "element"
+    "topic": "Science and environment"
   },
   {
     "word": "depth",
-    "hint": "distance"
+    "topic": "Measurements"
   },
   {
     "word": "deputy",
-    "hint": "assistant"
-  },
-  {
-    "word": "error",
-    "hint": "mistake"
+    "topic": "Civic life"
   },
   {
     "word": "expression",
-    "hint": "speech"
+    "topic": "Language and communication"
   },
   {
     "word": "factory",
-    "hint": "building"
+    "topic": "Business and work"
   },
   {
     "word": "legislation",
-    "hint": "law"
+    "topic": "Civic life"
   },
   {
     "word": "maintenance",
-    "hint": "repair"
-  },
-  {
-    "word": "manner",
-    "hint": "way"
-  },
-  {
-    "word": "origin",
-    "hint": "source"
+    "topic": "Buildings and interiors"
   },
   {
     "word": "pakistan",
-    "hint": "country"
-  },
-  {
-    "word": "relief",
-    "hint": "aid"
+    "topic": "Geography"
   },
   {
     "word": "resistance",
-    "hint": "force"
+    "topic": "Military and conflict"
   },
   {
     "word": "baseball",
-    "hint": "diamond"
+    "topic": "Sport and competition"
   },
   {
     "word": "bathroom",
-    "hint": "sink"
+    "topic": "Buildings and interiors"
   },
   {
     "word": "bible",
-    "hint": "religion"
+    "topic": "Faith and beliefs"
   },
   {
     "word": "championship",
-    "hint": "finals"
+    "topic": "Sport and competition"
   },
   {
     "word": "client",
-    "hint": "customer"
+    "topic": "Business and work"
   },
   {
     "word": "empire",
-    "hint": "power"
+    "topic": "Civic life"
   },
   {
     "word": "expansion",
-    "hint": "growth"
+    "topic": "Business and work"
   },
   {
     "word": "michigan",
-    "hint": "lake"
+    "topic": "Geography"
   },
   {
     "word": "weapon",
-    "hint": "combat"
+    "topic": "Military and conflict"
   },
   {
     "word": "anniversary",
-    "hint": "wedding"
+    "topic": "Personal relationships"
   },
   {
     "word": "height",
-    "hint": "tall"
+    "topic": "Measurements"
   },
   {
     "word": "manchester",
-    "hint": "united"
+    "topic": "Geography"
   },
   {
     "word": "princess",
-    "hint": "king"
+    "topic": "Civic life"
   },
   {
     "word": "protein",
-    "hint": "amino"
+    "topic": "Food and drink"
   },
   {
     "word": "retirement",
-    "hint": "pension"
+    "topic": "Business and work"
   },
   {
     "word": "sydney",
-    "hint": "australia"
-  },
-  {
-    "word": "wilson",
-    "hint": "tennis"
+    "topic": "Geography"
   },
   {
     "word": "battery",
-    "hint": "charge"
+    "topic": "Computing"
   },
   {
     "word": "breath",
-    "hint": "air"
+    "topic": "Anatomy and senses"
   },
   {
     "word": "carolina",
-    "hint": "north"
+    "topic": "Geography"
   },
   {
     "word": "chest",
-    "hint": "heart"
+    "topic": "Anatomy and senses"
   },
   {
     "word": "decade",
-    "hint": "ten"
-  },
-  {
-    "word": "edward",
-    "hint": "name"
+    "topic": "Calendar and time"
   },
   {
     "word": "introduction",
-    "hint": "beginning"
-  },
-  {
-    "word": "joseph",
-    "hint": "name"
+    "topic": "Books and publishing"
   },
   {
     "word": "singer",
-    "hint": "song"
+    "topic": "Art and culture"
   },
   {
     "word": "theatre",
-    "hint": "stage"
+    "topic": "Art and culture"
   },
   {
     "word": "therapy",
-    "hint": "heal"
+    "topic": "Health and medicine"
   },
   {
     "word": "campus",
-    "hint": "school"
+    "topic": "Schools and learning"
   },
   {
     "word": "comedy",
-    "hint": "laugh"
+    "topic": "Screen media"
   },
   {
     "word": "commander",
-    "hint": "lead"
+    "topic": "Military and conflict"
   },
   {
     "word": "comparison",
-    "hint": "contrast"
+    "topic": "Thinking and learning"
   },
   {
     "word": "defence",
-    "hint": "protect"
+    "topic": "Military and conflict"
   },
   {
     "word": "democracy",
-    "hint": "vote"
+    "topic": "Civic life"
   },
   {
     "word": "jordan",
-    "hint": "desert"
-  },
-  {
-    "word": "semi",
-    "hint": "partial"
+    "topic": "Geography"
   },
   {
     "word": "wealth",
-    "hint": "money"
-  },
-  {
-    "word": "approval",
-    "hint": "like"
+    "topic": "Finance and trade"
   },
   {
     "word": "convention",
-    "hint": "meeting"
+    "topic": "Social gatherings"
   },
   {
     "word": "eggs",
-    "hint": "breakfast"
+    "topic": "Food and drink"
   },
   {
     "word": "employee",
-    "hint": "worker"
-  },
-  {
-    "word": "miller",
-    "hint": "grain"
+    "topic": "Business and work"
   },
   {
     "word": "neighborhood",
-    "hint": "community"
+    "topic": "Urban infrastructure"
   },
   {
     "word": "permission",
-    "hint": "allow"
-  },
-  {
-    "word": "porn",
-    "hint": "sex"
-  },
-  {
-    "word": "stephen",
-    "hint": "name"
+    "topic": "Law and public safety"
   },
   {
     "word": "tradition",
-    "hint": "custom"
-  },
-  {
-    "word": "zealand",
-    "hint": "island"
+    "topic": "Social gatherings"
   },
   {
     "word": "appointment",
-    "hint": "schedule"
+    "topic": "Business and work"
   }
 ]

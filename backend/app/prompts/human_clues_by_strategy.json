@@ -1,0 +1,2274 @@
+{
+  "Context scene": [
+    {
+      "clue": "corn",
+      "rationale": "corn can be found in a field",
+      "target": "field"
+    },
+    {
+      "clue": "carpet",
+      "rationale": "vacuum used on carpet",
+      "target": "vacuum"
+    },
+    {
+      "clue": "theater",
+      "rationale": "opera has a theater environment",
+      "target": "opera"
+    },
+    {
+      "clue": "guns",
+      "rationale": "guns are used in war",
+      "target": "war"
+    },
+    {
+      "clue": "metals",
+      "rationale": "metals are found in mines",
+      "target": "mine"
+    },
+    {
+      "clue": "outerspace",
+      "rationale": "aliens live in outerspace",
+      "target": "alien"
+    },
+    {
+      "clue": "coal",
+      "rationale": "coal is found in a mine",
+      "target": "mine"
+    },
+    {
+      "clue": "farm",
+      "rationale": "farm is located in a field",
+      "target": "field"
+    },
+    {
+      "clue": "playground",
+      "rationale": "tag is played in a playground",
+      "target": "tag"
+    },
+    {
+      "clue": "gold",
+      "rationale": "gold is found in a mine",
+      "target": "mine"
+    },
+    {
+      "clue": "amount",
+      "rationale": "amount is used in check",
+      "target": "check"
+    },
+    {
+      "clue": "game",
+      "rationale": "game played on a field",
+      "target": "field"
+    },
+    {
+      "clue": "mysteries",
+      "rationale": "mysteries are found in a novel",
+      "target": "novel"
+    },
+    {
+      "clue": "helmet",
+      "rationale": "helmets are used in war",
+      "target": "war"
+    }
+  ],
+  "Contrast hint": [
+    {
+      "clue": "yours",
+      "rationale": "mine is the opposite of yours",
+      "target": "mine"
+    },
+    {
+      "clue": "unfair",
+      "rationale": "unfair is the opposite of fair",
+      "target": "fair"
+    },
+    {
+      "clue": "disconnect",
+      "rationale": "disconnect means the opposite of link",
+      "target": "link"
+    },
+    {
+      "clue": "stagnate",
+      "rationale": "stagnate means opposite of change",
+      "target": "change"
+    },
+    {
+      "clue": "ball",
+      "rationale": "ball is the opposite of strike",
+      "target": "strike"
+    },
+    {
+      "clue": "overgiver",
+      "rationale": "overgiver is the opposite of undertaker",
+      "target": "undertaker"
+    },
+    {
+      "clue": "column",
+      "rationale": "row is the opposite of column",
+      "target": "row"
+    },
+    {
+      "clue": "wizard",
+      "rationale": "wizard is the opposite of witch",
+      "target": "witch"
+    },
+    {
+      "clue": "die",
+      "rationale": "die is the opposite of life.",
+      "target": "life"
+    },
+    {
+      "clue": "sleep",
+      "rationale": "wake is the opposite of sleep",
+      "target": "wake"
+    },
+    {
+      "clue": "misfortune",
+      "rationale": "misfortune is the opposite of luck",
+      "target": "luck"
+    },
+    {
+      "clue": "follow",
+      "rationale": "follow is the opposite of lead",
+      "target": "lead"
+    },
+    {
+      "clue": "supervillain",
+      "rationale": "supervillain is the opposite of superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "lose",
+      "rationale": "lose is the opposite of beat",
+      "target": "beat"
+    },
+    {
+      "clue": "injustice",
+      "rationale": "injustice is the opposite of fair",
+      "target": "fair"
+    },
+    {
+      "clue": "dark",
+      "rationale": "dark contrasts with light",
+      "target": "light"
+    },
+    {
+      "clue": "devil",
+      "rationale": "angel is the opposite of devil",
+      "target": "angel"
+    },
+    {
+      "clue": "break",
+      "rationale": "bond is the opposite of break",
+      "target": "bond"
+    },
+    {
+      "clue": "fail",
+      "rationale": "pass is the opposite of fail",
+      "target": "pass"
+    },
+    {
+      "clue": "whole",
+      "rationale": "whole is the opposite of part",
+      "target": "part"
+    },
+    {
+      "clue": "square",
+      "rationale": "square is opposite of round",
+      "target": "round"
+    },
+    {
+      "clue": "less",
+      "rationale": "less is opposite of mass",
+      "target": "mass"
+    },
+    {
+      "clue": "less",
+      "rationale": "less is opposite of boom",
+      "target": "boom"
+    },
+    {
+      "clue": "dead",
+      "rationale": "dead is the opposite of life",
+      "target": "life"
+    },
+    {
+      "clue": "villian",
+      "rationale": "villian is opposite of superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "peace",
+      "rationale": "peace is opposite of war",
+      "target": "war"
+    },
+    {
+      "clue": "live",
+      "rationale": "live is opposite of death",
+      "target": "death"
+    },
+    {
+      "clue": "final",
+      "rationale": "final is the opposite of draft",
+      "target": "draft"
+    },
+    {
+      "clue": "unluck",
+      "rationale": "unluck is opposite of luck",
+      "target": "luck"
+    },
+    {
+      "clue": "alive",
+      "rationale": "alive is opposite of death",
+      "target": "death"
+    },
+    {
+      "clue": "wakeup",
+      "rationale": "wakeup is the opposite of fall",
+      "target": "fall"
+    },
+    {
+      "clue": "birth",
+      "rationale": "death is the opposite of birth",
+      "target": "death"
+    },
+    {
+      "clue": "fire",
+      "rationale": "fire is the opposite of cold",
+      "target": "cold"
+    },
+    {
+      "clue": "permanent",
+      "rationale": "change is the opposite of permanent",
+      "target": "change"
+    },
+    {
+      "clue": "villain",
+      "rationale": "superhero is opposite to villain",
+      "target": "superhero"
+    }
+  ],
+  "Hidden detail": [
+    {
+      "clue": "rainbow",
+      "rationale": "leprechaun has a rainbow environment",
+      "target": "leprechaun"
+    },
+    {
+      "clue": "disease",
+      "rationale": "leprechaun has a disease",
+      "target": "leprechaun"
+    },
+    {
+      "clue": "hooves",
+      "rationale": "centaur has hooves",
+      "target": "centaur"
+    },
+    {
+      "clue": "riot",
+      "rationale": "riot is part of a revolution",
+      "target": "revolution"
+    },
+    {
+      "clue": "noon",
+      "rationale": "noon is part of the day",
+      "target": "day"
+    },
+    {
+      "clue": "horse",
+      "rationale": "centaur has an element of horse",
+      "target": "centaur"
+    },
+    {
+      "clue": "tone",
+      "rationale": "pitch has a tone",
+      "target": "pitch"
+    },
+    {
+      "clue": "battle",
+      "rationale": "battle is part of war",
+      "target": "war"
+    },
+    {
+      "clue": "goods",
+      "rationale": "stock contains goods.",
+      "target": "stock"
+    },
+    {
+      "clue": "morning",
+      "rationale": "morning is a part of the day",
+      "target": "day"
+    },
+    {
+      "clue": "crown",
+      "rationale": "king wears a crown",
+      "target": "king"
+    },
+    {
+      "clue": "powers",
+      "rationale": "superhero has powers",
+      "target": "superhero"
+    },
+    {
+      "clue": "span",
+      "rationale": "life has a span",
+      "target": "life"
+    },
+    {
+      "clue": "soldier",
+      "rationale": "soldier is part of a force",
+      "target": "force"
+    },
+    {
+      "clue": "round",
+      "rationale": "centaur has a round",
+      "target": "centaur"
+    },
+    {
+      "clue": "gun",
+      "rationale": "gun is part of a revolution",
+      "target": "revolution"
+    },
+    {
+      "clue": "actor",
+      "rationale": "actor is part of a cast in movie making process",
+      "target": "cast"
+    },
+    {
+      "clue": "plan",
+      "rationale": "life has a plan",
+      "target": "life"
+    },
+    {
+      "clue": "death",
+      "rationale": "death is part of life",
+      "target": "life"
+    },
+    {
+      "clue": "halo",
+      "rationale": "angel has a halo",
+      "target": "angel"
+    },
+    {
+      "clue": "broomstick",
+      "rationale": "witch has a broomstick",
+      "target": "witch"
+    },
+    {
+      "clue": "crew",
+      "rationale": "crew is part of club",
+      "target": "club"
+    },
+    {
+      "clue": "crew",
+      "rationale": "crew is part of the cast",
+      "target": "cast"
+    },
+    {
+      "clue": "ground",
+      "rationale": "ground is part of a match",
+      "target": "match"
+    },
+    {
+      "clue": "county",
+      "rationale": "county is a part of a state",
+      "target": "state"
+    },
+    {
+      "clue": "effect",
+      "rationale": "mass has an effect",
+      "target": "mass"
+    },
+    {
+      "clue": "nitrogen",
+      "rationale": "nitrogen is a component of air",
+      "target": "air"
+    },
+    {
+      "clue": "doll",
+      "rationale": "alien has a doll",
+      "target": "alien"
+    },
+    {
+      "clue": "power",
+      "rationale": "compound has power",
+      "target": "compound"
+    },
+    {
+      "clue": "age",
+      "rationale": "age is a part of life",
+      "target": "life"
+    },
+    {
+      "clue": "partner",
+      "rationale": "partner is a part of life",
+      "target": "life"
+    },
+    {
+      "clue": "dignity",
+      "rationale": "dignity is a part of grace",
+      "target": "grace"
+    },
+    {
+      "clue": "rope",
+      "rationale": "undertaker has a rope",
+      "target": "undertaker"
+    },
+    {
+      "clue": "fight",
+      "rationale": "fight is part of life",
+      "target": "life"
+    },
+    {
+      "clue": "roll",
+      "rationale": "spring has a roll",
+      "target": "spring"
+    },
+    {
+      "clue": "sad",
+      "rationale": "fighter has a sad mood",
+      "target": "fighter"
+    },
+    {
+      "clue": "connection",
+      "rationale": "centaur has a connection",
+      "target": "centaur"
+    },
+    {
+      "clue": "knee",
+      "rationale": "knee is part of the lap",
+      "target": "lap"
+    },
+    {
+      "clue": "caption",
+      "rationale": "caption is part of a comic",
+      "target": "comic"
+    },
+    {
+      "clue": "strength",
+      "rationale": "fighter has strength",
+      "target": "fighter"
+    },
+    {
+      "clue": "gear",
+      "rationale": "gear is part of a cycle",
+      "target": "cycle"
+    },
+    {
+      "clue": "gunfight",
+      "rationale": "gunfight is part of war",
+      "target": "war"
+    }
+  ],
+  "Indirect association": [
+    {
+      "clue": "mixer",
+      "rationale": "mixer is used to crash stone",
+      "target": "crash"
+    },
+    {
+      "clue": "fortune",
+      "rationale": "fortune is related to luck",
+      "target": "luck"
+    },
+    {
+      "clue": "timmy",
+      "rationale": "timmy is associated with a well",
+      "target": "well"
+    },
+    {
+      "clue": "luck",
+      "rationale": "leprechaun is associated with luck",
+      "target": "leprechaun"
+    },
+    {
+      "clue": "consulate",
+      "rationale": "consulate is related to embassy",
+      "target": "embassy"
+    },
+    {
+      "clue": "clock",
+      "rationale": "clock measures time",
+      "target": "time"
+    },
+    {
+      "clue": "sharp",
+      "rationale": "sharp is related to point",
+      "target": "point"
+    },
+    {
+      "clue": "money",
+      "rationale": "money is related to stocks",
+      "target": "stock"
+    },
+    {
+      "clue": "ice",
+      "rationale": "ice is related to cold",
+      "target": "cold"
+    },
+    {
+      "clue": "magic",
+      "rationale": "leprechaun is associated with magic",
+      "target": "leprechaun"
+    },
+    {
+      "clue": "watch",
+      "rationale": "watch is related to time.",
+      "target": "time"
+    },
+    {
+      "clue": "time",
+      "rationale": "time is associated with date",
+      "target": "date"
+    },
+    {
+      "clue": "wrap",
+      "rationale": "wrap is used to cover food",
+      "target": "cover"
+    },
+    {
+      "clue": "volume",
+      "rationale": "volume is related to sound",
+      "target": "sound"
+    },
+    {
+      "clue": "saddle",
+      "rationale": "saddle is used to mount",
+      "target": "mount"
+    },
+    {
+      "clue": "missile",
+      "rationale": "missile used to strike a target",
+      "target": "strike"
+    },
+    {
+      "clue": "clover",
+      "rationale": "four-leaf clover is associated with leprechauns",
+      "target": "leprechaun"
+    },
+    {
+      "clue": "blanket",
+      "rationale": "blanket is used to cover",
+      "target": "cover"
+    },
+    {
+      "clue": "wishbone",
+      "rationale": "wishbone is associated with luck",
+      "target": "luck"
+    },
+    {
+      "clue": "seconds",
+      "rationale": "seconds measure time",
+      "target": "time"
+    },
+    {
+      "clue": "alphabet",
+      "rationale": "alphabet is used to spell",
+      "target": "spell"
+    },
+    {
+      "clue": "death",
+      "rationale": "death is associated with a ghost",
+      "target": "ghost"
+    },
+    {
+      "clue": "minutes",
+      "rationale": "minutes measure time",
+      "target": "time"
+    },
+    {
+      "clue": "bat",
+      "rationale": "bat used to strike the ball",
+      "target": "strike"
+    },
+    {
+      "clue": "green",
+      "rationale": "green is associated with leprechauns.",
+      "target": "leprechaun"
+    },
+    {
+      "clue": "noncompound",
+      "rationale": "noncompound is related to compound",
+      "target": "compound"
+    }
+  ],
+  "Side effect": [
+    {
+      "clue": "invention",
+      "rationale": "scientist makes invention",
+      "target": "scientist"
+    },
+    {
+      "clue": "fever",
+      "rationale": "cold can cause fever",
+      "target": "cold"
+    },
+    {
+      "clue": "explosion",
+      "rationale": "mine causes explosion",
+      "target": "mine"
+    },
+    {
+      "clue": "website",
+      "rationale": "link leads to a website",
+      "target": "link"
+    },
+    {
+      "clue": "brightness",
+      "rationale": "light gives brightness",
+      "target": "light"
+    },
+    {
+      "clue": "visa",
+      "rationale": "embassy gives visa",
+      "target": "embassy"
+    },
+    {
+      "clue": "cool",
+      "rationale": "cool wind creates a cool climate",
+      "target": "wind"
+    },
+    {
+      "clue": "corpse",
+      "rationale": "corpse is a result of death",
+      "target": "death"
+    },
+    {
+      "clue": "inventions",
+      "rationale": "scientist makes inventions",
+      "target": "scientist"
+    },
+    {
+      "clue": "laugh",
+      "rationale": "comic causes laughter",
+      "target": "comic"
+    },
+    {
+      "clue": "emptiness",
+      "rationale": "vacuum creates emptiness",
+      "target": "vacuum"
+    },
+    {
+      "clue": "rocket",
+      "rationale": "scientist makes rocket",
+      "target": "scientist"
+    },
+    {
+      "clue": "breeze",
+      "rationale": "wind creates breeze",
+      "target": "wind"
+    },
+    {
+      "clue": "link",
+      "rationale": "chemical bond creates link",
+      "target": "bond"
+    },
+    {
+      "clue": "freeze",
+      "rationale": "cold causes food to freeze",
+      "target": "cold"
+    },
+    {
+      "clue": "software",
+      "rationale": "software created by lap",
+      "target": "lap"
+    },
+    {
+      "clue": "damage",
+      "rationale": "wind can cause damage in a house",
+      "target": "wind"
+    },
+    {
+      "clue": "current",
+      "rationale": "wind creates current in wind mill",
+      "target": "wind"
+    },
+    {
+      "clue": "graves",
+      "rationale": "undertaker makes graves",
+      "target": "undertaker"
+    },
+    {
+      "clue": "infection",
+      "rationale": "leprechaun can cause infection",
+      "target": "leprechaun"
+    }
+  ],
+  "Specification": [
+    {
+      "clue": "virus",
+      "rationale": "virus is a type of disease",
+      "target": "disease"
+    },
+    {
+      "clue": "football",
+      "rationale": "football is a type of field",
+      "target": "field"
+    },
+    {
+      "clue": "sickness",
+      "rationale": "sickness is a type of disease",
+      "target": "disease"
+    },
+    {
+      "clue": "password",
+      "rationale": "password is a kind of code",
+      "target": "code"
+    },
+    {
+      "clue": "shading",
+      "rationale": "shading is a kind of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "circle",
+      "rationale": "circle is a type of round",
+      "target": "round"
+    },
+    {
+      "clue": "doctor",
+      "rationale": "doctor is a kind of scientist",
+      "target": "scientist"
+    },
+    {
+      "clue": "solution",
+      "rationale": "solution is a revolution",
+      "target": "revolution"
+    },
+    {
+      "clue": "railway",
+      "rationale": "railway is a type of sub",
+      "target": "sub"
+    },
+    {
+      "clue": "universe",
+      "rationale": "universe is a kind of space",
+      "target": "space"
+    },
+    {
+      "clue": "book",
+      "rationale": "book is a type of sub",
+      "target": "sub"
+    },
+    {
+      "clue": "marvel",
+      "rationale": "marvel is a famous superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "elephant",
+      "rationale": "elephant is a type of mammoth",
+      "target": "mammoth"
+    },
+    {
+      "clue": "gamma",
+      "rationale": "gamma is a type of ray",
+      "target": "ray"
+    },
+    {
+      "clue": "revolt",
+      "rationale": "revolt is a kind of revolution",
+      "target": "revolution"
+    },
+    {
+      "clue": "fluke",
+      "rationale": "fluke is a kind of luck",
+      "target": "luck"
+    },
+    {
+      "clue": "analyst",
+      "rationale": "analyst is a kind of scientist",
+      "target": "scientist"
+    },
+    {
+      "clue": "book",
+      "rationale": "book is a novel",
+      "target": "novel"
+    },
+    {
+      "clue": "breeze",
+      "rationale": "breeze is a kind of air",
+      "target": "air"
+    },
+    {
+      "clue": "weekend",
+      "rationale": "weekend is a type of day",
+      "target": "day"
+    },
+    {
+      "clue": "hag",
+      "rationale": "hag is a type of witch",
+      "target": "witch"
+    },
+    {
+      "clue": "ball",
+      "rationale": "ball is a type of racket",
+      "target": "racket"
+    },
+    {
+      "clue": "venom",
+      "rationale": "venom is a type of poison",
+      "target": "poison"
+    },
+    {
+      "clue": "receipt",
+      "rationale": "receipt is a kind of check",
+      "target": "check"
+    },
+    {
+      "clue": "dot",
+      "rationale": "dot is a kind of point",
+      "target": "point"
+    },
+    {
+      "clue": "coins",
+      "rationale": "coins are a type of change",
+      "target": "change"
+    },
+    {
+      "clue": "casper",
+      "rationale": "casper is a type of ghost",
+      "target": "ghost"
+    },
+    {
+      "clue": "superman",
+      "rationale": "superman is a famous superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "bicycle",
+      "rationale": "bicycle is a type of cycle",
+      "target": "cycle"
+    },
+    {
+      "clue": "wrestler",
+      "rationale": "wrestler is a type of fighter",
+      "target": "fighter"
+    },
+    {
+      "clue": "prototype",
+      "rationale": "prototype is a kind of draft",
+      "target": "draft"
+    },
+    {
+      "clue": "brasília",
+      "rationale": "brasília is a capital",
+      "target": "capital"
+    },
+    {
+      "clue": "manta",
+      "rationale": "manta is a kind of ray",
+      "target": "ray"
+    },
+    {
+      "clue": "elegant",
+      "rationale": "elegant is a type of grace",
+      "target": "grace"
+    },
+    {
+      "clue": "florida",
+      "rationale": "florida is a state",
+      "target": "state"
+    },
+    {
+      "clue": "spark",
+      "rationale": "spark is a kind of light.",
+      "target": "light"
+    },
+    {
+      "clue": "courtesy",
+      "rationale": "courtesy is a kind of grace",
+      "target": "grace"
+    },
+    {
+      "clue": "spirit",
+      "rationale": "spirit is a kind of soul",
+      "target": "soul"
+    },
+    {
+      "clue": "gust",
+      "rationale": "gust is a type of wind",
+      "target": "wind"
+    },
+    {
+      "clue": "toxic",
+      "rationale": "toxic is a kind of poison",
+      "target": "poison"
+    },
+    {
+      "clue": "everest",
+      "rationale": "everest is a mount",
+      "target": "mount"
+    },
+    {
+      "clue": "freezing",
+      "rationale": "freezing is a kind of cold",
+      "target": "cold"
+    },
+    {
+      "clue": "u-boat",
+      "rationale": "u-boat is a type of sub",
+      "target": "sub"
+    },
+    {
+      "clue": "shelter",
+      "rationale": "shelter is a kind of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "half",
+      "rationale": "half is a kind of part",
+      "target": "part"
+    },
+    {
+      "clue": "california",
+      "rationale": "california is a state",
+      "target": "state"
+    },
+    {
+      "clue": "today",
+      "rationale": "today is a date",
+      "target": "date"
+    },
+    {
+      "clue": "researcher",
+      "rationale": "researcher is a type of scientist",
+      "target": "scientist"
+    },
+    {
+      "clue": "cyanide",
+      "rationale": "cyanide is a poison",
+      "target": "poison"
+    },
+    {
+      "clue": "diagram",
+      "rationale": "diagram is a type of figure",
+      "target": "figure"
+    },
+    {
+      "clue": "noise",
+      "rationale": "noise is a kind of sound",
+      "target": "sound"
+    },
+    {
+      "clue": "unbiased",
+      "rationale": "unbiased is a kind of fair",
+      "target": "fair"
+    },
+    {
+      "clue": "driver",
+      "rationale": "driver is a kind of conductor",
+      "target": "conductor"
+    },
+    {
+      "clue": "poltergeist",
+      "rationale": "poltergeist is a kind of ghost.",
+      "target": "ghost"
+    },
+    {
+      "clue": "toggle",
+      "rationale": "toggle is a kind of switch.",
+      "target": "switch"
+    },
+    {
+      "clue": "shinobi",
+      "rationale": "shinobi is a kind of ninja.",
+      "target": "ninja"
+    },
+    {
+      "clue": "human",
+      "rationale": "human is an undertaker",
+      "target": "undertaker"
+    },
+    {
+      "clue": "female",
+      "rationale": "female is a kind of witch",
+      "target": "witch"
+    },
+    {
+      "clue": "actor",
+      "rationale": "actor is a famous superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "button",
+      "rationale": "button is a type of switch",
+      "target": "switch"
+    },
+    {
+      "clue": "father",
+      "rationale": "father is a superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "texas",
+      "rationale": "texas is a state",
+      "target": "state"
+    },
+    {
+      "clue": "combatant",
+      "rationale": "combatant is a kind of fighter",
+      "target": "fighter"
+    },
+    {
+      "clue": "plane",
+      "rationale": "plane is a type of air vehicle",
+      "target": "air"
+    },
+    {
+      "clue": "manager",
+      "rationale": "manager is a type of agent",
+      "target": "agent"
+    },
+    {
+      "clue": "conjurer",
+      "rationale": "conjurer is a kind of witch",
+      "target": "witch"
+    },
+    {
+      "clue": "mountain",
+      "rationale": "mountain is a kind of mount",
+      "target": "mount"
+    },
+    {
+      "clue": "spiderman",
+      "rationale": "spiderman is a superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "wind",
+      "rationale": "wind is a type of air",
+      "target": "air"
+    },
+    {
+      "clue": "devil",
+      "rationale": "devil is a kind of ghost",
+      "target": "ghost"
+    },
+    {
+      "clue": "joke",
+      "rationale": "joke is a type of comic",
+      "target": "comic"
+    },
+    {
+      "clue": "politics",
+      "rationale": "politics is a kind of racket",
+      "target": "racket"
+    },
+    {
+      "clue": "master",
+      "rationale": "master is a degree",
+      "target": "degree"
+    },
+    {
+      "clue": "bond",
+      "rationale": "bond is a spy",
+      "target": "spy"
+    },
+    {
+      "clue": "blemish",
+      "rationale": "blemish is a type of spot",
+      "target": "spot"
+    },
+    {
+      "clue": "vacation",
+      "rationale": "vacation is a kind of trip",
+      "target": "trip"
+    },
+    {
+      "clue": "cancer",
+      "rationale": "cancer is a kind of disease",
+      "target": "disease"
+    },
+    {
+      "clue": "washington",
+      "rationale": "washington is a state",
+      "target": "state"
+    },
+    {
+      "clue": "subnet",
+      "rationale": "subnet is a kind of sub",
+      "target": "sub"
+    },
+    {
+      "clue": "spareparts",
+      "rationale": "spareparts is a kind of part",
+      "target": "part"
+    },
+    {
+      "clue": "samurai",
+      "rationale": "samurai is a type of ninja",
+      "target": "ninja"
+    },
+    {
+      "clue": "billionaire",
+      "rationale": "billionaire is a type of millionaire",
+      "target": "millionaire"
+    },
+    {
+      "clue": "delay",
+      "rationale": "delay is a kind of time",
+      "target": "time"
+    },
+    {
+      "clue": "chainlink",
+      "rationale": "chainlink is a type of link",
+      "target": "link"
+    },
+    {
+      "clue": "mini-pc",
+      "rationale": "mini-pc is a lap",
+      "target": "lap"
+    },
+    {
+      "clue": "chemical",
+      "rationale": "chemical is a type of poison",
+      "target": "poison"
+    },
+    {
+      "clue": "envelope",
+      "rationale": "envelope is a kind of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "spy",
+      "rationale": "spy is a kind of agent",
+      "target": "agent"
+    },
+    {
+      "clue": "doctorate",
+      "rationale": "doctorate is a kind of degree",
+      "target": "degree"
+    },
+    {
+      "clue": "soldier",
+      "rationale": "soldier is a fighter",
+      "target": "fighter"
+    },
+    {
+      "clue": "fence",
+      "rationale": "fence is a kind of compound",
+      "target": "compound"
+    },
+    {
+      "clue": "envelop",
+      "rationale": "envelop is a kind of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "power",
+      "rationale": "power is a force",
+      "target": "force"
+    },
+    {
+      "clue": "monarch",
+      "rationale": "monarch is a kind of king",
+      "target": "king"
+    },
+    {
+      "clue": "java",
+      "rationale": "java is a type of code",
+      "target": "code"
+    },
+    {
+      "clue": "snoop",
+      "rationale": "snoop is a kind of spy",
+      "target": "spy"
+    },
+    {
+      "clue": "paper",
+      "rationale": "paper is a kind of tag",
+      "target": "tag"
+    },
+    {
+      "clue": "ninjas",
+      "rationale": "ninjas are a type of ninja",
+      "target": "ninja"
+    },
+    {
+      "clue": "sunbeam",
+      "rationale": "sunbeam is a type of light",
+      "target": "light"
+    },
+    {
+      "clue": "cartoon",
+      "rationale": "cartoon is a type of comic",
+      "target": "comic"
+    },
+    {
+      "clue": "mortician",
+      "rationale": "mortician is a mammoth",
+      "target": "mammoth"
+    },
+    {
+      "clue": "army",
+      "rationale": "army is a type of force",
+      "target": "force"
+    },
+    {
+      "clue": "savior",
+      "rationale": "savior is a type of superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "government",
+      "rationale": "government is a kind of embassy",
+      "target": "embassy"
+    },
+    {
+      "clue": "soul",
+      "rationale": "soul is kind of death",
+      "target": "death"
+    },
+    {
+      "clue": "life",
+      "rationale": "life is a time",
+      "target": "time"
+    },
+    {
+      "clue": "maestro",
+      "rationale": "maestro is a kind of conductor",
+      "target": "conductor"
+    },
+    {
+      "clue": "lightning",
+      "rationale": "lightning is a kind of ray",
+      "target": "ray"
+    },
+    {
+      "clue": "onomatopoeia",
+      "rationale": "onomatopoeia is a boom",
+      "target": "boom"
+    },
+    {
+      "clue": "enchantress",
+      "rationale": "enchantress is a kind of witch",
+      "target": "witch"
+    },
+    {
+      "clue": "mixture",
+      "rationale": "mixture is a kind of compound",
+      "target": "compound"
+    },
+    {
+      "clue": "drive",
+      "rationale": "drive is a kind of trip",
+      "target": "trip"
+    },
+    {
+      "clue": "body",
+      "rationale": "body is a kind of figure",
+      "target": "figure"
+    },
+    {
+      "clue": "sports",
+      "rationale": "sports is a kind of match",
+      "target": "match"
+    },
+    {
+      "clue": "hero",
+      "rationale": "hero is a kind of superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "gun",
+      "rationale": "gun is a type of ray",
+      "target": "ray"
+    },
+    {
+      "clue": "bar",
+      "rationale": "bar is a kind of club",
+      "target": "club"
+    },
+    {
+      "clue": "date",
+      "rationale": "date is a kind of time",
+      "target": "time"
+    },
+    {
+      "clue": "laptop",
+      "rationale": "laptop is a type of lap",
+      "target": "lap"
+    },
+    {
+      "clue": "top",
+      "rationale": "top is a kind of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "detective",
+      "rationale": "detective is a type of agent",
+      "target": "agent"
+    },
+    {
+      "clue": "power",
+      "rationale": "power is a charge",
+      "target": "charge"
+    },
+    {
+      "clue": "ball",
+      "rationale": "ball is a kind of match",
+      "target": "match"
+    },
+    {
+      "clue": "coin",
+      "rationale": "coin is a type of strike",
+      "target": "strike"
+    },
+    {
+      "clue": "friendship",
+      "rationale": "friendship is a kind of bond",
+      "target": "bond"
+    },
+    {
+      "clue": "mate",
+      "rationale": "mate is a type of check",
+      "target": "check"
+    },
+    {
+      "clue": "brilliant",
+      "rationale": "brilliant is a genius",
+      "target": "genius"
+    },
+    {
+      "clue": "police",
+      "rationale": "police is a force",
+      "target": "force"
+    },
+    {
+      "clue": "expert",
+      "rationale": "expert is a kind of scientist",
+      "target": "scientist"
+    },
+    {
+      "clue": "felicity",
+      "rationale": "felicity is a kind of luck",
+      "target": "luck"
+    },
+    {
+      "clue": "embalmer",
+      "rationale": "embalmer is an undertaker",
+      "target": "undertaker"
+    },
+    {
+      "clue": "sprite",
+      "rationale": "sprite is a kind of leprechaun",
+      "target": "leprechaun"
+    },
+    {
+      "clue": "me",
+      "rationale": "me is a superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "scarlet",
+      "rationale": "scarlet is a witch",
+      "target": "witch"
+    },
+    {
+      "clue": "elastic",
+      "rationale": "elastic is a kind of spring",
+      "target": "spring"
+    },
+    {
+      "clue": "letter",
+      "rationale": "letter is a cover",
+      "target": "cover"
+    },
+    {
+      "clue": "pressure",
+      "rationale": "pressure is a kind of force",
+      "target": "force"
+    },
+    {
+      "clue": "rebellion",
+      "rationale": "rebellion is a revolution",
+      "target": "revolution"
+    },
+    {
+      "clue": "diploma",
+      "rationale": "diploma is a type of degree",
+      "target": "degree"
+    },
+    {
+      "clue": "ultraviolet",
+      "rationale": "ultraviolet is a type of ray",
+      "target": "ray"
+    },
+    {
+      "clue": "revolution",
+      "rationale": "revolution is a kind of war",
+      "target": "war"
+    },
+    {
+      "clue": "lid",
+      "rationale": "lid is a type of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "building",
+      "rationale": "building is a type of compound",
+      "target": "compound"
+    },
+    {
+      "clue": "hoover",
+      "rationale": "hoover is a brand of vacuum",
+      "target": "vacuum"
+    },
+    {
+      "clue": "soulmate",
+      "rationale": "soulmate is a kind of soul",
+      "target": "soul"
+    },
+    {
+      "clue": "array",
+      "rationale": "array is a type of ray",
+      "target": "ray"
+    },
+    {
+      "clue": "affair",
+      "rationale": "affair is a kind of fair",
+      "target": "fair"
+    },
+    {
+      "clue": "tour",
+      "rationale": "tour is a kind of trip",
+      "target": "trip"
+    },
+    {
+      "clue": "gladiator",
+      "rationale": "gladiator is a kind of fighter",
+      "target": "fighter"
+    },
+    {
+      "clue": "storyline",
+      "rationale": "storyline is a plot.",
+      "target": "plot"
+    },
+    {
+      "clue": "chicken65",
+      "rationale": "chicken65 is a type of roulette",
+      "target": "roulette"
+    },
+    {
+      "clue": "princess",
+      "rationale": "princess is an angel",
+      "target": "angel"
+    },
+    {
+      "clue": "broker",
+      "rationale": "marriage broker is a type of agent",
+      "target": "agent"
+    },
+    {
+      "clue": "t20",
+      "rationale": "t20 is a type of match",
+      "target": "match"
+    },
+    {
+      "clue": "show",
+      "rationale": "show is a kind of play",
+      "target": "play"
+    },
+    {
+      "clue": "slideshow",
+      "rationale": "slideshow is a type of pitch",
+      "target": "pitch"
+    },
+    {
+      "clue": "police",
+      "rationale": "police is an agent",
+      "target": "agent"
+    },
+    {
+      "clue": "galaxy",
+      "rationale": "galaxy is a kind of space",
+      "target": "space"
+    },
+    {
+      "clue": "picnic",
+      "rationale": "picnic is a kind of trip",
+      "target": "trip"
+    },
+    {
+      "clue": "jd",
+      "rationale": "jd is a type of round",
+      "target": "round"
+    },
+    {
+      "clue": "genius",
+      "rationale": "genius is a type of scientist",
+      "target": "scientist"
+    },
+    {
+      "clue": "bang",
+      "rationale": "bang is a kind of boom",
+      "target": "boom"
+    },
+    {
+      "clue": "brainiac",
+      "rationale": "brainiac is a genius",
+      "target": "genius"
+    },
+    {
+      "clue": "realtor",
+      "rationale": "realtor is an agent",
+      "target": "agent"
+    },
+    {
+      "clue": "intrigue",
+      "rationale": "intrigue is a plot",
+      "target": "plot"
+    },
+    {
+      "clue": "vaccation",
+      "rationale": "vaccation is a kind of trip",
+      "target": "trip"
+    },
+    {
+      "clue": "new",
+      "rationale": "new is a kind of novel",
+      "target": "novel"
+    },
+    {
+      "clue": "hex",
+      "rationale": "hex is a kind of spell",
+      "target": "spell"
+    },
+    {
+      "clue": "usa",
+      "rationale": "usa is a state",
+      "target": "state"
+    },
+    {
+      "clue": "speck",
+      "rationale": "speck is a spot",
+      "target": "spot"
+    },
+    {
+      "clue": "twowheeler",
+      "rationale": "twowheeler is a kind of cycle",
+      "target": "cycle"
+    },
+    {
+      "clue": "modify",
+      "rationale": "modify is a kind of change",
+      "target": "change"
+    },
+    {
+      "clue": "compulsion",
+      "rationale": "compulsion is a force",
+      "target": "force"
+    },
+    {
+      "clue": "pin",
+      "rationale": "pin is a point",
+      "target": "point"
+    },
+    {
+      "clue": "pubg",
+      "rationale": "pubg is a type of war",
+      "target": "war"
+    },
+    {
+      "clue": "covid19",
+      "rationale": "covid19 is a type of disease",
+      "target": "disease"
+    },
+    {
+      "clue": "orchestrator",
+      "rationale": "orchestrator is a kind of conductor",
+      "target": "conductor"
+    },
+    {
+      "clue": "superstar",
+      "rationale": "superstar is a type of superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "everyday",
+      "rationale": "everyday is a day",
+      "target": "day"
+    },
+    {
+      "clue": "cool",
+      "rationale": "cool is a kind of cold",
+      "target": "cold"
+    },
+    {
+      "clue": "date",
+      "rationale": "date is a kind of day",
+      "target": "day"
+    },
+    {
+      "clue": "artist",
+      "rationale": "artist is a genius",
+      "target": "genius"
+    },
+    {
+      "clue": "graph",
+      "rationale": "graph is a type of plot",
+      "target": "plot"
+    },
+    {
+      "clue": "plot",
+      "rationale": "plot is a kind of field",
+      "target": "field"
+    },
+    {
+      "clue": "stop",
+      "rationale": "stop is a kind of point",
+      "target": "point"
+    },
+    {
+      "clue": "currency",
+      "rationale": "currency is a kind of change",
+      "target": "change"
+    },
+    {
+      "clue": "ironman",
+      "rationale": "ironman is a kind of superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "risk",
+      "rationale": "risk is an undertaker",
+      "target": "undertaker"
+    },
+    {
+      "clue": "mercy",
+      "rationale": "mercy is a kind of grace",
+      "target": "grace"
+    },
+    {
+      "clue": "cheque",
+      "rationale": "cheque is a type of draft",
+      "target": "draft"
+    },
+    {
+      "clue": "agriculture",
+      "rationale": "agriculture is a field",
+      "target": "field"
+    },
+    {
+      "clue": "storage",
+      "rationale": "storage is a type of space",
+      "target": "space"
+    },
+    {
+      "clue": "jacket",
+      "rationale": "jacket is a kind of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "min",
+      "rationale": "min is a type of wind",
+      "target": "wind"
+    },
+    {
+      "clue": "scientist",
+      "rationale": "scientist is a kind of genius",
+      "target": "genius"
+    },
+    {
+      "clue": "journey",
+      "rationale": "journey is a kind of trip",
+      "target": "trip"
+    },
+    {
+      "clue": "intelagent",
+      "rationale": "intelagent is a kind of scientist",
+      "target": "scientist"
+    },
+    {
+      "clue": "water",
+      "rationale": "water is a force",
+      "target": "force"
+    },
+    {
+      "clue": "switch",
+      "rationale": "switch is a kind of change",
+      "target": "change"
+    },
+    {
+      "clue": "massachusetts",
+      "rationale": "massachusetts is a state",
+      "target": "state"
+    },
+    {
+      "clue": "vaccination",
+      "rationale": "vaccination is a kind of trip",
+      "target": "trip"
+    },
+    {
+      "clue": "frame",
+      "rationale": "frame is a figure",
+      "target": "figure"
+    },
+    {
+      "clue": "powerman",
+      "rationale": "powerman is a superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "travelling",
+      "rationale": "travelling is a kind of trip",
+      "target": "trip"
+    },
+    {
+      "clue": "brother",
+      "rationale": "brother is a kind of soul",
+      "target": "soul"
+    },
+    {
+      "clue": "gethu",
+      "rationale": "gethu is a kind of mass",
+      "target": "mass"
+    },
+    {
+      "clue": "powder",
+      "rationale": "powder is a type of compound",
+      "target": "compound"
+    },
+    {
+      "clue": "future",
+      "rationale": "future is a kind of time",
+      "target": "time"
+    },
+    {
+      "clue": "detective",
+      "rationale": "detective is a kind of spy",
+      "target": "spy"
+    },
+    {
+      "clue": "light",
+      "rationale": "light is a ray",
+      "target": "ray"
+    },
+    {
+      "clue": "cia",
+      "rationale": "cia is a type of spy",
+      "target": "spy"
+    },
+    {
+      "clue": "rave",
+      "rationale": "rave is a kind of club",
+      "target": "club"
+    },
+    {
+      "clue": "splint",
+      "rationale": "splint is a kind of cast",
+      "target": "cast"
+    },
+    {
+      "clue": "quilt",
+      "rationale": "quilt is a type of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "incantation",
+      "rationale": "incantation is a kind of spell",
+      "target": "spell"
+    },
+    {
+      "clue": "radian",
+      "rationale": "radian is a type of ray",
+      "target": "ray"
+    },
+    {
+      "clue": "martian",
+      "rationale": "martian is a kind of alien",
+      "target": "alien"
+    },
+    {
+      "clue": "newton",
+      "rationale": "newton is a scientist",
+      "target": "scientist"
+    },
+    {
+      "clue": "fever",
+      "rationale": "fever is a disease",
+      "target": "disease"
+    },
+    {
+      "clue": "loud",
+      "rationale": "loud is a kind of sound",
+      "target": "sound"
+    },
+    {
+      "clue": "spaceman",
+      "rationale": "spaceman is an alien",
+      "target": "alien"
+    },
+    {
+      "clue": "brasilia",
+      "rationale": "brasilia is a capital",
+      "target": "capital"
+    },
+    {
+      "clue": "fuji",
+      "rationale": "fuji is a mount",
+      "target": "mount"
+    },
+    {
+      "clue": "masters",
+      "rationale": "masters is a kind of degree",
+      "target": "degree"
+    },
+    {
+      "clue": "pushdown",
+      "rationale": "pushdown is a type of press",
+      "target": "press"
+    },
+    {
+      "clue": "head",
+      "rationale": "head is a type of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "rest",
+      "rationale": "rest is a kind of soul",
+      "target": "soul"
+    },
+    {
+      "clue": "moscow",
+      "rationale": "moscow is the capital",
+      "target": "capital"
+    },
+    {
+      "clue": "alternative",
+      "rationale": "alternative is a kind of change",
+      "target": "change"
+    },
+    {
+      "clue": "land",
+      "rationale": "land is a type of plot",
+      "target": "plot"
+    },
+    {
+      "clue": "tony",
+      "rationale": "tony is a superhero",
+      "target": "superhero"
+    },
+    {
+      "clue": "countryfight",
+      "rationale": "countryfight is a kind of war",
+      "target": "war"
+    },
+    {
+      "clue": "woofer",
+      "rationale": "woofer is a type of sub",
+      "target": "sub"
+    },
+    {
+      "clue": "westerlies",
+      "rationale": "westerlies are a type of wind",
+      "target": "wind"
+    },
+    {
+      "clue": "delhi",
+      "rationale": "delhi is a state",
+      "target": "state"
+    },
+    {
+      "clue": "hybrid",
+      "rationale": "hybrid is a type of cycle",
+      "target": "cycle"
+    },
+    {
+      "clue": "homicide",
+      "rationale": "homicide is a type of death",
+      "target": "death"
+    },
+    {
+      "clue": "vacant",
+      "rationale": "vacant is a type of vacuum",
+      "target": "vacuum"
+    },
+    {
+      "clue": "carrybag",
+      "rationale": "carrybag is a kind of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "gold",
+      "rationale": "gold is a kind of time",
+      "target": "time"
+    },
+    {
+      "clue": "liger",
+      "rationale": "liger is a fighter",
+      "target": "fighter"
+    },
+    {
+      "clue": "otp",
+      "rationale": "otp is a type of code",
+      "target": "code"
+    },
+    {
+      "clue": "dna",
+      "rationale": "dna is a code",
+      "target": "code"
+    },
+    {
+      "clue": "goldfield",
+      "rationale": "goldfield is a type of mine",
+      "target": "mine"
+    },
+    {
+      "clue": "slice",
+      "rationale": "slice is a part",
+      "target": "part"
+    },
+    {
+      "clue": "house",
+      "rationale": "house is a type of compound",
+      "target": "compound"
+    },
+    {
+      "clue": "push",
+      "rationale": "push is a force",
+      "target": "force"
+    },
+    {
+      "clue": "paper",
+      "rationale": "paper is a type of press",
+      "target": "press"
+    },
+    {
+      "clue": "goodluck",
+      "rationale": "goodluck is a kind of luck",
+      "target": "luck"
+    },
+    {
+      "clue": "einstein",
+      "rationale": "einstein is a famous scientist",
+      "target": "scientist"
+    },
+    {
+      "clue": "24hours",
+      "rationale": "24hours is a day",
+      "target": "day"
+    },
+    {
+      "clue": "undertaker",
+      "rationale": "undertaker is a fighter",
+      "target": "fighter"
+    },
+    {
+      "clue": "tina",
+      "rationale": "tina is an agent",
+      "target": "agent"
+    },
+    {
+      "clue": "coc",
+      "rationale": "coc is a kind of spell",
+      "target": "spell"
+    },
+    {
+      "clue": "conductors",
+      "rationale": "conductors are a type of conductor",
+      "target": "conductor"
+    },
+    {
+      "clue": "plan",
+      "rationale": "plan is a type of plot",
+      "target": "plot"
+    },
+    {
+      "clue": "actor",
+      "rationale": "actor is a type of comic",
+      "target": "comic"
+    },
+    {
+      "clue": "tomorrow",
+      "rationale": "tomorrow is a date",
+      "target": "date"
+    },
+    {
+      "clue": "legation",
+      "rationale": "legation is a kind of embassy",
+      "target": "embassy"
+    },
+    {
+      "clue": "soul",
+      "rationale": "soul is a kind of ghost",
+      "target": "ghost"
+    },
+    {
+      "clue": "motorcycle",
+      "rationale": "motorcycle is a type of cycle",
+      "target": "cycle"
+    },
+    {
+      "clue": "business",
+      "rationale": "business is a kind of racket",
+      "target": "racket"
+    },
+    {
+      "clue": "loan",
+      "rationale": "loan is a type of bond.",
+      "target": "bond"
+    },
+    {
+      "clue": "laser",
+      "rationale": "laser is a type of ray",
+      "target": "ray"
+    },
+    {
+      "clue": "biologist",
+      "rationale": "biologist is a scientist",
+      "target": "scientist"
+    },
+    {
+      "clue": "minnesota",
+      "rationale": "minnesota is a state",
+      "target": "state"
+    },
+    {
+      "clue": "hat",
+      "rationale": "hat is a kind of cover",
+      "target": "cover"
+    },
+    {
+      "clue": "bharath",
+      "rationale": "bharath is a type of switch",
+      "target": "switch"
+    },
+    {
+      "clue": "queen",
+      "rationale": "queen is an angel",
+      "target": "angel"
+    },
+    {
+      "clue": "speed",
+      "rationale": "speed is a kind of force",
+      "target": "force"
+    },
+    {
+      "clue": "avatar",
+      "rationale": "avatar is a type of alien",
+      "target": "alien"
+    },
+    {
+      "clue": "gang",
+      "rationale": "gang is a kind of club",
+      "target": "club"
+    },
+    {
+      "clue": "malaria",
+      "rationale": "malaria is a disease",
+      "target": "disease"
+    },
+    {
+      "clue": "tamilnadu",
+      "rationale": "tamilnadu is a state",
+      "target": "state"
+    },
+    {
+      "clue": "casino",
+      "rationale": "casino is a kind of club",
+      "target": "club"
+    },
+    {
+      "clue": "one",
+      "rationale": "one is a date",
+      "target": "date"
+    },
+    {
+      "clue": "ulysses",
+      "rationale": "ulysses is a novel",
+      "target": "novel"
+    },
+    {
+      "clue": "ragner",
+      "rationale": "ragner is a king",
+      "target": "king"
+    },
+    {
+      "clue": "people",
+      "rationale": "people are a mine",
+      "target": "mine"
+    },
+    {
+      "clue": "covid-19",
+      "rationale": "covid-19 is a kind of disease",
+      "target": "disease"
+    },
+    {
+      "clue": "lab",
+      "rationale": "lab is a type of space",
+      "target": "space"
+    },
+    {
+      "clue": "down",
+      "rationale": "down is a lap",
+      "target": "lap"
+    },
+    {
+      "clue": "ninja",
+      "rationale": "ninja is a kind of fighter",
+      "target": "fighter"
+    },
+    {
+      "clue": "lottery",
+      "rationale": "lottery is a kind of luck",
+      "target": "luck"
+    },
+    {
+      "clue": "design",
+      "rationale": "design is a kind of plot",
+      "target": "plot"
+    },
+    {
+      "clue": "mastermind",
+      "rationale": "mastermind is a kind of genius",
+      "target": "genius"
+    },
+    {
+      "clue": "movie",
+      "rationale": "movie is a kind of mass",
+      "target": "mass"
+    },
+    {
+      "clue": "penny",
+      "rationale": "penny is a type of change",
+      "target": "change"
+    },
+    {
+      "clue": "spares",
+      "rationale": "spares are a type of part",
+      "target": "part"
+    },
+    {
+      "clue": "007",
+      "rationale": "007 is a famous agent",
+      "target": "agent"
+    },
+    {
+      "clue": "arsenic",
+      "rationale": "arsenic is a type of poison",
+      "target": "poison"
+    },
+    {
+      "clue": "highest",
+      "rationale": "highest is a type of mass",
+      "target": "mass"
+    },
+    {
+      "clue": "here",
+      "rationale": "here is a sound",
+      "target": "sound"
+    },
+    {
+      "clue": "newhome",
+      "rationale": "newhome is a type of compound",
+      "target": "compound"
+    },
+    {
+      "clue": "day",
+      "rationale": "day is a kind of time",
+      "target": "time"
+    },
+    {
+      "clue": "billagate",
+      "rationale": "billagate is a millionaire",
+      "target": "millionaire"
+    },
+    {
+      "clue": "human",
+      "rationale": "human is a kind of fighter",
+      "target": "fighter"
+    },
+    {
+      "clue": "file",
+      "rationale": "file is a type of march",
+      "target": "march"
+    },
+    {
+      "clue": "minister",
+      "rationale": "minister is an agent",
+      "target": "agent"
+    },
+    {
+      "clue": "flight",
+      "rationale": "flight is a type of racket",
+      "target": "racket"
+    },
+    {
+      "clue": "neft",
+      "rationale": "neft is a type of stock",
+      "target": "stock"
+    },
+    {
+      "clue": "moon",
+      "rationale": "moon is a kind of racket",
+      "target": "racket"
+    },
+    {
+      "clue": "businessman",
+      "rationale": "businessman is a millionaire",
+      "target": "millionaire"
+    },
+    {
+      "clue": "hero",
+      "rationale": "hero is the undertaker",
+      "target": "undertaker"
+    },
+    {
+      "clue": "camp",
+      "rationale": "camp is a type of field",
+      "target": "field"
+    },
+    {
+      "clue": "project",
+      "rationale": "project is a type of contract",
+      "target": "contract"
+    },
+    {
+      "clue": "pull",
+      "rationale": "pull is a type of force",
+      "target": "force"
+    },
+    {
+      "clue": "strip",
+      "rationale": "strip is a type of comic",
+      "target": "comic"
+    },
+    {
+      "clue": "deal",
+      "rationale": "deal is a contract",
+      "target": "contract"
+    },
+    {
+      "clue": "gangstar",
+      "rationale": "gangstar is a type of spy",
+      "target": "spy"
+    },
+    {
+      "clue": "boom",
+      "rationale": "boom is a kind of play",
+      "target": "play"
+    },
+    {
+      "clue": "correction",
+      "rationale": "correction is a type of spell",
+      "target": "spell"
+    },
+    {
+      "clue": "point",
+      "rationale": "point is a kind of round",
+      "target": "round"
+    },
+    {
+      "clue": "molecule",
+      "rationale": "molecule is a type of compound",
+      "target": "compound"
+    },
+    {
+      "clue": "dogtag",
+      "rationale": "dogtag is a kind of tag",
+      "target": "tag"
+    }
+  ]
+}
