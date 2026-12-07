@@ -4,6 +4,7 @@ from typing import Literal
 from pydantic import AliasChoices, BaseModel, Field, field_validator
 
 from app.services.agents import discussion as chat
+from app.services.agents.debate_agent import ReplyReference
 from app.services.word_bank import normalize_topic
 
 
@@ -75,6 +76,7 @@ class SubmitClueRequest(BaseModel):
 
 class SubmitDiscussionComment(BaseModel):
     text: str = Field(min_length=1, max_length=500)
+    reply_to: ReplyReference | None = None
 
 
 class SubmitWordFeedback(BaseModel):

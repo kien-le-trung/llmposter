@@ -4,20 +4,23 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy import create_engine, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.services.game import engine
 from app.services.game import schemas, state as game_state
 from app.core.config import Settings
-from app.db.models import DiscussionMessageModel
+from app.db.models import DiscussionMessageModel, VoteModel
 from app.db.session import Base, get_db
 from app.main import create_app
 from app.services.agents import discussion as chat
-from app.services.agents.debate_agent import DebateDecision, DebateMemory
+from app.services.agents.debate_agent import DebateDecision, DebateMemory, capture_snapshot, validate_replies
 from app.services.agents.inference import InferenceClient, InferenceResult, InferenceServiceError
 from app.services.agents.runtime_agents import list_static_agent_configs
 from app.services.voting import voting
+from app.services.voting.probabilities import CachedBallot
 
 
 class FakeSession:
@@ -80,6 +83,73 @@ def install_state():
     state = make_state()
     game_state.ROUNDS[state.id] = state
     return state
+
+
+def test_human_reply_to_clue_and_message(client):
+    state = install_state()
+    author = state.playing_order[1]
+    chat.publish_comment(state, author, "My explanation", "fake", FakeSession())
+    url = f"/rounds/{state.id}/discussion"
+
+    for source in (f"clue:{author}", "discussion:1"):
+        response = client.post(url, json={"text": "Can you clarify?", "reply_to": source})
+        assert response.status_code == 200
+        message = response.json()["discussion"]["messages"][-1]
+        assert (message["recipient_player_id"], message["reply_to"]) == (author, source)
+        assert (FakeSession.saved[-1].recipient_player_id, FakeSession.saved[-1].reply_to) == (author, source)
+
+    for source in ("discussion:2", "clue:human", "discussion:42", "clue:unknown"):
+        assert client.post(url, json={"text": "Invalid", "reply_to": source}).status_code == 422
+    assert len(state.discussion.messages) == 3
+
+
+@pytest.mark.parametrize("conflict", [False, True])
+def test_agent_publishes_one_atomic_batch_for_every_recipient(monkeypatch, conflict):
+    state = make_state()
+    agent = state.playing_order[1]
+    other_players = [player for player in state.playing_order if player != agent]
+    database = create_engine("sqlite:///:memory:")
+    DiscussionMessageModel.__table__.create(database)
+    with Session(database) as db:
+        chat.publish_comment(state, "human", "My clue is direct.", "human", db)
+        if conflict:
+            db.add(DiscussionMessageModel(
+                id="conflict", round_id=state.id, sequence=3, player_id=agent,
+                player_name="Agent", text="Existing row", inference_mode="fake", created_at=datetime.now(UTC),
+            ))
+            db.commit()
+    monkeypatch.setattr(chat, "SessionLocal", lambda: Session(database))
+    runtime = chat.AgentRuntime(generation_id="turn")
+    snapshot = capture_snapshot(state, agent, "turn", runtime.memory)
+    decision = DebateDecision(
+        own_clue_comment="  Mine points to movement.  ", memory=DebateMemory(summary="proposed"),
+        replies=[
+            {"recipient_player_id": player, "text": "Can you explain the connection?",
+             "reply_to": "discussion:1" if player == "human" else
+             f"clue:{player}" if index == 1 else None}
+            for index, player in enumerate(other_players)
+        ],
+    )
+    validate_replies(snapshot, decision)
+    result = {"decision": decision, "inference_mode": "fake"}
+    if conflict:
+        with pytest.raises(IntegrityError):
+            chat.commit_turn(state, runtime, snapshot, result)
+        assert len(state.discussion.messages) == 1
+        assert runtime.memory.version == 0 and runtime.memory.recent_statements == []
+        with Session(database) as db:
+            assert list(db.scalars(select(DiscussionMessageModel.sequence).order_by(DiscussionMessageModel.sequence))) == [1, 3]
+    else:
+        assert chat.commit_turn(state, runtime, snapshot, result) == "published"
+        messages = state.discussion.messages[1:]
+        assert [m.recipient_player_id for m in messages] == [None, *other_players]
+        assert [m.sequence for m in messages] == list(range(2, len(messages) + 2))
+        assert [m.reply_to for m in messages] == [None, *(reply.reply_to for reply in decision.replies)]
+        assert runtime.memory.recent_statements == [m.text for m in messages]
+        assert runtime.memory.version == 1
+        with Session(database) as db:
+            saved = db.scalars(select(DiscussionMessageModel).order_by(DiscussionMessageModel.sequence)).all()
+            assert [m.id for m in saved] == [m.id for m in state.discussion.messages]
 
 
 def test_open_only_after_final_clue_and_deadline_does_not_reset():
@@ -204,7 +274,9 @@ def test_failed_vote_is_retryable_and_keeps_round_open(client, monkeypatch):
     assert not state.discussion._voting
 
 
-def test_fake_discussion_votes_complete_round_with_existing_tally(client):
+@pytest.mark.parametrize("probability_vote", [False, True])
+def test_fake_discussion_votes_complete_round_with_existing_tally(client, probability_vote):
+    client.app.state.settings.vote_probabilities_enabled = probability_vote
     state = install_state()
     chat.publish_comment(state, "human", "Please explain that clue.", "human", FakeSession())
     state.discussion.deadline = datetime.now(UTC) - timedelta(seconds=1)
@@ -215,6 +287,8 @@ def test_fake_discussion_votes_complete_round_with_existing_tally(client):
     assert all(vote["inference_mode"] == "fake" for vote in body["agent_votes"])
     assert body["group_voted_player_id"] == "human"
     assert state.status == "complete"
+    assert all(row.raw_vote == "human" for row in FakeSession.saved
+               if isinstance(row, VoteModel) and row.inference_mode == "fake")
 
 
 def test_published_messages_persist_in_real_database():
@@ -253,7 +327,7 @@ def test_ai_loop_comments_silence_failure_and_expiry(monkeypatch, mode):
             else:
                 state.discussion.deadline = datetime.now(UTC) - timedelta(seconds=1)
             decision = DebateDecision(
-                comment=None if mode == "silence" else "My response", memory=DebateMemory(),
+                own_clue_comment=None if mode == "silence" else "My response", replies=[], memory=DebateMemory(),
             )
             validate(decision)
             return decision, InferenceResult(text="", inference_mode="openrouter")
@@ -290,7 +364,7 @@ def test_independent_loops_allow_human_send_and_shutdown(monkeypatch):
                 all_started.set()
             await release.wait()
             in_flight.remove(request.agent.id)
-            return DebateDecision(comment="A comment", memory=DebateMemory()), InferenceResult(
+            return DebateDecision(own_clue_comment="A comment", replies=[], memory=DebateMemory()), InferenceResult(
                 text="", inference_mode="fake",
             )
 
@@ -337,8 +411,73 @@ def test_vote_persistence_failure_rolls_back_and_can_retry(client, monkeypatch):
     assert state.status == "ready_to_vote"
     assert not state.discussion._voting
     assert rolled_back == [True]
+    progress = client.get(f"/rounds/{state.id}/vote/progress").json()
+    assert progress["voted_agent_id"] == "agent_a"
+    assert len(progress["agent_votes"]) == 4
+    assert client.post(f"/rounds/{state.id}/vote", json={"agent_id": "agent_b"}).status_code == 409
     monkeypatch.setattr(FakeSession, "commit", original)
     assert client.post(f"/rounds/{state.id}/vote", json={"agent_id": "agent_a"}).status_code == 200
+
+
+def test_vote_progress_reveals_cached_and_fallback_votes_as_they_are_ready(client, monkeypatch):
+    state = install_state()
+    state.status = "ready_to_vote"
+    client.app.state.settings.vote_probabilities_enabled = True
+    first, second, third, fourth = state.playing_order[1:]
+
+    def scores(voter):
+        return {pid: float(pid == "human") for pid in state.playing_order if pid != voter}
+
+    for voter in (first, second):
+        state.discussion._vote_ballots[voter] = CachedBallot(scores(voter), 0, "fake")
+
+    async def run():
+        started = {voter: asyncio.Event() for voter in (third, fourth)}
+        release = {voter: asyncio.Event() for voter in started}
+
+        async def generate(self, request, schema, **kwargs):
+            voter = request.agent.id
+            started[voter].set()
+            await release[voter].wait()
+            return schema.model_validate({"probabilities": scores(voter)}), InferenceResult("{}", "fake")
+
+        monkeypatch.setattr(InferenceClient, "generate_structured", generate)
+        async with AsyncClient(transport=ASGITransport(app=client.app), base_url="http://test") as http:
+            vote_url = f"/rounds/{state.id}/vote"
+            progress_url = f"{vote_url}/progress"
+            assert (await http.get(progress_url)).json() == {
+                "voted_agent_id": None, "agent_votes": [], "pending_agent_ids": [],
+            }
+            task = asyncio.create_task(http.post(vote_url, json={"agent_id": first}))
+            try:
+                await asyncio.wait_for(asyncio.gather(*(event.wait() for event in started.values())), 2)
+                progress = await http.get(progress_url)
+                assert progress.headers["Cache-Control"] == "no-store"
+                body = progress.json()
+                assert body["voted_agent_id"] == first
+                assert [vote["voter_agent_id"] for vote in body["agent_votes"]] == [first, second]
+                assert body["pending_agent_ids"] == [third, fourth]
+                assert all(vote["voted_for"] == "human" and "probabilities" not in vote for vote in body["agent_votes"])
+                release[third].set()
+                for _ in range(10):
+                    await asyncio.sleep(0)
+                    body = (await http.get(progress_url)).json()
+                    if body["pending_agent_ids"] == [fourth]:
+                        break
+                assert body["pending_agent_ids"] == [fourth]
+                assert [vote["voter_agent_id"] for vote in body["agent_votes"]] == [first, second, third]
+                assert not task.done()
+                release[fourth].set()
+                response = await asyncio.wait_for(task, 2)
+                assert response.status_code == 200
+                completed = (await http.get(progress_url)).json()
+                assert completed["pending_agent_ids"] == []
+                assert completed["agent_votes"] == response.json()["agent_votes"]
+            finally:
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+
+    asyncio.run(run())
 
 
 def test_concurrent_vote_is_rejected_until_first_commits(monkeypatch):

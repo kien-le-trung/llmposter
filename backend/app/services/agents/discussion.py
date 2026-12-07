@@ -13,13 +13,18 @@ from app.services import latency
 from app.db.models import DiscussionMessageModel
 from app.db.session import SessionLocal
 from app.services.agents.inference import InferenceClient
+from app.services.agents import debate_episodes
 from app.services.agents.debate_agent import (
     AgentMemory, DebateSnapshot, RECENT_STATEMENTS, capture_snapshot, run_turn,
+    clue_reference, discussion_reference,
 )
+from app.services.voting.probabilities import CachedBallot
+from app.services.voting.schemas import AgentVoteResponse
 
 logger = logging.getLogger(__name__)
 TASKS: set[asyncio.Task] = set()
 _LIMITERS: WeakKeyDictionary = WeakKeyDictionary()
+_EPISODE_QUEUES: WeakKeyDictionary = WeakKeyDictionary()
 
 
 @dataclass
@@ -49,6 +54,22 @@ class DiscussionMessage(BaseModel):
     sequence: int
     inference_mode: str
     created_at: datetime
+    recipient_player_id: str | None = None
+    reply_to: str | None = None
+
+
+@dataclass(frozen=True)
+class PublicComment:
+    text: str
+    recipient_player_id: str | None = None
+    reply_to: str | None = None
+
+
+@dataclass
+class VoteCollection:
+    human_target_id: str | None
+    voter_ids: tuple[str, ...]
+    ready: dict[str, AgentVoteResponse] = field(default_factory=dict)
 
 
 class DiscussionState(BaseModel):
@@ -59,7 +80,9 @@ class DiscussionState(BaseModel):
     _ai_tasks: dict[str, asyncio.Task] = PrivateAttr(default_factory=dict)
     _expiry_task: asyncio.Task | None = PrivateAttr(default=None)
     _voting: bool = PrivateAttr(default=False)
+    _vote_collection: VoteCollection | None = PrivateAttr(default=None)
     _agents: dict[str, AgentRuntime] = PrivateAttr(default_factory=dict)
+    _vote_ballots: dict[str, CachedBallot] = PrivateAttr(default_factory=dict)
     _last_message_at: float = PrivateAttr(default_factory=monotonic)
 
 
@@ -79,11 +102,12 @@ def player_context(state, player_id: str) -> str:
                     for pid in state.playing_order],
         "clues": [{"player_id": response.agent_id,
                    "player_name": state.player_names_by_id[response.agent_id],
-                   "text": response.agent_response}
+                   "text": response.agent_response, "source_key": clue_reference(response.agent_id)}
                   for turn in state.turns for response in turn.responses],
         "discussion": [{"player_id": message.player_id,
                         "player_name": state.player_names_by_id[message.player_id],
-                        "text": message.text}
+                        "text": message.text, "source_key": discussion_reference(message.sequence),
+                        "recipient_player_id": message.recipient_player_id, "reply_to": message.reply_to}
                        for message in state.discussion.messages],
     }
     if not imposter:
@@ -121,6 +145,33 @@ async def shutdown_tasks():
         task.cancel()
     await asyncio.gather(*tasks, return_exceptions=True)
     _LIMITERS.pop(asyncio.get_running_loop(), None)
+    queue = _EPISODE_QUEUES.pop(asyncio.get_running_loop(), None)
+    if queue is not None and queue.qsize():
+        latency.emit("episode_queue_dropped", reason="shutdown", match_count=queue.qsize())
+        logger.info("Debate episode jobs left pending at shutdown: %d", queue.qsize())
+
+
+def enqueue_episodes(snapshot, comments, secret_word, settings, live_capacity):
+    try:
+        loop = asyncio.get_running_loop()
+        queue = _EPISODE_QUEUES.get(loop)
+        if queue is None:
+            token = settings.get_env_value("OPENROUTER_API_KEY")
+            if not token:
+                latency.emit("episode_queue_dropped", reason="missing_api_key", round_id=snapshot.round_id)
+                logger.warning("Debate episode capture requires an OpenRouter API key")
+                return
+            queue = asyncio.Queue(maxsize=debate_episodes.QUEUE_SIZE)
+            _EPISODE_QUEUES[loop] = queue
+            spawn(debate_episodes.run_worker(queue, token, SessionLocal, live_capacity))
+        if queue.full():
+            latency.emit("episode_queue_dropped", reason="queue_full", round_id=snapshot.round_id)
+            logger.info("Debate episode queue full")
+            return
+        queue.put_nowait(debate_episodes.make_job(snapshot, comments, secret_word))
+    except Exception as exc:
+        latency.emit("episode_queue_dropped", reason=type(exc).__name__, round_id=snapshot.round_id)
+        logger.warning("Debate episode could not be queued (%s)", type(exc).__name__)
 
 
 def expire_discussion(state):
@@ -168,21 +219,40 @@ async def close_at_deadline(state):
     await asyncio.gather(*tasks, return_exceptions=True)
 
 
-def publish_comment(state, player_id, text, inference_mode, db):
+def reply_source_author(state, source: str) -> str | None:
+    if source.startswith("clue:"):
+        return next((response.agent_id for turn in state.turns for response in turn.responses
+                     if clue_reference(response.agent_id) == source), None)
+    return next((message.player_id for message in state.discussion.messages
+                 if discussion_reference(message.sequence) == source), None)
+
+
+def publish_comment(state, player_id, text, inference_mode, db, *, recipient_player_id=None, reply_to=None):
+    publish_comments(state, player_id, [PublicComment(text, recipient_player_id, reply_to)],
+                     inference_mode, db)
+
+
+def publish_comments(state, player_id, comments: list[PublicComment], inference_mode, db):
     discussion = state.discussion
-    message = DiscussionMessage(
-        id=str(uuid4()), player_id=player_id,
-        player_name=state.player_names_by_id[player_id], text=text,
-        sequence=len(discussion.messages) + 1, inference_mode=inference_mode,
-        created_at=datetime.now(UTC),
-    )
-    db.add(DiscussionMessageModel(round_id=state.id, **message.model_dump()))
+    created_at = datetime.now(UTC)
+    messages = [
+        DiscussionMessage(
+            id=str(uuid4()), player_id=player_id, player_name=state.player_names_by_id[player_id],
+            text=comment.text, sequence=sequence, inference_mode=inference_mode, created_at=created_at,
+            recipient_player_id=comment.recipient_player_id, reply_to=comment.reply_to,
+        )
+        for sequence, comment in enumerate(comments, start=len(discussion.messages) + 1)
+    ]
+    for message in messages:
+        db.add(DiscussionMessageModel(round_id=state.id, **message.model_dump()))
     with latency.span("message_persistence", round_id=state.id, phase="discussion",
-                      agent_id=player_id, message_id=message.id, sequence=message.sequence):
+                      agent_id=player_id, message_id=messages[0].id, sequence=messages[0].sequence,
+                      message_count=len(messages)):
         db.commit()
-    discussion.messages.append(message)
-    latency.emit("message_published", round_id=state.id, phase="discussion",
-                 agent_id=player_id, message_id=message.id, sequence=message.sequence)
+    discussion.messages.extend(messages)
+    for message in messages:
+        latency.emit("message_published", round_id=state.id, phase="discussion",
+                     agent_id=player_id, message_id=message.id, sequence=message.sequence)
     discussion.error = None
     discussion._last_message_at = monotonic()
     for agent_id, runtime in discussion._agents.items():
@@ -236,24 +306,30 @@ def commit_turn(state, runtime, snapshot: DebateSnapshot, result):
     if runtime.memory.version != snapshot.memory_version:
         return "memory_version_changed"
     decision = result["decision"]
-    statements = list(runtime.memory.recent_statements)
+    comments = []
+    if decision.own_clue_comment is not None:
+        comments.append(PublicComment(decision.own_clue_comment))
+    comments.extend(PublicComment(reply.text, reply.recipient_player_id, reply.reply_to)
+                    for reply in decision.replies)
     # Construct the proposed state before side effects; assign it only after publication.
-    if decision.comment is not None:
-        statements.append(decision.comment.strip())
+    statements = runtime.memory.recent_statements + [comment.text for comment in comments]
     proposed = AgentMemory(
         version=runtime.memory.version + 1, processed_through=snapshot.batch_endpoint,
         memory=decision.memory.model_copy(deep=True),
         recent_statements=statements[-RECENT_STATEMENTS:],
     )
-    if decision.comment is not None:
+    if comments:
         with SessionLocal() as db:
-            publish_comment(state, snapshot.agent_id, decision.comment.strip(),
-                            result["inference_mode"], db)
+            publish_comments(state, snapshot.agent_id, comments, result["inference_mode"], db)
     runtime.memory = proposed
+    if scores := result.get("vote_probabilities"):
+        state.discussion._vote_ballots[snapshot.agent_id] = CachedBallot(
+            scores.copy(), snapshot.batch_endpoint, result["inference_mode"],
+        )
     runtime.generation_id = None
     if snapshot.catching_up and runtime.pending_since is None:
         runtime.pending_since = monotonic()
-    return "silence" if decision.comment is None else "published"
+    return "published" if comments else "silence"
 
 
 async def ai_comment_loop(state, agent, settings, *, http_client=None):
@@ -262,6 +338,10 @@ async def ai_comment_loop(state, agent, settings, *, http_client=None):
     runtime = discussion._agents.setdefault(agent.id, AgentRuntime())
     capacity = debate_capacity(settings)
     client = InferenceClient(settings, http_client=http_client)
+    capture_episodes = settings.debate_episode_capture_enabled and settings.inference_mode == "remote"
+    corpus = ()
+    if settings.debate_episode_retrieval_enabled and settings.debate_episode_corpus_path:
+        corpus = debate_episodes.load_corpus(settings.debate_episode_corpus_path)
     while True:
         turn_id = str(uuid4())
         with latency.span("scheduler_wait", round_id=state.id, phase="discussion",
@@ -297,21 +377,27 @@ async def ai_comment_loop(state, agent, settings, *, http_client=None):
                         queue_wait_ms=(started - queued_at) * 1000,
                     )
                     try:
+                        inference_snapshot = debate_episodes.with_examples(snapshot, corpus) if corpus else snapshot
                         with latency.span("discussion_graph"):
-                            result = await run_turn(snapshot, agent, client)
+                            result = await run_turn(inference_snapshot, agent, client)
                     finally:
                         metadata["inference_ms"] = (monotonic() - started) * 1000
                     metadata["prompt_characters"] = result["prompt_characters"]
                     async with discussion._lock:
+                        before_publication = len(discussion.messages)
                         with latency.span("publication"):
                             outcome = commit_turn(state, runtime, snapshot, result)
-                        metadata["snapshot_lag"] = len(discussion.messages) - (
-                            1 if outcome == "published" else 0
-                        ) - snapshot.conversation_sequence
+                        metadata["snapshot_lag"] = before_publication - snapshot.conversation_sequence
+                        metadata["published_message_count"] = len(discussion.messages) - before_publication
                         metadata["publication_sequence"] = (
-                            len(discussion.messages) if outcome == "published" else None
+                            before_publication + 1 if outcome == "published" else None
                         )
                         metadata["committed_memory_version"] = runtime.memory.version
+                        committed_comments = tuple(discussion.messages[before_publication:]) if (
+                            capture_episodes and outcome == "published"
+                        ) else ()
+                    if committed_comments:
+                        enqueue_episodes(snapshot, committed_comments, state.secret_word, settings, capacity)
             except asyncio.CancelledError:
                 outcome = "expired" if datetime.now(UTC) >= discussion.deadline else "cancelled"
                 raise

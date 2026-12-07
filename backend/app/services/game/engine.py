@@ -30,7 +30,8 @@ from app.services.agents.strategy_loader import (
 from app.services.agents.inference import AgentConfig
 from app.services.agents.inference import InferenceClient, InferenceServiceError
 from app.services.agents.runtime_agents import get_runtime_agent_config, list_runtime_agent_configs
-from app.services.voting.voting import VoteResponse, submit_round_vote
+from app.services.voting.schemas import VoteProgressResponse, VoteResponse
+from app.services.voting.voting import submit_round_vote
 from app.services.word_bank import find_word_topic, normalize_topic, select_random_word, topic_mentions_word
 
 from app.services.game.schemas import (
@@ -533,6 +534,20 @@ async def submit_clue(
     return round_state_to_round_response(round_state)
 
 
+async def get_vote_progress(round_id: str) -> VoteProgressResponse:
+    state = ROUNDS.get(round_id)
+    if state is None:
+        raise GameError("not_found", "Unknown round")
+    collection = state.discussion._vote_collection
+    if collection is None:
+        return VoteProgressResponse(voted_agent_id=None, agent_votes=[], pending_agent_ids=[])
+    return VoteProgressResponse(
+        voted_agent_id=collection.human_target_id,
+        agent_votes=[collection.ready[voter] for voter in collection.voter_ids if voter in collection.ready],
+        pending_agent_ids=[voter for voter in collection.voter_ids if voter not in collection.ready],
+    )
+
+
 async def vote(
     round_id: str,
     payload: VoteRequest,
@@ -568,6 +583,13 @@ async def vote(
     async with round_state.discussion._lock:
         if round_state.discussion._voting or round_state.status != "ready_to_vote":
             raise GameError("conflict", "Voting already in progress or complete")
+        collection = round_state.discussion._vote_collection
+        if collection is None:
+            round_state.discussion._vote_collection = chat.VoteCollection(
+                payload.agent_id, tuple(agent.id for agent in agents),
+            )
+        elif collection.human_target_id != payload.agent_id:
+            raise GameError("conflict", "Your vote is locked. Retry with the same selection.")
         round_state.discussion._voting = True
     try:
         with latency.span("voting_graph", round_id=round_id, phase="voting"):
@@ -624,5 +646,11 @@ async def submit_discussion_comment(
             raise GameError("conflict", "Discussion is closed")
         if not payload.text.strip():
             raise GameError("invalid_input", "Comment cannot be blank")
-        chat.publish_comment(state, HUMAN_PLAYER_ID, payload.text.strip(), "human", db)
+        recipient = None
+        if payload.reply_to is not None:
+            recipient = chat.reply_source_author(state, payload.reply_to)
+            if recipient is None or recipient == HUMAN_PLAYER_ID:
+                raise GameError("invalid_input", "Choose another player's clue or discussion message to reply to")
+        chat.publish_comment(state, HUMAN_PLAYER_ID, payload.text.strip(), "human", db,
+                             recipient_player_id=recipient, reply_to=payload.reply_to)
     return round_state_to_round_response(state)

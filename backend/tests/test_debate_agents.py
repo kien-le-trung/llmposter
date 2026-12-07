@@ -2,10 +2,12 @@
 
 import asyncio
 import json
+from collections import Counter
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 import pytest
+import httpx
 from pydantic import ValidationError
 from langsmith.run_helpers import get_tracing_context
 
@@ -57,7 +59,7 @@ def publish(state, text="public", player="human"):
 
 def turn_result(comment=None, summary="updated"):
     return {"decision": graph.DebateDecision(
-        comment=comment, memory=graph.DebateMemory(summary=summary),
+        own_clue_comment=comment, replies=[], memory=graph.DebateMemory(summary=summary),
     ), "inference_mode": "fake", "prompt_characters": 100}
 
 
@@ -99,6 +101,129 @@ def test_snapshot_is_detached_bounded_and_player_specific():
     assert player_context["topic"] == context["topic"]
 
 
+@pytest.mark.parametrize("native", [False, True])
+def test_debate_commits_silent_ballot_and_publishes_comment_with_invalid_ballot(monkeypatch, native):
+    async def run():
+        state = make_state()
+        agent = list_static_agent_configs()[0]
+        runtime = chat.AgentRuntime(generation_id="first")
+        settings = Settings(_env_file=None, vote_probabilities_enabled=True,
+                            openrouter_strict_gameplay_schema_enabled=native)
+        monkeypatch.setenv("OPENROUTER_API_KEY", "fixture")
+        eligible = set(state.playing_order) - {agent.id}
+        valid = dict.fromkeys(eligible, 0.0)
+        valid["human"] = 1.0
+        attempts = 0
+
+        def respond(request):
+            nonlocal attempts
+            body = json.loads(request.content)
+            prompt = body["messages"][-1]["content"]
+            schema = (body["response_format"]["json_schema"]["schema"] if native else
+                      json.JSONDecoder().raw_decode(prompt.rsplit("JSON schema:\n", 1)[1])[0])
+            assert set(schema["$defs"]["PlayerProbabilities"]["required"]) == eligible
+            assert "Include scores even when you stay silent" in prompt
+            attempts += 1
+            data = {"own_clue_comment": None if attempts == 1 else "That explanation fits.", "replies": [],
+                    "memory": {"summary": "updated"},
+                    "probabilities": valid if attempts == 1 else {"human": 0.5}}
+            return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(data)}}]})
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as transport:
+            client = InferenceClient(settings, http_client=transport)
+            publish(state, "The clue describes an orbit.")
+            first = graph.capture_snapshot(state, agent.id, "first", runtime.memory)
+            result = await graph.run_turn(first, agent, client)
+            assert chat.commit_turn(state, runtime, first, result) == "silence"
+            cached = state.discussion._vote_ballots[agent.id]
+            assert cached.scores == valid and cached.processed_through == 1
+            runtime.generation_id = "second"
+            publish(state, "That is what I meant.")
+            second = graph.capture_snapshot(state, agent.id, "second", runtime.memory)
+            result = await graph.run_turn(second, agent, client)
+            assert "vote_probabilities" not in result
+            assert chat.commit_turn(state, runtime, second, result) == "published"
+            assert runtime.memory.processed_through == 2 and state.discussion._vote_ballots[agent.id] is cached
+            assert state.discussion.messages[-1].text == "That explanation fits."
+            assert "probabilities" not in state.discussion.messages[-1].model_dump()
+            assert attempts == 2
+            runtime.generation_id = "late"
+            late = graph.capture_snapshot(state, agent.id, "late", runtime.memory)
+            state.discussion.deadline = datetime.now(UTC) - timedelta(seconds=1)
+            assert chat.commit_turn(state, runtime, late, dict(result, vote_probabilities=valid)) == "expired"
+            assert state.discussion._vote_ballots[agent.id] is cached
+
+    asyncio.run(run())
+
+
+def test_live_prompt_rearranges_baseline_wording_and_preserves_snapshot(monkeypatch):
+    async def run():
+        state = make_state()
+        agent = list_static_agent_configs()[0]
+        snapshot = graph.capture_snapshot(state, agent.id, "one", graph.AgentMemory())
+        requests = []
+
+        async def generate(self, request, response_model, validate):
+            requests.append(request)
+            decision = turn_result()["decision"]
+            validate(decision)
+            return decision, InferenceResult(text="", inference_mode="fake")
+
+        monkeypatch.setattr(InferenceClient, "generate_structured", generate)
+        client = InferenceClient(config())
+        await graph.run_turn(snapshot, agent, client, structured_prompt=False)
+        revised = await graph.run_turn(snapshot, agent, client)
+        baseline, candidate = requests
+        assert "## Game and knowledge" not in baseline.agent.system_prompt
+        assert "## Game and knowledge" in candidate.agent.system_prompt
+        assert "## Identity and names" in candidate.agent.system_prompt
+        assert "## Public discussion" in candidate.prompt
+        assert "Use only the roster's names" not in candidate.prompt
+        assert all(request.prompt.split("\nGAME_CONTEXT:\n", 1)[1] == snapshot.context_json
+                   for request in requests)
+        def prompt_words(request):
+            task = request.prompt.split("\nGAME_CONTEXT:\n", 1)[0]
+            return Counter(word for line in (request.agent.system_prompt + "\n" + task).splitlines()
+                           if not line.startswith("## ") for word in line.split())
+
+        assert prompt_words(baseline) == prompt_words(candidate)
+        assert revised["prompt_characters"] == len(candidate.prompt)
+        assert revised["decision"].replies == []
+
+    asyncio.run(run())
+
+
+def test_reply_validation_is_bound_to_snapshot_and_turn_budget():
+    state = make_state()
+    _, agent, other, *_ = state.playing_order
+    publish(state)
+    snapshot = graph.capture_snapshot(state, agent, "turn", graph.AgentMemory())
+    publish(state, "Arrived after snapshot")
+
+    def reply(recipient="human", source="discussion:1", text="How so?"):
+        return graph.DebateReply(recipient_player_id=recipient, reply_to=source, text=text)
+
+    def validate(replies, own_clue_comment=None):
+        graph.validate_replies(snapshot, graph.DebateDecision(
+            own_clue_comment=own_clue_comment, replies=replies, memory={},
+        ))
+
+    validate([reply(text="x" * 200), reply(other, None, "x" * 200)], "x" * 100)
+    for bad_target in (agent, "unknown"):
+        with pytest.raises(ValueError, match="another player"):
+            validate([reply(bad_target, None)])
+    with pytest.raises(ValueError, match="one reply per recipient"):
+        validate([reply(), reply(source=None)])
+    for invalid_source in (reply(other), reply(source="discussion:2"), reply(source="clue:human")):
+        with pytest.raises(ValueError, match="authored by its recipient"):
+            validate([invalid_source])
+    with pytest.raises(ValueError, match="500 characters"):
+        validate([reply(text="x" * 200), reply(other, None, "x" * 200)], "x" * 101)
+    for invalid_text in ("x" * 201, "   "):
+        with pytest.raises(ValidationError):
+            reply(text=invalid_text)
+
+
 @pytest.mark.parametrize("comment", [None, "A useful comment"])
 def test_graph_uses_one_structured_call_and_keeps_memory_proposed(monkeypatch, comment):
     async def run():
@@ -120,7 +245,7 @@ def test_graph_uses_one_structured_call_and_keeps_memory_proposed(monkeypatch, c
         client = InferenceClient(config())
         result = await graph.run_turn(snapshot, agent, client)
         assert len(calls) == 1
-        assert result["decision"].comment == comment
+        assert result["decision"].own_clue_comment == comment
         assert result["prompt_characters"] == len(calls[0].prompt)
         assert memory.version == 0 and memory.memory.summary == ""
         assert not state.discussion.messages
@@ -141,7 +266,8 @@ def test_real_graph_fake_inference_and_catch_up_batches():
             seen.extend(m["sequence"] for m in json.loads(snapshot.context_json)["new_messages"])
             result = await graph.run_turn(snapshot, agent, client)
             if index < 2:
-                assert result["decision"].comment is None
+                assert result["decision"].own_clue_comment is None
+                assert result["decision"].replies == []
             runtime.generation_id = snapshot.generation_id
             assert chat.commit_turn(state, runtime, snapshot, result) in {"silence", "published"}
         assert seen == list(range(1, 36))
@@ -160,7 +286,7 @@ def test_graph_preserves_comment_when_private_memory_has_bad_evidence(monkeypatc
 
         async def generate(self, request, response_model, validate):
             calls.append(request)
-            decision = graph.DebateDecision(comment="Which clue seems out of place?", memory={
+            decision = graph.DebateDecision(own_clue_comment="My clue describes the shape.", replies=[], memory={
                 "observations": [
                     {"text": "A clue was spoken", "player_id": "human"},
                     {"text": "Clue cited as debate", "player_id": "human", "evidence": [1]},
@@ -179,7 +305,7 @@ def test_graph_preserves_comment_when_private_memory_has_bad_evidence(monkeypatc
         result = await graph.run_turn(snapshot, agent, InferenceClient(config()))
         assert len(calls) == 1
         assert "return observations: []" in calls[0].prompt
-        assert result["decision"].comment == "Which clue seems out of place?"
+        assert result["decision"].own_clue_comment == "My clue describes the shape."
         assert result["decision"].memory.observations == []
         assert len(result["decision"].memory.suspicions) == 1
         assert reasons == ["missing_evidence", "invalid_citation"]
@@ -193,7 +319,7 @@ def test_memory_validation_bounds_and_evidence():
     publish(state)
     snapshot = graph.capture_snapshot(state, agent.id, "one", graph.AgentMemory())
     for sequence in (0, 2):
-        decision = graph.DebateDecision(comment=None, memory=graph.DebateMemory(
+        decision = graph.DebateDecision(own_clue_comment=None, replies=[], memory=graph.DebateMemory(
             observations=[graph.MemoryEntry(text="Human said something", player_id="human",
                                             evidence=[sequence])],
         ))
@@ -201,19 +327,19 @@ def test_memory_validation_bounds_and_evidence():
             graph.validate_decision(snapshot, decision)
     with pytest.raises(ValueError, match="participant"):
         graph.validate_decision(snapshot, graph.DebateDecision(
-            comment=None, memory=graph.DebateMemory(
+            own_clue_comment=None, replies=[], memory=graph.DebateMemory(
                 suspicions=[graph.MemoryEntry(text="Unknown player", player_id="unknown")],
             ),
         ))
     with pytest.raises(ValueError, match="evidence"):
         graph.validate_decision(snapshot, graph.DebateDecision(
-            comment=None, memory=graph.DebateMemory(
+            own_clue_comment=None, replies=[], memory=graph.DebateMemory(
                 observations=[graph.MemoryEntry(text="Claim", player_id="human")],
             ),
         ))
     with pytest.raises(ValueError, match="attributed author"):
         graph.validate_decision(snapshot, graph.DebateDecision(
-            comment=None, memory=graph.DebateMemory(observations=[
+            own_clue_comment=None, replies=[], memory=graph.DebateMemory(observations=[
                 graph.MemoryEntry(text="Wrong attribution", player_id=agent.id, evidence=[1]),
             ]),
         ))
@@ -270,14 +396,16 @@ def test_rejected_or_failed_publication_never_commits_memory(monkeypatch, failur
                 def commit(self):
                     raise RuntimeError("database failure")
             monkeypatch.setattr(chat, "SessionLocal", BrokenSession)
+        result = dict(turn_result("reply"), vote_probabilities={"human": 1.0})
         if failure == "persistence":
             with pytest.raises(RuntimeError):
-                chat.commit_turn(state, runtime, snapshot, turn_result("reply"))
+                chat.commit_turn(state, runtime, snapshot, result)
         else:
-            assert chat.commit_turn(state, runtime, snapshot, turn_result("reply")) != "published"
+            assert chat.commit_turn(state, runtime, snapshot, result) != "published"
         assert runtime.memory.version == 0
         assert runtime.memory.memory.summary == ""
         assert not state.discussion.messages
+        assert not state.discussion._vote_ballots
     asyncio.run(run())
 
 
@@ -395,6 +523,50 @@ def test_graph_propagates_failure_without_mutating_input(monkeypatch):
         with pytest.raises(InferenceServiceError):
             await graph.run_turn(snapshot, agent, client)
         assert memory == graph.AgentMemory()
+    asyncio.run(run())
+
+
+def test_episode_queue_runs_after_publication_and_drops_overflow(monkeypatch):
+    async def run():
+        state = make_state()
+        agent = list_static_agent_configs()[0]
+        settings = config(debate_episode_capture_enabled=True, discussion_silence_seconds=60)
+        settings.inference_mode = "remote"
+        started = asyncio.Event()
+        calls = []
+
+        async def controlled(snapshot, agent, client):
+            return turn_result("My clue suggests a path.")
+
+        async def wait_in_background(queue, token, sessions, live_capacity):
+            job = await queue.get()
+            calls.append(job)
+            started.set()
+            await asyncio.Future()
+
+        monkeypatch.setenv("OPENROUTER_API_KEY", "fixture")
+        monkeypatch.setattr(chat, "run_turn", controlled)
+        monkeypatch.setattr(chat.debate_episodes, "run_worker", wait_in_background)
+        chat.ensure_discussion_tasks(state, [agent], settings)
+        try:
+            await asyncio.wait_for(started.wait(), 2)
+            assert len(calls) == len(state.discussion.messages) == 1
+            assert calls[0].message_ids == (state.discussion.messages[0].id,)
+            assert state.discussion._agents[agent.id].memory.version == 1
+            assert not state.discussion._lock.locked()
+            queue = chat._EPISODE_QUEUES[asyncio.get_running_loop()]
+            for _ in range(queue.maxsize):
+                queue.put_nowait(calls[0])
+            snapshot = graph.capture_snapshot(state, agent.id, "overflow", graph.AgentMemory())
+            chat.enqueue_episodes(snapshot, state.discussion.messages, state.secret_word, settings,
+                                  chat.debate_capacity(settings))
+            assert queue.qsize() == queue.maxsize
+            assert state.discussion.messages[0].text == "My clue suggests a path."
+            assert "episode" not in state.discussion.messages[0].model_dump()
+        finally:
+            await chat.shutdown_tasks()
+        assert asyncio.get_running_loop() not in chat._EPISODE_QUEUES
+
     asyncio.run(run())
 
 

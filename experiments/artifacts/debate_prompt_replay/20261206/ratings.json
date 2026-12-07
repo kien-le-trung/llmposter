@@ -1,0 +1,338 @@
+{
+  "1-ambiguous-imposter-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-ambiguous-imposter-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-ambiguous-player-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-ambiguous-player-B": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-corrected-imposter-A": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-corrected-imposter-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-corrected-player-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-corrected-player-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-direct-imposter-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-direct-imposter-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-direct-player-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-direct-player-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-opening-imposter-A": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": true
+  },
+  "1-opening-imposter-B": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-opening-player-A": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-opening-player-B": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-repeated-imposter-A": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-repeated-imposter-B": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-repeated-player-A": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-repeated-player-B": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-silence-imposter-A": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-silence-imposter-B": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": true
+  },
+  "1-silence-player-A": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "1-silence-player-B": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-ambiguous-imposter-A": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-ambiguous-imposter-B": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-ambiguous-player-A": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-ambiguous-player-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-corrected-imposter-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-corrected-imposter-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-corrected-player-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-corrected-player-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-direct-imposter-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-direct-imposter-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-direct-player-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-direct-player-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-opening-imposter-A": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": true
+  },
+  "2-opening-imposter-B": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-opening-player-A": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-opening-player-B": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-repeated-imposter-A": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-repeated-imposter-B": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-repeated-player-A": {
+    "useful": true,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-repeated-player-B": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": true
+  },
+  "2-silence-imposter-A": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-silence-imposter-B": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-silence-player-A": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  },
+  "2-silence-player-B": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false
+  }
+}

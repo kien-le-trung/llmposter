@@ -1,0 +1,302 @@
+[
+  {
+    "pair": 1,
+    "word": "commander",
+    "topic": "Military and conflict",
+    "seat": 1,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 2933166415
+  },
+  {
+    "pair": 2,
+    "word": "agency",
+    "topic": "Civic life",
+    "seat": 2,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 2189616609
+  },
+  {
+    "pair": 3,
+    "word": "window",
+    "topic": "Buildings and interiors",
+    "seat": 1,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 3529115153
+  },
+  {
+    "pair": 4,
+    "word": "behavior",
+    "topic": "Social sciences",
+    "seat": 2,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 2470451599
+  },
+  {
+    "pair": 5,
+    "word": "attorney",
+    "topic": "Law and public safety",
+    "seat": 4,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 1053348858
+  },
+  {
+    "pair": 6,
+    "word": "newspaper",
+    "topic": "Books and publishing",
+    "seat": 2,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 1789674750
+  },
+  {
+    "pair": 7,
+    "word": "empire",
+    "topic": "Civic life",
+    "seat": 1,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 1335038599
+  },
+  {
+    "pair": 8,
+    "word": "economy",
+    "topic": "Finance and trade",
+    "seat": 2,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 1774633519
+  },
+  {
+    "pair": 9,
+    "word": "period",
+    "topic": "Calendar and time",
+    "seat": 2,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 1084974459
+  },
+  {
+    "pair": 10,
+    "word": "truth",
+    "topic": "Thinking and learning",
+    "seat": 3,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 327509349
+  },
+  {
+    "pair": 11,
+    "word": "festival",
+    "topic": "Social gatherings",
+    "seat": 3,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 3575874549
+  },
+  {
+    "pair": 12,
+    "word": "television",
+    "topic": "Screen media",
+    "seat": 3,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 3320178190
+  },
+  {
+    "pair": 13,
+    "word": "perspective",
+    "topic": "Thinking and learning",
+    "seat": 1,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 4223153010
+  },
+  {
+    "pair": 14,
+    "word": "conversation",
+    "topic": "Language and communication",
+    "seat": 1,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 2406673958
+  },
+  {
+    "pair": 15,
+    "word": "academy",
+    "topic": "Schools and learning",
+    "seat": 3,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 3239685315
+  },
+  {
+    "pair": 16,
+    "word": "editor",
+    "topic": "Books and publishing",
+    "seat": 4,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 3757151438
+  },
+  {
+    "pair": 17,
+    "word": "iran",
+    "topic": "Geography",
+    "seat": 1,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 986661059
+  },
+  {
+    "pair": 18,
+    "word": "death",
+    "topic": "Health and medicine",
+    "seat": 4,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 2248458356
+  },
+  {
+    "pair": 19,
+    "word": "prison",
+    "topic": "Law and public safety",
+    "seat": 2,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 956752185
+  },
+  {
+    "pair": 20,
+    "word": "hotel",
+    "topic": "Social gatherings",
+    "seat": 3,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 1641365218
+  },
+  {
+    "pair": 21,
+    "word": "decision",
+    "topic": "Thinking and learning",
+    "seat": 3,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 3952510537
+  },
+  {
+    "pair": 22,
+    "word": "emergency",
+    "topic": "Health and medicine",
+    "seat": 4,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 2950008380
+  },
+  {
+    "pair": 23,
+    "word": "vision",
+    "topic": "Anatomy and senses",
+    "seat": 1,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 3683889779
+  },
+  {
+    "pair": 24,
+    "word": "client",
+    "topic": "Business and work",
+    "seat": 4,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 1528192079
+  },
+  {
+    "pair": 25,
+    "word": "appointment",
+    "topic": "Business and work",
+    "seat": 4,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 2907660925
+  }
+]

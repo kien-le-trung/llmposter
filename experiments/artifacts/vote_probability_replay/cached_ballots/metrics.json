@@ -1,0 +1,56 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "paired_rounds": 1,
+  "planned_rounds": 3,
+  "arms": {
+    "fresh": {
+      "regular_correct": 0,
+      "regular_votes": 3,
+      "imposters_caught": 0,
+      "ties": 0,
+      "vote_seconds_median": 22.247715399978915,
+      "vote_seconds_p95": 22.247715399978915,
+      "requests": 4,
+      "successful_response_retries": 0,
+      "providers": {
+        "CoreWeave": 1,
+        "Particle AI": 1,
+        "Venice": 1,
+        "DigitalOcean": 1
+      },
+      "cost": 0.0057450949999999995,
+      "completed_rounds": 2,
+      "all_vote_requests": 8,
+      "debate_attempted": 4,
+      "debate_completed": 3,
+      "debate_comment_turns": 3,
+      "debate_response_retries": 5,
+      "cached_ballots": 0,
+      "agents_called_at_vote": 4,
+      "debate_seconds_median": 205.7713475000055,
+      "debate_cost": 0.0301703175
+    },
+    "cached": {
+      "regular_correct": 0,
+      "regular_votes": 3,
+      "imposters_caught": 0,
+      "ties": 0,
+      "vote_seconds_median": 0.5421748999797273,
+      "vote_seconds_p95": 0.5421748999797273,
+      "requests": 0,
+      "successful_response_retries": 0,
+      "providers": {},
+      "cost": 0,
+      "completed_rounds": 2,
+      "all_vote_requests": 2,
+      "debate_attempted": 4,
+      "debate_completed": 4,
+      "debate_comment_turns": 4,
+      "debate_response_retries": 6,
+      "cached_ballots": 4,
+      "agents_called_at_vote": 0,
+      "debate_seconds_median": 136.65810410000267,
+      "debate_cost": 0.024665542500000002
+    }
+  }
+}

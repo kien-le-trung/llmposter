@@ -21,6 +21,7 @@ model response_model provider routed_provider prompt_characters prompt_tokens co
 status_code outcome reason duration_ms start_ns end_ns started_at delay_ms
 capacity client_limit processed_messages publication_sequence snapshot_sequence
 playing_order imposter_player_id discussion_seconds error_type warmup match_count fallback_reason
+cached_ballots missing_ballots ballot_age_messages
 """.split())
 
 

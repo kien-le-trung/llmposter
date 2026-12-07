@@ -30,15 +30,25 @@ def config_for(connection):
 
 @pytest.mark.parametrize("existing", [
     "empty", "baseline", "current", "0003_word_feedback", "0004_imposter_clue_examples",
+    "0005_non_imposter_clue_examples", "0006_discussion_replies",
 ])
 def test_upgrade_preserves_data_and_matches_models(existing):
     engine = create_engine("sqlite:///:memory:")
     with engine.begin() as connection:
         if existing != "empty":
             tables = [AgentConfigModel.__table__, ClueModel.__table__, VoteModel.__table__]
-            if existing in ("current", "0003_word_feedback", "0004_imposter_clue_examples"):
+            if existing != "baseline":
                 tables.append(DiscussionMessageModel.__table__)
             Base.metadata.create_all(connection, tables=tables)
+            if existing != "baseline":
+                connection.execute(text("ALTER TABLE discussion_messages DROP COLUMN recipient_player_id"))
+                connection.execute(text("ALTER TABLE discussion_messages DROP COLUMN reply_to"))
+                connection.execute(text("ALTER TABLE discussion_messages DROP COLUMN episode"))
+                connection.execute(text("""
+                    INSERT INTO discussion_messages
+                    (id, round_id, player_id, player_name, text, sequence, inference_mode, created_at)
+                    VALUES ('old-message', 'old-round', 'human', 'You', 'preserved', 1, 'human', CURRENT_TIMESTAMP)
+                """))
             connection.execute(
                 ClueModel.__table__.insert().values(
                     id="old-clue",
@@ -56,11 +66,16 @@ def test_upgrade_preserves_data_and_matches_models(existing):
         command.upgrade(config, "head")
         assert (
             connection.scalar(text("SELECT version_num FROM alembic_version"))
-            == "0005_non_imposter_clue_examples"
+            == "0007_discussion_episodes"
         )
         assert compare_metadata(MigrationContext.configure(connection), Base.metadata) == []
         if existing != "empty":
             assert connection.scalar(select(ClueModel.clue)) == "preserved"
+        if existing not in ("empty", "baseline"):
+            assert connection.execute(select(
+                DiscussionMessageModel.text, DiscussionMessageModel.recipient_player_id,
+                DiscussionMessageModel.reply_to, DiscussionMessageModel.episode,
+            )).one() == ("preserved", None, None, None)
         connection.execute(
             DiscussionMessageModel.__table__.insert().values(
                 id="message",

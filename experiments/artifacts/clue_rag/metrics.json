@@ -1,0 +1,48 @@
+{
+  "complete_pairs": 0,
+  "complete_rounds": 0,
+  "counts": {
+    "off": {},
+    "on": {}
+  },
+  "rates": {
+    "imposter_survival": {
+      "off": null,
+      "on": null
+    },
+    "regular_vote_accuracy": {
+      "off": null,
+      "on": null
+    },
+    "rounds_with_debate": {
+      "off": null,
+      "on": null
+    },
+    "duplicate_clues": {
+      "off": null,
+      "on": null
+    },
+    "raw_disclosure": {
+      "off": null,
+      "on": null
+    },
+    "final_disclosure": {
+      "off": null,
+      "on": null
+    },
+    "regular_retrieval": {
+      "off": null,
+      "on": null
+    },
+    "imposter_retrieval": {
+      "off": null,
+      "on": null
+    }
+  },
+  "treatment_fallback_rate": {},
+  "mean_clue_inference_seconds": {},
+  "attempts": 21,
+  "incomplete": [],
+  "mean_clue_graph_ms": {},
+  "retrieval_calls_by_outcome": {}
+}

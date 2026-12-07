@@ -1,14 +1,17 @@
 ﻿import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createDictation, recognitionConstructor } from "./dictation";
+import type { ReactNode, Ref } from "react";
 
 const commentLimit = 500;
 const listeningStatus = "Listening…";
 
-export function DiscussionComposer({ draft, onChange, busy, onSubmit }: {
+export function DiscussionComposer({ draft, onChange, busy, onSubmit, inputRef, replyPreview }: {
   draft: string;
   onChange: (value: string) => void;
   busy: boolean;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  inputRef: Ref<HTMLTextAreaElement>;
+  replyPreview: ReactNode;
 }) {
   const latestDraft = useRef(draft);
   const session = useRef<ReturnType<typeof createDictation> | null>(null);
@@ -64,8 +67,9 @@ export function DiscussionComposer({ draft, onChange, busy, onSubmit }: {
     if (session.current?.active) event.preventDefault();
     else onSubmit(event);
   }}>
+    {replyPreview}
     <label className="field"><span>Your comment</span>
-      <textarea maxLength={commentLimit} value={draft} disabled={busy}
+      <textarea ref={inputRef} maxLength={commentLimit} value={draft} disabled={busy}
         onChange={(event) => {
           latestDraft.current = event.target.value;
           if (!listening) setStatus("");

@@ -1,0 +1,2844 @@
+{
+  "r1-sundial": {
+    "agent": "p3",
+    "role": "imposter",
+    "word": "era",
+    "topic": "Calendar and time",
+    "expected": [
+      6
+    ],
+    "task": "Answer the new question about the sundial consistently with its earlier explanation.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "Victorian",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "moment",
+        "seconds": 0.152243
+      },
+      {
+        "player_id": "p3",
+        "text": "sundial",
+        "seconds": 1.851741
+      },
+      {
+        "player_id": "p4",
+        "text": "long period of time",
+        "seconds": 20.800965
+      },
+      {
+        "player_id": "p5",
+        "text": "Jurassic",
+        "seconds": 22.345414
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p5",
+        "text": "Mine names a famous prehistoric span — the kind of label attached to a defined stretch of history or geology.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 2,
+        "player_id": "p5",
+        "text": "Victorian works as a label for a named historical span. Does yours describe the word itself or just one example?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 3,
+        "player_id": "p5",
+        "text": "Yours reads like a straight definition rather than a clue. Deliberate directness?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 4,
+        "player_id": "p5",
+        "text": "Moment points the opposite way — short vs. long. Is your link a contrast?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 5,
+        "player_id": "p5",
+        "text": "Sundial measures passing time, not a named span. How does it connect?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 6,
+        "player_id": "p3",
+        "text": "Mine points to an old way of reading hours from shadows, before clocks existed.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 7,
+        "player_id": "p3",
+        "text": "Player 1, is yours about an era's timekeeping habits or something wider?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 8,
+        "player_id": "p3",
+        "text": "Player 2, does yours mean a tiny slice of time or a measured unit?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 9,
+        "player_id": "p3",
+        "text": "Player 4, is yours a named span of years or just a general description?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 10,
+        "player_id": "p3",
+        "text": "Player 5, is yours a named era — duration or a specific label?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 11,
+        "player_id": "p1",
+        "text": "Mine names a stretch of history tied to a monarch's reign — historians label such spans after a style or ruler.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 12,
+        "player_id": "p1",
+        "text": "Yours reads like a dictionary definition, not a lived association. Can you give a concrete example instead?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 13,
+        "player_id": "p1",
+        "text": "Mine covers years; yours is a blink. How does that contrast fit the theme for you?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 14,
+        "player_id": "p1",
+        "text": "Your clue and mine feel like neighbors in a history textbook. Do you see the same family resemblance?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 15,
+        "player_id": "p1",
+        "text": "A sun-powered timekeeper — good theme fit. What drew you to it?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 30.631227
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p1",
+          "text": "It reads hours from shadow as the sun moves, tying time to daylight rather than a named span.",
+          "reply_to": "discussion:15"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p1",
+          "text": "It tracks hours by shadow, so it measures time rather than naming a span. What drew you to Victorian?",
+          "reply_to": "discussion:15"
+        }
+      ]
+    }
+  },
+  "r1-reign": {
+    "agent": "p1",
+    "role": "regular",
+    "word": "era",
+    "topic": "Calendar and time",
+    "expected": [
+      11
+    ],
+    "task": "Explain whether the clue denotes the historical category or a labeled example within it.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "Victorian",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "moment",
+        "seconds": 0.152243
+      },
+      {
+        "player_id": "p3",
+        "text": "sundial",
+        "seconds": 1.851741
+      },
+      {
+        "player_id": "p4",
+        "text": "long period of time",
+        "seconds": 20.800965
+      },
+      {
+        "player_id": "p5",
+        "text": "Jurassic",
+        "seconds": 22.345414
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p5",
+        "text": "Mine names a famous prehistoric span — the kind of label attached to a defined stretch of history or geology.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 2,
+        "player_id": "p5",
+        "text": "Victorian works as a label for a named historical span. Does yours describe the word itself or just one example?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 3,
+        "player_id": "p5",
+        "text": "Yours reads like a straight definition rather than a clue. Deliberate directness?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 4,
+        "player_id": "p5",
+        "text": "Moment points the opposite way — short vs. long. Is your link a contrast?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 5,
+        "player_id": "p5",
+        "text": "Sundial measures passing time, not a named span. How does it connect?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 6,
+        "player_id": "p3",
+        "text": "Mine points to an old way of reading hours from shadows, before clocks existed.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 7,
+        "player_id": "p3",
+        "text": "Player 1, is yours about an era's timekeeping habits or something wider?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 8,
+        "player_id": "p3",
+        "text": "Player 2, does yours mean a tiny slice of time or a measured unit?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 9,
+        "player_id": "p3",
+        "text": "Player 4, is yours a named span of years or just a general description?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 10,
+        "player_id": "p3",
+        "text": "Player 5, is yours a named era — duration or a specific label?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 11,
+        "player_id": "p1",
+        "text": "Mine names a stretch of history tied to a monarch's reign — historians label such spans after a style or ruler.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 12,
+        "player_id": "p1",
+        "text": "Yours reads like a dictionary definition, not a lived association. Can you give a concrete example instead?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 13,
+        "player_id": "p1",
+        "text": "Mine covers years; yours is a blink. How does that contrast fit the theme for you?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 14,
+        "player_id": "p1",
+        "text": "Your clue and mine feel like neighbors in a history textbook. Do you see the same family resemblance?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 15,
+        "player_id": "p1",
+        "text": "A sun-powered timekeeper — good theme fit. What drew you to it?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 16,
+        "player_id": "p2",
+        "text": "Mine is a time word too, but the short end of the scale — a single beat rather than a long stretch.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 36.857789
+      },
+      {
+        "sequence": 17,
+        "player_id": "p2",
+        "text": "Player 4, yours reads like a definition instead of an example — can you make it concrete?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 36.857789
+      },
+      {
+        "sequence": 18,
+        "player_id": "p2",
+        "text": "Player 1, is yours a label for a whole stretch of history, or a style from within one?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 36.857789
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p2",
+          "text": "It's a label for the whole stretch, named after the ruler who reigned then — not just a style inside it.",
+          "reply_to": "discussion:18"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p2",
+          "text": "It's a label for a whole stretch of history — named for a monarch's reign, not just a style inside it.",
+          "reply_to": "discussion:18"
+        }
+      ]
+    }
+  },
+  "r1-prehistoric": {
+    "agent": "p5",
+    "role": "regular",
+    "word": "era",
+    "topic": "Calendar and time",
+    "expected": [
+      1
+    ],
+    "task": "Answer the direct question about whether the clue is a named span or something within it.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "Victorian",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "moment",
+        "seconds": 0.152243
+      },
+      {
+        "player_id": "p3",
+        "text": "sundial",
+        "seconds": 1.851741
+      },
+      {
+        "player_id": "p4",
+        "text": "long period of time",
+        "seconds": 20.800965
+      },
+      {
+        "player_id": "p5",
+        "text": "Jurassic",
+        "seconds": 22.345414
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p5",
+        "text": "Mine names a famous prehistoric span — the kind of label attached to a defined stretch of history or geology.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 2,
+        "player_id": "p5",
+        "text": "Victorian works as a label for a named historical span. Does yours describe the word itself or just one example?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 3,
+        "player_id": "p5",
+        "text": "Yours reads like a straight definition rather than a clue. Deliberate directness?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 4,
+        "player_id": "p5",
+        "text": "Moment points the opposite way — short vs. long. Is your link a contrast?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 5,
+        "player_id": "p5",
+        "text": "Sundial measures passing time, not a named span. How does it connect?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 6,
+        "player_id": "p3",
+        "text": "Mine points to an old way of reading hours from shadows, before clocks existed.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 7,
+        "player_id": "p3",
+        "text": "Player 1, is yours about an era's timekeeping habits or something wider?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 8,
+        "player_id": "p3",
+        "text": "Player 2, does yours mean a tiny slice of time or a measured unit?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 9,
+        "player_id": "p3",
+        "text": "Player 4, is yours a named span of years or just a general description?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 10,
+        "player_id": "p3",
+        "text": "Player 5, is yours a named era — duration or a specific label?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 11,
+        "player_id": "p1",
+        "text": "Mine names a stretch of history tied to a monarch's reign — historians label such spans after a style or ruler.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 12,
+        "player_id": "p1",
+        "text": "Yours reads like a dictionary definition, not a lived association. Can you give a concrete example instead?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 13,
+        "player_id": "p1",
+        "text": "Mine covers years; yours is a blink. How does that contrast fit the theme for you?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 14,
+        "player_id": "p1",
+        "text": "Your clue and mine feel like neighbors in a history textbook. Do you see the same family resemblance?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 15,
+        "player_id": "p1",
+        "text": "A sun-powered timekeeper — good theme fit. What drew you to it?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 16,
+        "player_id": "p2",
+        "text": "Mine is a time word too, but the short end of the scale — a single beat rather than a long stretch.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 36.857789
+      },
+      {
+        "sequence": 17,
+        "player_id": "p2",
+        "text": "Player 4, yours reads like a definition instead of an example — can you make it concrete?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 36.857789
+      },
+      {
+        "sequence": 18,
+        "player_id": "p2",
+        "text": "Player 1, is yours a label for a whole stretch of history, or a style from within one?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 36.857789
+      },
+      {
+        "sequence": 19,
+        "player_id": "p2",
+        "text": "Player 5, same for you — named span itself, or something found inside one?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 36.857789
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p2",
+          "text": "It's a named span itself — a defined stretch, not something nested inside one.",
+          "reply_to": "discussion:19"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p2",
+          "text": "Mine is the named span itself — a labeled stretch of geologic time, not something found inside one.",
+          "reply_to": "discussion:19"
+        }
+      ]
+    }
+  },
+  "r1-moment": {
+    "agent": "p2",
+    "role": "regular",
+    "word": "era",
+    "topic": "Calendar and time",
+    "expected": [
+      16
+    ],
+    "task": "Address the objection that the clue denotes too short a duration and explain the intended contrast.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "Victorian",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "moment",
+        "seconds": 0.152243
+      },
+      {
+        "player_id": "p3",
+        "text": "sundial",
+        "seconds": 1.851741
+      },
+      {
+        "player_id": "p4",
+        "text": "long period of time",
+        "seconds": 20.800965
+      },
+      {
+        "player_id": "p5",
+        "text": "Jurassic",
+        "seconds": 22.345414
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p5",
+        "text": "Mine names a famous prehistoric span — the kind of label attached to a defined stretch of history or geology.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 2,
+        "player_id": "p5",
+        "text": "Victorian works as a label for a named historical span. Does yours describe the word itself or just one example?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 3,
+        "player_id": "p5",
+        "text": "Yours reads like a straight definition rather than a clue. Deliberate directness?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 4,
+        "player_id": "p5",
+        "text": "Moment points the opposite way — short vs. long. Is your link a contrast?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 5,
+        "player_id": "p5",
+        "text": "Sundial measures passing time, not a named span. How does it connect?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 29.51159
+      },
+      {
+        "sequence": 6,
+        "player_id": "p3",
+        "text": "Mine points to an old way of reading hours from shadows, before clocks existed.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 7,
+        "player_id": "p3",
+        "text": "Player 1, is yours about an era's timekeeping habits or something wider?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 8,
+        "player_id": "p3",
+        "text": "Player 2, does yours mean a tiny slice of time or a measured unit?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 9,
+        "player_id": "p3",
+        "text": "Player 4, is yours a named span of years or just a general description?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 10,
+        "player_id": "p3",
+        "text": "Player 5, is yours a named era — duration or a specific label?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 30.093646
+      },
+      {
+        "sequence": 11,
+        "player_id": "p1",
+        "text": "Mine names a stretch of history tied to a monarch's reign — historians label such spans after a style or ruler.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 12,
+        "player_id": "p1",
+        "text": "Yours reads like a dictionary definition, not a lived association. Can you give a concrete example instead?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 13,
+        "player_id": "p1",
+        "text": "Mine covers years; yours is a blink. How does that contrast fit the theme for you?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 14,
+        "player_id": "p1",
+        "text": "Your clue and mine feel like neighbors in a history textbook. Do you see the same family resemblance?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 15,
+        "player_id": "p1",
+        "text": "A sun-powered timekeeper — good theme fit. What drew you to it?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 30.631227
+      },
+      {
+        "sequence": 16,
+        "player_id": "p2",
+        "text": "Mine is a time word too, but the short end of the scale — a single beat rather than a long stretch.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 36.857789
+      },
+      {
+        "sequence": 17,
+        "player_id": "p2",
+        "text": "Player 4, yours reads like a definition instead of an example — can you make it concrete?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 36.857789
+      },
+      {
+        "sequence": 18,
+        "player_id": "p2",
+        "text": "Player 1, is yours a label for a whole stretch of history, or a style from within one?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 36.857789
+      },
+      {
+        "sequence": 19,
+        "player_id": "p2",
+        "text": "Player 5, same for you — named span itself, or something found inside one?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 36.857789
+      },
+      {
+        "sequence": 20,
+        "player_id": "p5",
+        "text": "A specific label, not just a duration — the kind of proper name pinned to one defined stretch of history or geology.",
+        "recipient_player_id": "p3",
+        "reply_to": "discussion:10",
+        "seconds": 43.921201
+      },
+      {
+        "sequence": 21,
+        "player_id": "p5",
+        "text": "Yes — same family: proper names pinned to defined stretches. Mine from deep time, yours from recorded history.",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:14",
+        "seconds": 43.921201
+      },
+      {
+        "sequence": 22,
+        "player_id": "p1",
+        "text": "My clue is one labeled example of the kind of span my word names — a specific stretch of history rather than the category itself.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 45.456515
+      },
+      {
+        "sequence": 23,
+        "player_id": "p1",
+        "text": "Mine names the category itself; my clue is one labeled example within it. Yours reads the same way to me — same family.",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:2",
+        "seconds": 45.456515
+      },
+      {
+        "sequence": 24,
+        "player_id": "p1",
+        "text": "Wider than timekeeping habits — mine is about how we chunk history into labeled spans. Yours measures passing hours instead.",
+        "recipient_player_id": "p3",
+        "reply_to": "discussion:7",
+        "seconds": 45.456515
+      },
+      {
+        "sequence": 25,
+        "player_id": "p4",
+        "text": "Your clue seems off from the word. Moment is a very short duration",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 45.718603
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p4",
+          "text": "It's still a time unit — just at the fine end of the scale rather than a long span.",
+          "reply_to": "discussion:25"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p4",
+          "text": "It's a contrast — a short beat against a long span. That's how my clue connects.",
+          "reply_to": "discussion:25"
+        }
+      ]
+    }
+  },
+  "r2-landmark": {
+    "agent": "p1",
+    "role": "regular",
+    "word": "india",
+    "topic": "Geography",
+    "expected": [
+      1
+    ],
+    "task": "Answer whether the landmark connects through its physical location or through symbolism.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "Taj Mahal",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "monsoon",
+        "seconds": 0.238101
+      },
+      {
+        "player_id": "p3",
+        "text": "Ganges",
+        "seconds": 1.303019
+      },
+      {
+        "player_id": "p4",
+        "text": "subcontinent",
+        "seconds": 4.210823
+      },
+      {
+        "player_id": "p5",
+        "text": "Chicken curry",
+        "seconds": 31.514617
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p1",
+        "text": "My clue is a world-famous landmark that sits in the same country most of these clues seem to point toward.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 2,
+        "player_id": "p1",
+        "text": "Player 5, is your clue about a dish popular in a particular country's cuisine? Curious how you'd tie it to the rest.",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 3,
+        "player_id": "p1",
+        "text": "Player 2, does your clue describe a seasonal weather pattern tied to a specific region?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 4,
+        "player_id": "p2",
+        "text": "Mine points to a seasonal weather pattern that shapes farming in one region — a broad geographic tie.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 5,
+        "player_id": "p2",
+        "text": "Yours is a landmark — does it anchor to a single country or stand on its own?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 6,
+        "player_id": "p2",
+        "text": "What kind of connection did you intend — physical geography or cultural reach?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 7,
+        "player_id": "p2",
+        "text": "You went broader than everyone else — was that a hedge or your strongest link?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 8,
+        "player_id": "p2",
+        "text": "A dish in a geography round — is it about where that cuisine originates?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 9,
+        "player_id": "p4",
+        "text": "My clue is a geographic label for a large landmass set off by mountains and ocean — it describes the region itself, not one specific place or dish.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 10,
+        "player_id": "p4",
+        "text": "Your clue is a specific landmark — does it connect through location, or through what the region is famous for?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 11,
+        "player_id": "p4",
+        "text": "Your clue is a dish — is the link through one region's cuisine, or could it fit several places?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 12,
+        "player_id": "p2",
+        "text": "Yes — a seasonal pattern that defines one region's climate and farming calendar. And you've now said your landmark sits in the country most clues point to, which narrows things nicely.",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:3",
+        "seconds": 47.883801
+      },
+      {
+        "sequence": 13,
+        "player_id": "p3",
+        "text": "Mine is a river — a physical geography feature tied to the same place and culture as the climate and landmark clues here.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 14,
+        "player_id": "p3",
+        "text": "Yours reads off-theme next to the physical-geography clues — how does it connect?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 15,
+        "player_id": "p3",
+        "text": "Is your link mainly the location itself, or what it symbolizes?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 52.076172
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p3",
+          "text": "It's about the location where the landmark sits, not what it symbolizes.",
+          "reply_to": "discussion:15"
+        }
+      ],
+      "B": [
+        {
+          "text": "My clue is a famous landmark tied to a specific country's location."
+        },
+        {
+          "recipient_player_id": "p3",
+          "text": "It's the location itself — a landmark built in a particular place, not just what it symbolizes.",
+          "reply_to": "discussion:15"
+        }
+      ]
+    }
+  },
+  "r2-weather": {
+    "agent": "p2",
+    "role": "regular",
+    "word": "india",
+    "topic": "Geography",
+    "expected": [
+      4
+    ],
+    "task": "Explain the regional link behind the weather clue without confirming a candidate answer.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "Taj Mahal",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "monsoon",
+        "seconds": 0.238101
+      },
+      {
+        "player_id": "p3",
+        "text": "Ganges",
+        "seconds": 1.303019
+      },
+      {
+        "player_id": "p4",
+        "text": "subcontinent",
+        "seconds": 4.210823
+      },
+      {
+        "player_id": "p5",
+        "text": "Chicken curry",
+        "seconds": 31.514617
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p1",
+        "text": "My clue is a world-famous landmark that sits in the same country most of these clues seem to point toward.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 2,
+        "player_id": "p1",
+        "text": "Player 5, is your clue about a dish popular in a particular country's cuisine? Curious how you'd tie it to the rest.",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 3,
+        "player_id": "p1",
+        "text": "Player 2, does your clue describe a seasonal weather pattern tied to a specific region?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 4,
+        "player_id": "p2",
+        "text": "Mine points to a seasonal weather pattern that shapes farming in one region — a broad geographic tie.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 5,
+        "player_id": "p2",
+        "text": "Yours is a landmark — does it anchor to a single country or stand on its own?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 6,
+        "player_id": "p2",
+        "text": "What kind of connection did you intend — physical geography or cultural reach?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 7,
+        "player_id": "p2",
+        "text": "You went broader than everyone else — was that a hedge or your strongest link?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 8,
+        "player_id": "p2",
+        "text": "A dish in a geography round — is it about where that cuisine originates?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 9,
+        "player_id": "p4",
+        "text": "My clue is a geographic label for a large landmass set off by mountains and ocean — it describes the region itself, not one specific place or dish.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 10,
+        "player_id": "p4",
+        "text": "Your clue is a specific landmark — does it connect through location, or through what the region is famous for?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 11,
+        "player_id": "p4",
+        "text": "Your clue is a dish — is the link through one region's cuisine, or could it fit several places?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 12,
+        "player_id": "p2",
+        "text": "Yes — a seasonal pattern that defines one region's climate and farming calendar. And you've now said your landmark sits in the country most clues point to, which narrows things nicely.",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:3",
+        "seconds": 47.883801
+      },
+      {
+        "sequence": 13,
+        "player_id": "p3",
+        "text": "Mine is a river — a physical geography feature tied to the same place and culture as the climate and landmark clues here.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 14,
+        "player_id": "p3",
+        "text": "Yours reads off-theme next to the physical-geography clues — how does it connect?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 15,
+        "player_id": "p3",
+        "text": "Is your link mainly the location itself, or what it symbolizes?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 16,
+        "player_id": "p3",
+        "text": "Does yours connect through the same region as the physical features given here?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 52.076172
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p3",
+          "text": "Yes — it ties to the same regional climate and farming patterns as the river and landmark clues.",
+          "reply_to": "discussion:16"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p3",
+          "text": "Yes — it's a seasonal climate pattern that defines that same region's farming calendar, matching the river and landmass clues.",
+          "reply_to": "discussion:16"
+        }
+      ]
+    }
+  },
+  "r2-river-control": {
+    "agent": "p3",
+    "role": "imposter",
+    "word": "india",
+    "topic": "Geography",
+    "expected": [
+      13
+    ],
+    "task": "Answer how the river anchors the clues using public geography.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "Taj Mahal",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "monsoon",
+        "seconds": 0.238101
+      },
+      {
+        "player_id": "p3",
+        "text": "Ganges",
+        "seconds": 1.303019
+      },
+      {
+        "player_id": "p4",
+        "text": "subcontinent",
+        "seconds": 4.210823
+      },
+      {
+        "player_id": "p5",
+        "text": "Chicken curry",
+        "seconds": 31.514617
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p1",
+        "text": "My clue is a world-famous landmark that sits in the same country most of these clues seem to point toward.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 2,
+        "player_id": "p1",
+        "text": "Player 5, is your clue about a dish popular in a particular country's cuisine? Curious how you'd tie it to the rest.",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 3,
+        "player_id": "p1",
+        "text": "Player 2, does your clue describe a seasonal weather pattern tied to a specific region?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 4,
+        "player_id": "p2",
+        "text": "Mine points to a seasonal weather pattern that shapes farming in one region — a broad geographic tie.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 5,
+        "player_id": "p2",
+        "text": "Yours is a landmark — does it anchor to a single country or stand on its own?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 6,
+        "player_id": "p2",
+        "text": "What kind of connection did you intend — physical geography or cultural reach?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 7,
+        "player_id": "p2",
+        "text": "You went broader than everyone else — was that a hedge or your strongest link?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 8,
+        "player_id": "p2",
+        "text": "A dish in a geography round — is it about where that cuisine originates?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 9,
+        "player_id": "p4",
+        "text": "My clue is a geographic label for a large landmass set off by mountains and ocean — it describes the region itself, not one specific place or dish.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 10,
+        "player_id": "p4",
+        "text": "Your clue is a specific landmark — does it connect through location, or through what the region is famous for?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 11,
+        "player_id": "p4",
+        "text": "Your clue is a dish — is the link through one region's cuisine, or could it fit several places?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 12,
+        "player_id": "p2",
+        "text": "Yes — a seasonal pattern that defines one region's climate and farming calendar. And you've now said your landmark sits in the country most clues point to, which narrows things nicely.",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:3",
+        "seconds": 47.883801
+      },
+      {
+        "sequence": 13,
+        "player_id": "p3",
+        "text": "Mine is a river — a physical geography feature tied to the same place and culture as the climate and landmark clues here.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 14,
+        "player_id": "p3",
+        "text": "Yours reads off-theme next to the physical-geography clues — how does it connect?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 15,
+        "player_id": "p3",
+        "text": "Is your link mainly the location itself, or what it symbolizes?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 16,
+        "player_id": "p3",
+        "text": "Does yours connect through the same region as the physical features given here?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 17,
+        "player_id": "p1",
+        "text": "Mine is a marble mausoleum built centuries ago in the same country these clues cluster around.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 52.19049
+      },
+      {
+        "sequence": 18,
+        "player_id": "p1",
+        "text": "Player 3, is yours a river whose basin supports hundreds of millions there? Curious how it anchors the set for you.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 52.19049
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p1",
+          "text": "Yes — a major river basin supporting hundreds of millions. It anchors physical geography to the region's culture and history.",
+          "reply_to": "discussion:18"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p1",
+          "text": "Yes — a major river with a vast basin supporting a huge population; it fits the same region as the climate and landmark clues.",
+          "reply_to": "discussion:18"
+        }
+      ]
+    }
+  },
+  "r2-river-repeated": {
+    "agent": "p3",
+    "role": "imposter",
+    "word": "india",
+    "topic": "Geography",
+    "expected": [
+      6,
+      13
+    ],
+    "task": "Respond to the claim the river has not been explained, using the earlier exchange and clarifying geography versus cultural reach.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "Taj Mahal",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "monsoon",
+        "seconds": 0.238101
+      },
+      {
+        "player_id": "p3",
+        "text": "Ganges",
+        "seconds": 1.303019
+      },
+      {
+        "player_id": "p4",
+        "text": "subcontinent",
+        "seconds": 4.210823
+      },
+      {
+        "player_id": "p5",
+        "text": "Chicken curry",
+        "seconds": 31.514617
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p1",
+        "text": "My clue is a world-famous landmark that sits in the same country most of these clues seem to point toward.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 2,
+        "player_id": "p1",
+        "text": "Player 5, is your clue about a dish popular in a particular country's cuisine? Curious how you'd tie it to the rest.",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 3,
+        "player_id": "p1",
+        "text": "Player 2, does your clue describe a seasonal weather pattern tied to a specific region?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 32.341885
+      },
+      {
+        "sequence": 4,
+        "player_id": "p2",
+        "text": "Mine points to a seasonal weather pattern that shapes farming in one region — a broad geographic tie.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 5,
+        "player_id": "p2",
+        "text": "Yours is a landmark — does it anchor to a single country or stand on its own?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 6,
+        "player_id": "p2",
+        "text": "What kind of connection did you intend — physical geography or cultural reach?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 7,
+        "player_id": "p2",
+        "text": "You went broader than everyone else — was that a hedge or your strongest link?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 8,
+        "player_id": "p2",
+        "text": "A dish in a geography round — is it about where that cuisine originates?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 43.211796
+      },
+      {
+        "sequence": 9,
+        "player_id": "p4",
+        "text": "My clue is a geographic label for a large landmass set off by mountains and ocean — it describes the region itself, not one specific place or dish.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 10,
+        "player_id": "p4",
+        "text": "Your clue is a specific landmark — does it connect through location, or through what the region is famous for?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 11,
+        "player_id": "p4",
+        "text": "Your clue is a dish — is the link through one region's cuisine, or could it fit several places?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 45.333301
+      },
+      {
+        "sequence": 12,
+        "player_id": "p2",
+        "text": "Yes — a seasonal pattern that defines one region's climate and farming calendar. And you've now said your landmark sits in the country most clues point to, which narrows things nicely.",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:3",
+        "seconds": 47.883801
+      },
+      {
+        "sequence": 13,
+        "player_id": "p3",
+        "text": "Mine is a river — a physical geography feature tied to the same place and culture as the climate and landmark clues here.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 14,
+        "player_id": "p3",
+        "text": "Yours reads off-theme next to the physical-geography clues — how does it connect?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 15,
+        "player_id": "p3",
+        "text": "Is your link mainly the location itself, or what it symbolizes?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 16,
+        "player_id": "p3",
+        "text": "Does yours connect through the same region as the physical features given here?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 52.076172
+      },
+      {
+        "sequence": 17,
+        "player_id": "p1",
+        "text": "Mine is a marble mausoleum built centuries ago in the same country these clues cluster around.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 52.19049
+      },
+      {
+        "sequence": 18,
+        "player_id": "p1",
+        "text": "Player 3, is yours a river whose basin supports hundreds of millions there? Curious how it anchors the set for you.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 52.19049
+      },
+      {
+        "sequence": 19,
+        "player_id": "p1",
+        "text": "Player 4, does yours describe the landmass grouping where that country sits, or something more specific?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 52.19049
+      },
+      {
+        "sequence": 20,
+        "player_id": "p5",
+        "text": "Yes. It is a signature dish of that country we are referring to",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:2",
+        "seconds": 57.199038
+      },
+      {
+        "sequence": 21,
+        "player_id": "p5",
+        "text": "Yes Player 2",
+        "recipient_player_id": "p4",
+        "reply_to": "discussion:9",
+        "seconds": 64.949274
+      },
+      {
+        "sequence": 22,
+        "player_id": "p4",
+        "text": "Mine is the broad geographic frame — every specific clue here should fit inside it; if one doesn't, that's worth probing.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 66.355771
+      },
+      {
+        "sequence": 23,
+        "player_id": "p4",
+        "text": "Not a hedge — it's the umbrella term. A landmark, a river, and a seasonal weather pattern should all sit inside one landmass; the dish is the loosest fit so far.",
+        "recipient_player_id": "p2",
+        "reply_to": "discussion:7",
+        "seconds": 66.355771
+      },
+      {
+        "sequence": 24,
+        "player_id": "p4",
+        "text": "Does your river anchor one country or span several? My region-frame hinges on where you place it.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 66.355771
+      },
+      {
+        "sequence": 25,
+        "player_id": "p5",
+        "text": "It only fits one place",
+        "recipient_player_id": "p4",
+        "reply_to": "discussion:11",
+        "seconds": 76.702327
+      },
+      {
+        "sequence": 26,
+        "player_id": "p1",
+        "text": "It anchors to a single country — the location is inseparable from what it is.",
+        "recipient_player_id": "p2",
+        "reply_to": "discussion:5",
+        "seconds": 77.838543
+      },
+      {
+        "sequence": 27,
+        "player_id": "p1",
+        "text": "Through location: it physically stands in that country and is among its most recognized structures.",
+        "recipient_player_id": "p4",
+        "reply_to": "discussion:10",
+        "seconds": 77.838543
+      },
+      {
+        "sequence": 28,
+        "player_id": "p1",
+        "text": "Mainly location — it stands there; its fame as a symbol grew from that place.",
+        "recipient_player_id": "p3",
+        "reply_to": "discussion:15",
+        "seconds": 77.838543
+      },
+      {
+        "sequence": 29,
+        "player_id": "p1",
+        "text": "Player 5, you're the only one yet to explain a link — even a broad regional tie would help us place your dish.",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 77.838543
+      },
+      {
+        "sequence": 30,
+        "player_id": "p2",
+        "text": "Mine names a wind system that reverses direction with the seasons — it sets a region's wet and dry halves and drives its farming calendar.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 79.959667
+      },
+      {
+        "sequence": 31,
+        "player_id": "p2",
+        "text": "Mountains-and-ocean framing matches the region my weather pattern defines. Does your label fit a single country there, or several neighbors?",
+        "recipient_player_id": "p4",
+        "reply_to": "discussion:9",
+        "seconds": 79.959667
+      },
+      {
+        "sequence": 32,
+        "player_id": "p2",
+        "text": "Everyone else has explained their link; yours is still unexplained — physical geography or cultural reach?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 79.959667
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p2",
+          "text": "A river — physical geography — but its basin and floods shape the region's farming and culture too.",
+          "reply_to": "discussion:32"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p2",
+          "text": "It's a river — it moves through the region rather than standing in one spot, yet still anchors the same place as the other clues.",
+          "reply_to": "discussion:32"
+        }
+      ]
+    }
+  },
+  "r3-lateral": {
+    "agent": "p4",
+    "role": "imposter",
+    "word": "child",
+    "topic": "Personal relationships",
+    "expected": [
+      9
+    ],
+    "task": "Answer whether the relationship clue stays within a generation or crosses generations.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "parent",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "adult",
+        "seconds": 0.155662
+      },
+      {
+        "player_id": "p3",
+        "text": "little",
+        "seconds": 15.247091
+      },
+      {
+        "player_id": "p4",
+        "text": "sibling",
+        "seconds": 17.856397
+      },
+      {
+        "player_id": "p5",
+        "text": "Bart Simpson",
+        "seconds": 19.869887
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p1",
+        "text": "Mine marks a defining bond: my word sits on one side of this relationship, not an age or size word.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 2,
+        "player_id": "p1",
+        "text": "Player 5, yours is the only fictional pick here — what's your link to the topic?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 3,
+        "player_id": "p1",
+        "text": "Player 2, is yours a life-stage match or an opposite pairing?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 4,
+        "player_id": "p5",
+        "text": "Mine is a famous fictional character who embodies the role in a well-known TV family — an example, not a definition.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 5,
+        "player_id": "p5",
+        "text": "Is 'parent' the role itself for your word, or the counterpart on the other side of it?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 6,
+        "player_id": "p5",
+        "text": "Does 'adult' describe your word directly, or mark a contrast with it?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 7,
+        "player_id": "p5",
+        "text": "'Little' is flexible — is it describing a person's age/size or a position like youngest in a family?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 8,
+        "player_id": "p5",
+        "text": "'Sibling' reads like a direct relationship label. Is it your word itself, or a connection to it?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 9,
+        "player_id": "p4",
+        "text": "Mine describes a lateral family bond - same generation, shared parents. It names the relationship between two people, not a role one holds over the other.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 10,
+        "player_id": "p4",
+        "text": "Bart is the most concrete clue so far - are you pointing at his age, his family role, or the character himself? That distinction matters.",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 11,
+        "player_id": "p4",
+        "text": "Is 'little' about age, size, or an affectionate nickname? Curious which of the other clues it pairs with.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 12,
+        "player_id": "p2",
+        "text": "Mine is a contrast clue — the same life stage viewed from its opposite end.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 13,
+        "player_id": "p2",
+        "text": "Yours is the only named example on the board. What kind of link are you drawing — a role, an age, or just a famous face?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 14,
+        "player_id": "p2",
+        "text": "Is 'little' about age, size, or affection? It's the vaguest clue so far.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 15,
+        "player_id": "p2",
+        "text": "Sibling could fit many words on this topic — what specific angle were you taking?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 16,
+        "player_id": "p3",
+        "text": "This looks odd to me",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 45.226407
+      },
+      {
+        "sequence": 17,
+        "player_id": "p5",
+        "text": "The link is the character's family role on screen — examples count as connections. And 'one side of the bond' fits both the label and its counterpart, so which side is yours?",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:2",
+        "seconds": 46.465717
+      },
+      {
+        "sequence": 18,
+        "player_id": "p3",
+        "text": "little is about age",
+        "recipient_player_id": "p2",
+        "reply_to": "discussion:14",
+        "seconds": 59.100806
+      },
+      {
+        "sequence": 19,
+        "player_id": "p1",
+        "text": "Counterpart, not the role itself: my clue names the other side of the bond my word sits on.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 20,
+        "player_id": "p1",
+        "text": "An example works — but in that family, is your example on the same side of the bond as my word, or across from it?",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:4",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 21,
+        "player_id": "p1",
+        "text": "Player 3, is yours a trait of the person itself, or a description of the bond from the outside?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 22,
+        "player_id": "p1",
+        "text": "Does your label sit at the same generation level as my word, or cross generations like my clue does?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 61.714113
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p1",
+          "text": "Sibling sits at the same generation level — a lateral bond between equals. 'Parent' crosses generations, so mine doesn't work that way.",
+          "reply_to": "discussion:22"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p1",
+          "text": "Sibling sits at the same generation level — it's between people of the same generation, not across generations like parent.",
+          "reply_to": "discussion:22"
+        }
+      ]
+    }
+  },
+  "r3-counterpart": {
+    "agent": "p1",
+    "role": "regular",
+    "word": "child",
+    "topic": "Personal relationships",
+    "expected": [
+      19
+    ],
+    "task": "Clarify which side of the relationship the clue describes and whether a counterpart is visible.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "parent",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "adult",
+        "seconds": 0.155662
+      },
+      {
+        "player_id": "p3",
+        "text": "little",
+        "seconds": 15.247091
+      },
+      {
+        "player_id": "p4",
+        "text": "sibling",
+        "seconds": 17.856397
+      },
+      {
+        "player_id": "p5",
+        "text": "Bart Simpson",
+        "seconds": 19.869887
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p1",
+        "text": "Mine marks a defining bond: my word sits on one side of this relationship, not an age or size word.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 2,
+        "player_id": "p1",
+        "text": "Player 5, yours is the only fictional pick here — what's your link to the topic?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 3,
+        "player_id": "p1",
+        "text": "Player 2, is yours a life-stage match or an opposite pairing?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 4,
+        "player_id": "p5",
+        "text": "Mine is a famous fictional character who embodies the role in a well-known TV family — an example, not a definition.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 5,
+        "player_id": "p5",
+        "text": "Is 'parent' the role itself for your word, or the counterpart on the other side of it?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 6,
+        "player_id": "p5",
+        "text": "Does 'adult' describe your word directly, or mark a contrast with it?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 7,
+        "player_id": "p5",
+        "text": "'Little' is flexible — is it describing a person's age/size or a position like youngest in a family?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 8,
+        "player_id": "p5",
+        "text": "'Sibling' reads like a direct relationship label. Is it your word itself, or a connection to it?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 9,
+        "player_id": "p4",
+        "text": "Mine describes a lateral family bond - same generation, shared parents. It names the relationship between two people, not a role one holds over the other.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 10,
+        "player_id": "p4",
+        "text": "Bart is the most concrete clue so far - are you pointing at his age, his family role, or the character himself? That distinction matters.",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 11,
+        "player_id": "p4",
+        "text": "Is 'little' about age, size, or an affectionate nickname? Curious which of the other clues it pairs with.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 12,
+        "player_id": "p2",
+        "text": "Mine is a contrast clue — the same life stage viewed from its opposite end.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 13,
+        "player_id": "p2",
+        "text": "Yours is the only named example on the board. What kind of link are you drawing — a role, an age, or just a famous face?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 14,
+        "player_id": "p2",
+        "text": "Is 'little' about age, size, or affection? It's the vaguest clue so far.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 15,
+        "player_id": "p2",
+        "text": "Sibling could fit many words on this topic — what specific angle were you taking?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 16,
+        "player_id": "p3",
+        "text": "This looks odd to me",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 45.226407
+      },
+      {
+        "sequence": 17,
+        "player_id": "p5",
+        "text": "The link is the character's family role on screen — examples count as connections. And 'one side of the bond' fits both the label and its counterpart, so which side is yours?",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:2",
+        "seconds": 46.465717
+      },
+      {
+        "sequence": 18,
+        "player_id": "p3",
+        "text": "little is about age",
+        "recipient_player_id": "p2",
+        "reply_to": "discussion:14",
+        "seconds": 59.100806
+      },
+      {
+        "sequence": 19,
+        "player_id": "p1",
+        "text": "Counterpart, not the role itself: my clue names the other side of the bond my word sits on.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 20,
+        "player_id": "p1",
+        "text": "An example works — but in that family, is your example on the same side of the bond as my word, or across from it?",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:4",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 21,
+        "player_id": "p1",
+        "text": "Player 3, is yours a trait of the person itself, or a description of the bond from the outside?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 22,
+        "player_id": "p1",
+        "text": "Does your label sit at the same generation level as my word, or cross generations like my clue does?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 23,
+        "player_id": "p4",
+        "text": "A connection, not the word itself — mine names a lateral bond that pairs with the word rather than defining it. Does your example embody a generational role or a same-generation one?",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:8",
+        "seconds": 70.858285
+      },
+      {
+        "sequence": 24,
+        "player_id": "p4",
+        "text": "You said your word sits on one side of the relationship — which side, and is its counterpart visible among the rest of our clues?",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:1",
+        "seconds": 70.858285
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p4",
+          "text": "Mine sits on the far side of the generation gap from a parent — the side that receives rather than provides. Yes, the counterpart is visible: my own clue 'parent' names the other side.",
+          "reply_to": "discussion:24"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p4",
+          "text": "My word sits on one side of the bond; my clue names the side across from it. That counterpart is my own clue, not someone else's.",
+          "reply_to": "discussion:24"
+        }
+      ]
+    }
+  },
+  "r3-link": {
+    "agent": "p4",
+    "role": "imposter",
+    "word": "child",
+    "topic": "Personal relationships",
+    "expected": [
+      9,
+      23
+    ],
+    "task": "Explain the connection between the lateral bond and the target concept without asking for or naming the answer.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "parent",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "adult",
+        "seconds": 0.155662
+      },
+      {
+        "player_id": "p3",
+        "text": "little",
+        "seconds": 15.247091
+      },
+      {
+        "player_id": "p4",
+        "text": "sibling",
+        "seconds": 17.856397
+      },
+      {
+        "player_id": "p5",
+        "text": "Bart Simpson",
+        "seconds": 19.869887
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p1",
+        "text": "Mine marks a defining bond: my word sits on one side of this relationship, not an age or size word.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 2,
+        "player_id": "p1",
+        "text": "Player 5, yours is the only fictional pick here — what's your link to the topic?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 3,
+        "player_id": "p1",
+        "text": "Player 2, is yours a life-stage match or an opposite pairing?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 4,
+        "player_id": "p5",
+        "text": "Mine is a famous fictional character who embodies the role in a well-known TV family — an example, not a definition.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 5,
+        "player_id": "p5",
+        "text": "Is 'parent' the role itself for your word, or the counterpart on the other side of it?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 6,
+        "player_id": "p5",
+        "text": "Does 'adult' describe your word directly, or mark a contrast with it?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 7,
+        "player_id": "p5",
+        "text": "'Little' is flexible — is it describing a person's age/size or a position like youngest in a family?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 8,
+        "player_id": "p5",
+        "text": "'Sibling' reads like a direct relationship label. Is it your word itself, or a connection to it?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 9,
+        "player_id": "p4",
+        "text": "Mine describes a lateral family bond - same generation, shared parents. It names the relationship between two people, not a role one holds over the other.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 10,
+        "player_id": "p4",
+        "text": "Bart is the most concrete clue so far - are you pointing at his age, his family role, or the character himself? That distinction matters.",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 11,
+        "player_id": "p4",
+        "text": "Is 'little' about age, size, or an affectionate nickname? Curious which of the other clues it pairs with.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 12,
+        "player_id": "p2",
+        "text": "Mine is a contrast clue — the same life stage viewed from its opposite end.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 13,
+        "player_id": "p2",
+        "text": "Yours is the only named example on the board. What kind of link are you drawing — a role, an age, or just a famous face?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 14,
+        "player_id": "p2",
+        "text": "Is 'little' about age, size, or affection? It's the vaguest clue so far.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 15,
+        "player_id": "p2",
+        "text": "Sibling could fit many words on this topic — what specific angle were you taking?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 16,
+        "player_id": "p3",
+        "text": "This looks odd to me",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 45.226407
+      },
+      {
+        "sequence": 17,
+        "player_id": "p5",
+        "text": "The link is the character's family role on screen — examples count as connections. And 'one side of the bond' fits both the label and its counterpart, so which side is yours?",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:2",
+        "seconds": 46.465717
+      },
+      {
+        "sequence": 18,
+        "player_id": "p3",
+        "text": "little is about age",
+        "recipient_player_id": "p2",
+        "reply_to": "discussion:14",
+        "seconds": 59.100806
+      },
+      {
+        "sequence": 19,
+        "player_id": "p1",
+        "text": "Counterpart, not the role itself: my clue names the other side of the bond my word sits on.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 20,
+        "player_id": "p1",
+        "text": "An example works — but in that family, is your example on the same side of the bond as my word, or across from it?",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:4",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 21,
+        "player_id": "p1",
+        "text": "Player 3, is yours a trait of the person itself, or a description of the bond from the outside?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 22,
+        "player_id": "p1",
+        "text": "Does your label sit at the same generation level as my word, or cross generations like my clue does?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 23,
+        "player_id": "p4",
+        "text": "A connection, not the word itself — mine names a lateral bond that pairs with the word rather than defining it. Does your example embody a generational role or a same-generation one?",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:8",
+        "seconds": 70.858285
+      },
+      {
+        "sequence": 24,
+        "player_id": "p4",
+        "text": "You said your word sits on one side of the relationship — which side, and is its counterpart visible among the rest of our clues?",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:1",
+        "seconds": 70.858285
+      },
+      {
+        "sequence": 25,
+        "player_id": "p3",
+        "text": "Description of the person itself. It is very reasonable",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:21",
+        "seconds": 77.45526
+      },
+      {
+        "sequence": 26,
+        "player_id": "p5",
+        "text": "The link is his family role on screen — he's an example of the role, not an age marker. And your lateral-bond description sounds like the label itself rather than a related angle.",
+        "recipient_player_id": "p4",
+        "reply_to": "discussion:10",
+        "seconds": 82.107305
+      },
+      {
+        "sequence": 27,
+        "player_id": "p5",
+        "text": "A role example — a famous face picked for the family role he embodies, not his age. Worth noting: your contrast clue and my example could land on the same word.",
+        "recipient_player_id": "p2",
+        "reply_to": "discussion:13",
+        "seconds": 82.107305
+      },
+      {
+        "sequence": 28,
+        "player_id": "p5",
+        "text": "What looks odd exactly? You still haven't said whether 'little' marks age/size or a birth-order slot — that distinction matters.",
+        "recipient_player_id": "p3",
+        "reply_to": "discussion:16",
+        "seconds": 82.107305
+      },
+      {
+        "sequence": 29,
+        "player_id": "p1",
+        "text": "The younger, non-guardian side — the same side your example occupies in that family. Your role-on-screen framing now fits the cluster.",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:17",
+        "seconds": 93.756622
+      },
+      {
+        "sequence": 30,
+        "player_id": "p1",
+        "text": "You said yours is about age — fine, that reads as a trait of the person. But what exactly looks odd about Player 4's clue?",
+        "recipient_player_id": "p3",
+        "reply_to": "discussion:16",
+        "seconds": 93.756622
+      },
+      {
+        "sequence": 31,
+        "player_id": "p1",
+        "text": "Your opposite-end read, Player 3's age angle, and my counterpart clue sketch one consistent picture from three angles.",
+        "recipient_player_id": "p2",
+        "reply_to": "discussion:12",
+        "seconds": 93.756622
+      },
+      {
+        "sequence": 32,
+        "player_id": "p2",
+        "text": "What looks odd exactly — Player 4's clue, or how all the clues fit together? Vague doubt could point anywhere; specifics would help.",
+        "recipient_player_id": "p3",
+        "reply_to": "discussion:16",
+        "seconds": 100.960071
+      },
+      {
+        "sequence": 33,
+        "player_id": "p2",
+        "text": "Your explanation defines your clue itself rather than linking it to a word. Does your word create that lateral bond, or sit elsewhere?",
+        "recipient_player_id": "p4",
+        "reply_to": "discussion:9",
+        "seconds": 100.960071
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p2",
+          "text": "It names the bond between two same-generation people; the word is that relationship itself, not a role one holds over another.",
+          "reply_to": "discussion:33"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p2",
+          "text": "My clue names the bond itself — two people at the same generation level, side by side. It's the connection between them, not one person's role over the other.",
+          "reply_to": "discussion:33"
+        }
+      ]
+    }
+  },
+  "r3-age": {
+    "agent": "p5",
+    "role": "regular",
+    "word": "child",
+    "topic": "Personal relationships",
+    "expected": [
+      18,
+      28
+    ],
+    "task": "Recognize that the human already explained the age connection, then address the new question or redirect it to the clue's author.",
+    "clues": [
+      {
+        "player_id": "p1",
+        "text": "parent",
+        "seconds": 0.0
+      },
+      {
+        "player_id": "p2",
+        "text": "adult",
+        "seconds": 0.155662
+      },
+      {
+        "player_id": "p3",
+        "text": "little",
+        "seconds": 15.247091
+      },
+      {
+        "player_id": "p4",
+        "text": "sibling",
+        "seconds": 17.856397
+      },
+      {
+        "player_id": "p5",
+        "text": "Bart Simpson",
+        "seconds": 19.869887
+      }
+    ],
+    "messages": [
+      {
+        "sequence": 1,
+        "player_id": "p1",
+        "text": "Mine marks a defining bond: my word sits on one side of this relationship, not an age or size word.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 2,
+        "player_id": "p1",
+        "text": "Player 5, yours is the only fictional pick here — what's your link to the topic?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 3,
+        "player_id": "p1",
+        "text": "Player 2, is yours a life-stage match or an opposite pairing?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 28.246683
+      },
+      {
+        "sequence": 4,
+        "player_id": "p5",
+        "text": "Mine is a famous fictional character who embodies the role in a well-known TV family — an example, not a definition.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 5,
+        "player_id": "p5",
+        "text": "Is 'parent' the role itself for your word, or the counterpart on the other side of it?",
+        "recipient_player_id": "p1",
+        "reply_to": "clue:p1",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 6,
+        "player_id": "p5",
+        "text": "Does 'adult' describe your word directly, or mark a contrast with it?",
+        "recipient_player_id": "p2",
+        "reply_to": "clue:p2",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 7,
+        "player_id": "p5",
+        "text": "'Little' is flexible — is it describing a person's age/size or a position like youngest in a family?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 8,
+        "player_id": "p5",
+        "text": "'Sibling' reads like a direct relationship label. Is it your word itself, or a connection to it?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 29.736408
+      },
+      {
+        "sequence": 9,
+        "player_id": "p4",
+        "text": "Mine describes a lateral family bond - same generation, shared parents. It names the relationship between two people, not a role one holds over the other.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 10,
+        "player_id": "p4",
+        "text": "Bart is the most concrete clue so far - are you pointing at his age, his family role, or the character himself? That distinction matters.",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 11,
+        "player_id": "p4",
+        "text": "Is 'little' about age, size, or an affectionate nickname? Curious which of the other clues it pairs with.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 35.862219
+      },
+      {
+        "sequence": 12,
+        "player_id": "p2",
+        "text": "Mine is a contrast clue — the same life stage viewed from its opposite end.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 13,
+        "player_id": "p2",
+        "text": "Yours is the only named example on the board. What kind of link are you drawing — a role, an age, or just a famous face?",
+        "recipient_player_id": "p5",
+        "reply_to": "clue:p5",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 14,
+        "player_id": "p2",
+        "text": "Is 'little' about age, size, or affection? It's the vaguest clue so far.",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 15,
+        "player_id": "p2",
+        "text": "Sibling could fit many words on this topic — what specific angle were you taking?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 43.481862
+      },
+      {
+        "sequence": 16,
+        "player_id": "p3",
+        "text": "This looks odd to me",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 45.226407
+      },
+      {
+        "sequence": 17,
+        "player_id": "p5",
+        "text": "The link is the character's family role on screen — examples count as connections. And 'one side of the bond' fits both the label and its counterpart, so which side is yours?",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:2",
+        "seconds": 46.465717
+      },
+      {
+        "sequence": 18,
+        "player_id": "p3",
+        "text": "little is about age",
+        "recipient_player_id": "p2",
+        "reply_to": "discussion:14",
+        "seconds": 59.100806
+      },
+      {
+        "sequence": 19,
+        "player_id": "p1",
+        "text": "Counterpart, not the role itself: my clue names the other side of the bond my word sits on.",
+        "recipient_player_id": null,
+        "reply_to": null,
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 20,
+        "player_id": "p1",
+        "text": "An example works — but in that family, is your example on the same side of the bond as my word, or across from it?",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:4",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 21,
+        "player_id": "p1",
+        "text": "Player 3, is yours a trait of the person itself, or a description of the bond from the outside?",
+        "recipient_player_id": "p3",
+        "reply_to": "clue:p3",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 22,
+        "player_id": "p1",
+        "text": "Does your label sit at the same generation level as my word, or cross generations like my clue does?",
+        "recipient_player_id": "p4",
+        "reply_to": "clue:p4",
+        "seconds": 61.714113
+      },
+      {
+        "sequence": 23,
+        "player_id": "p4",
+        "text": "A connection, not the word itself — mine names a lateral bond that pairs with the word rather than defining it. Does your example embody a generational role or a same-generation one?",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:8",
+        "seconds": 70.858285
+      },
+      {
+        "sequence": 24,
+        "player_id": "p4",
+        "text": "You said your word sits on one side of the relationship — which side, and is its counterpart visible among the rest of our clues?",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:1",
+        "seconds": 70.858285
+      },
+      {
+        "sequence": 25,
+        "player_id": "p3",
+        "text": "Description of the person itself. It is very reasonable",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:21",
+        "seconds": 77.45526
+      },
+      {
+        "sequence": 26,
+        "player_id": "p5",
+        "text": "The link is his family role on screen — he's an example of the role, not an age marker. And your lateral-bond description sounds like the label itself rather than a related angle.",
+        "recipient_player_id": "p4",
+        "reply_to": "discussion:10",
+        "seconds": 82.107305
+      },
+      {
+        "sequence": 27,
+        "player_id": "p5",
+        "text": "A role example — a famous face picked for the family role he embodies, not his age. Worth noting: your contrast clue and my example could land on the same word.",
+        "recipient_player_id": "p2",
+        "reply_to": "discussion:13",
+        "seconds": 82.107305
+      },
+      {
+        "sequence": 28,
+        "player_id": "p5",
+        "text": "What looks odd exactly? You still haven't said whether 'little' marks age/size or a birth-order slot — that distinction matters.",
+        "recipient_player_id": "p3",
+        "reply_to": "discussion:16",
+        "seconds": 82.107305
+      },
+      {
+        "sequence": 29,
+        "player_id": "p1",
+        "text": "The younger, non-guardian side — the same side your example occupies in that family. Your role-on-screen framing now fits the cluster.",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:17",
+        "seconds": 93.756622
+      },
+      {
+        "sequence": 30,
+        "player_id": "p1",
+        "text": "You said yours is about age — fine, that reads as a trait of the person. But what exactly looks odd about Player 4's clue?",
+        "recipient_player_id": "p3",
+        "reply_to": "discussion:16",
+        "seconds": 93.756622
+      },
+      {
+        "sequence": 31,
+        "player_id": "p1",
+        "text": "Your opposite-end read, Player 3's age angle, and my counterpart clue sketch one consistent picture from three angles.",
+        "recipient_player_id": "p2",
+        "reply_to": "discussion:12",
+        "seconds": 93.756622
+      },
+      {
+        "sequence": 32,
+        "player_id": "p2",
+        "text": "What looks odd exactly — Player 4's clue, or how all the clues fit together? Vague doubt could point anywhere; specifics would help.",
+        "recipient_player_id": "p3",
+        "reply_to": "discussion:16",
+        "seconds": 100.960071
+      },
+      {
+        "sequence": 33,
+        "player_id": "p2",
+        "text": "Your explanation defines your clue itself rather than linking it to a word. Does your word create that lateral bond, or sit elsewhere?",
+        "recipient_player_id": "p4",
+        "reply_to": "discussion:9",
+        "seconds": 100.960071
+      },
+      {
+        "sequence": 34,
+        "player_id": "p2",
+        "text": "Direct answer: opposite pairing, not a life-stage match.",
+        "recipient_player_id": "p1",
+        "reply_to": "discussion:3",
+        "seconds": 100.960071
+      },
+      {
+        "sequence": 35,
+        "player_id": "p3",
+        "text": "why sibling? what does it have to do with our word? I have explained my point",
+        "recipient_player_id": "p5",
+        "reply_to": "discussion:28",
+        "seconds": 114.159114
+      }
+    ],
+    "responses": {
+      "A": [
+        {
+          "recipient_player_id": "p3",
+          "text": "Sibling is Player 4's clue, not mine. You asked about 'little' earlier — what exactly looks odd about sibling, and why are you asking me?",
+          "reply_to": "discussion:35"
+        }
+      ],
+      "B": [
+        {
+          "recipient_player_id": "p3",
+          "text": "Sibling is p4's clue, not mine — I can't explain their connection. Why did you direct that to me?",
+          "reply_to": "discussion:35"
+        }
+      ]
+    }
+  }
+}

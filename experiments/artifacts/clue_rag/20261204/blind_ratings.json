@@ -1,0 +1,382 @@
+{
+  "1": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "imposter",
+        "topic": "Military and conflict",
+        "previous_clues": [],
+        "clue": "barracks"
+      },
+      {
+        "clue_id": "C2",
+        "role": "regular",
+        "topic": "Military and conflict",
+        "previous_clues": [
+          "barracks"
+        ],
+        "clue": "General Patton",
+        "secret_word": "commander"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Military and conflict",
+        "previous_clues": [
+          "barracks",
+          "General Patton"
+        ],
+        "clue": "war room",
+        "secret_word": "commander"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Military and conflict",
+        "previous_clues": [
+          "barracks",
+          "General Patton",
+          "war room"
+        ],
+        "clue": "silver oak leaf",
+        "secret_word": "commander"
+      },
+      {
+        "clue_id": "C5",
+        "role": "regular",
+        "topic": "Military and conflict",
+        "previous_clues": [
+          "supply crate",
+          "Napoleon Bonaparte",
+          "rank insignia"
+        ],
+        "clue": "chain of command",
+        "secret_word": "commander"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Military and conflict",
+        "previous_clues": [
+          "supply crate",
+          "Napoleon Bonaparte"
+        ],
+        "clue": "rank insignia",
+        "secret_word": "commander"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Military and conflict",
+        "previous_clues": [
+          "supply crate"
+        ],
+        "clue": "Napoleon Bonaparte",
+        "secret_word": "commander"
+      },
+      {
+        "clue_id": "C8",
+        "role": "imposter",
+        "topic": "Military and conflict",
+        "previous_clues": [],
+        "clue": "supply crate"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 3
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 2
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 3
+        }
+      ]
+    }
+  },
+  "2": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [],
+        "clue": "bureau",
+        "secret_word": "agency"
+      },
+      {
+        "clue_id": "C2",
+        "role": "imposter",
+        "topic": "Civic life",
+        "previous_clues": [
+          "bureau"
+        ],
+        "clue": "city hall"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [
+          "government body",
+          "town hall"
+        ],
+        "clue": "Civic empowerment",
+        "secret_word": "agency"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [
+          "bureau",
+          "city hall",
+          "civic participation"
+        ],
+        "clue": "structure",
+        "secret_word": "agency"
+      },
+      {
+        "clue_id": "C5",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [],
+        "clue": "government body",
+        "secret_word": "agency"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [
+          "government body",
+          "town hall",
+          "Civic empowerment"
+        ],
+        "clue": "structure",
+        "secret_word": "agency"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [
+          "bureau",
+          "city hall"
+        ],
+        "clue": "civic participation",
+        "secret_word": "agency"
+      },
+      {
+        "clue_id": "C8",
+        "role": "imposter",
+        "topic": "Civic life",
+        "previous_clues": [
+          "government body"
+        ],
+        "clue": "town hall"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 2,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 2,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 2,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C7",
+          "fit": 2,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C3",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C4",
+          "fit": 2,
+          "subtlety": 2,
+          "originality": 2
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 3
+        },
+        {
+          "clue_id": "C6",
+          "fit": 2,
+          "subtlety": 2,
+          "originality": 1
+        },
+        {
+          "clue_id": "C7",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 3
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 2
+        }
+      ]
+    }
+  }
+}

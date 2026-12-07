@@ -42,6 +42,8 @@ export type Discussion = {
     sequence: number;
     inference_mode: string;
     created_at: string;
+    recipient_player_id?: string | null;
+    reply_to?: string | null;
   }[];
 };
 
@@ -64,6 +66,12 @@ export type AgentVote = {
   voter_agent_name: string;
   voted_for: string;
   inference_mode: string;
+};
+
+export type VoteProgress = {
+  voted_agent_id: string | null;
+  agent_votes: AgentVote[];
+  pending_agent_ids: string[];
 };
 
 export type VoteCount = {
@@ -128,11 +136,14 @@ export function voteRound(roundId: string, agentId: string) {
   });
 }
 
+export function getVoteProgress(roundId: string, signal: AbortSignal) {
+  return request<VoteProgress>(`/rounds/${roundId}/vote/progress`, { signal });
+}
 
-export function submitDiscussionComment(roundId: string, text: string) {
+export function submitDiscussionComment(roundId: string, text: string, replyTo?: string) {
   return request<Round>(`/rounds/${roundId}/discussion`, {
     method: "POST",
-    body: JSON.stringify({ text }),
+    body: JSON.stringify({ text, reply_to: replyTo }),
   });
 }
 

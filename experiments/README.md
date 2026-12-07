@@ -161,6 +161,139 @@ smoke run.
 finishes, share `blind_ratings.csv` with reviewers and keep `rating_key.json`
 separate. The OpenRouter runner stores its progress in `checkpoint.json`.
 
+## Paired clue-RAG experiment
+
+For the paired clue-RAG experiment, run the following from the repository root.
+Gameplay uses `openrouter/free`, and the serving model is recorded for each request.
+The two configured judges score every completed pair. Use a fresh output directory
+for the routed run if you have a checkpoint from the earlier pinned-model experiment.
+Reuse the routed run's directory to resume. It contains the frozen archive, SQLite
+store, manifest, blinded ratings, metrics, and report. If a pair exhausts its
+gameplay or judging attempts, the runner records the failure and continues with
+the next pair. Only completed pairs contribute to scores. A later invocation
+retries incomplete pairs and reuses their successful games and ratings.
+
+```powershell
+& .\backend\venv\Scripts\python.exe experiments/src/runner/run_clue_rag.py `
+  --output experiments/artifacts/clue_rag/free_router --wait-for-quota --progress
+```
+
+`--progress` prints the current gameplay arm or judging stage, scored and skipped
+pairs, and OpenRouter request attempts. Run `--progress-only` with the same output
+directory from another terminal to read the latest saved status without starting inference.
+
+Use `--dry-run` with a separate directory to exercise the pipeline with fixture
+models, or `--report-only` to regenerate the report from a saved checkpoint.
+
+## Free-debate prompt replay
+
+Run the original baseline and the sectioned live prompt on the same 24 synthetic
+snapshots. The runner saves each turn and resumes using the same output directory
+for the same prompt pair.
+
+```powershell
+& .\backend\venv\Scripts\python.exe experiments/src/runner/run_debate_prompt_replay.py `
+  --output experiments/artifacts/debate_prompt_replay/run
+```
+
+Review `blind.json` before opening the checkpoint. For each blind ID, record
+boolean `useful`, `answered`, `repeated`, `invented`, and `disclosed` values in a
+JSON object keyed by those IDs. Mark silence useful only where it serves the
+case's stated expectation. Judge whether the turn directly answers a question,
+repeats a point without new evidence, states unsupported facts as established,
+or reveals the secret word in public. Use `--ratings <file>` with the same
+`--output` to calculate the paired comparison and promotion decision.
+
+## Free-debate history retrieval replay
+
+This offline experiment compares the backend's eight-message recency window with
+three recent messages and up to five retrieved older messages. Both arms use the
+same recorded turns, private memory, live prompt, and model. The frozen anonymized
+rounds and annotated cases are in `artifacts/debate_history_replay/20261206` under
+`experiments`.
+
+```powershell
+& .\backend\venv\Scripts\python.exe experiments/src/runner/run_debate_history_replay.py `
+  --output experiments/artifacts/debate_history_replay/20261206
+```
+
+`blind.json` contains the review packet. Use `--ratings <file>` with the same
+output directory to score matched turns. The rating fields are `useful`,
+`answered`, `repeated`, `invented`, `disclosed`, and `grounded`.
+Count a direct answer as useful when it clarifies the question safely, even if it
+restates an earlier explanation. Count a repeated question when it reopens a
+resolved point without narrowing it. Mark a published turn grounded when its
+claims and reply targets are supported by the recorded prefix. Silence can be
+useful when the exchange is resolved and adds no grounding claim.
+
+## Debate episodic memory
+
+Set `OPENROUTER_STRICT_GAMEPLAY_SCHEMA_ENABLED=true` on a verified OpenRouter
+route to send native strict JSON Schema for debate comments and clues. Voting
+retains its existing structured prompt. Keep this option off for experiment
+transports that parse the schema appended to the prompt.
+
+Episodic memory settings default to off. Apply the `0007_discussion_episodes`
+migration before enabling capture. From `backend`, smoke-test the strict GLM-5.3
+schema with `venv/Scripts/python.exe -m app.services.agents.episode_review --smoke`.
+The smoke sends one synthetic OpenRouter request. Then set
+`DEBATE_EPISODE_CAPTURE_ENABLED=true` to annotate published agent comments in the
+background. A completed debate can still have comments with missing annotations.
+
+Export reviewed-corpus candidates from `backend` with
+`venv/Scripts/python.exe -m app.services.agents.episode_review --export candidates.json`.
+Use `--coverage --since <ISO-8601 time>` to measure coverage from the date capture
+was enabled.
+Compare each candidate against its recorded exchange. In a separate reviewed JSON
+file, retain only faithful, useful, anonymized cards and set their `approved` field
+to `true`. Remove names, candidate answers, and details that identify the historical
+round from the descriptive fields. Keep the role, situation tag, and internal
+source IDs for filtering. The server loads the reviewed file on first use and
+caches it until restart.
+
+From the repository root, run the matched pilot with the approved corpus. This
+explicit option uses paid GLM-5.3 in both arms, with a cap of 100 HTTP attempts.
+
+```powershell
+& .\backend\venv\Scripts\python.exe experiments/src/runner/run_debate_history_replay.py `
+  --source experiments/artifacts/debate_history_replay/20261206 `
+  --output experiments/artifacts/debate_episode_replay/run `
+  --episode-corpus path/to/reviewed-episodes.json
+```
+
+Review the anonymized `blind.json` and use `--ratings <file>` to score matched
+turns. Check episode exposure, usefulness, repeated questions, unsupported claims,
+and disclosures. Report annotation coverage and faithfulness from the corpus audit.
+Replay p95 graph time is an inference measure. For live time to publish, compare
+the existing discussion turn timing using the same concurrency and model.
+After reviewing the pilot, set `DEBATE_EPISODE_CORPUS_PATH` to the reviewed file and
+`DEBATE_EPISODE_RETRIEVAL_ENABLED=true` to serve approved examples in live debate.
+
+## Probability ballot replay
+
+`VOTE_PROBABILITIES_ENABLED=true` collects a private probability ballot with each
+debate response, including silent turns. Voting uses the latest valid ballot and
+requests only missing ones. Each agent still casts one vote for the player it
+scored highest. Enable `OPENROUTER_STRICT_GAMEPLAY_SCHEMA_ENABLED=true` to use
+native schema enforcement on a supported OpenRouter route.
+
+Compare the formats on the previously anonymized completed debates using the
+configured OpenRouter model. This replay omits the human ballot in both arms,
+preserves the transcript, and can use paid inference. It has a 60-request cap.
+
+```powershell
+& .\backend\venv\Scripts\python.exe experiments/src/runner/run_vote_probability_replay.py `
+  --source experiments/artifacts/debate_history_replay/20261206/rounds.json `
+  --output experiments/artifacts/vote_probability_replay/run
+```
+
+The checkpoint records model ballots and per-request timings. The metrics report
+regular-player accuracy, group outcomes, retries, and vote latency for matched rounds.
+Use `--compare-cached` with a fresh output directory to compare generating ballots
+during the final recorded debate batch with generating them after voting starts.
+This comparison keeps the recorded transcript fixed and reports completed debate
+responses, ballot coverage, and inference calls on the vote path.
+
 ## Public-topic debate smoke run
 
 Run the ten-case fairness pilot from the repository root:

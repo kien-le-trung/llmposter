@@ -1,0 +1,560 @@
+{
+  "dry_run": false,
+  "total_attempts": 21,
+  "rounds_started": 2,
+  "pairs": {},
+  "smoke": {
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "round_id": "topic-01",
+      "word": "agency",
+      "topic": "Civic life",
+      "status": "complete",
+      "imposter_id": "agent_d",
+      "imposter_position": 2,
+      "players": [
+        "agent_b",
+        "agent_d",
+        "agent_a",
+        "agent_c"
+      ],
+      "names": {
+        "agent_b": "Jamie",
+        "agent_d": "Sofia",
+        "agent_a": "Ethan",
+        "agent_c": "Miles"
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_name": "Jamie",
+          "agent_response": "governing body",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_name": "Sofia",
+          "agent_response": "town hall",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_name": "Ethan",
+          "agent_response": "empowerment",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_name": "Miles",
+          "agent_response": "structure",
+          "inference_mode": "openrouter"
+        }
+      ],
+      "debate": [],
+      "vote": {
+        "voted_agent_id": null,
+        "voted_agent_name": null,
+        "secret_word": "agency",
+        "imposter_was": "Sofia",
+        "agent_votes": [
+          {
+            "voter_agent_id": "agent_a",
+            "voter_agent_name": "Ethan",
+            "voted_for": "agent_d",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_b",
+            "voter_agent_name": "Jamie",
+            "voted_for": "agent_c",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_c",
+            "voter_agent_name": "Miles",
+            "voted_for": "agent_d",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_d",
+            "voter_agent_name": "Sofia",
+            "voted_for": "agent_a",
+            "inference_mode": "openrouter"
+          }
+        ],
+        "vote_counts": [
+          {
+            "player_id": "agent_d",
+            "player_name": "Sofia",
+            "votes": 2
+          },
+          {
+            "player_id": "agent_a",
+            "player_name": "Ethan",
+            "votes": 1
+          },
+          {
+            "player_id": "agent_c",
+            "player_name": "Miles",
+            "votes": 1
+          }
+        ],
+        "group_voted_player_id": "agent_d",
+        "group_voted_player_name": "Sofia",
+        "imposter_won": false,
+        "round_winner": "players"
+      },
+      "error": null,
+      "requests": [
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_a",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 13.35236459999578
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_b",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 15.353897600012715
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_c",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 6.3342783999978565
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_d",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 8.019845499991789
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 19.98274640001182
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 15.877364300002228
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 11.769359900004929
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 7.663628100010101
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 15.86254290000943
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 24.89192209999601
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 17.906384600006277
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 6.015839400002733
+        }
+      ]
+    }
+  },
+  "active_requests": [],
+  "index": {
+    "newly_indexed": {
+      "imposter": 39,
+      "regular": 54
+    },
+    "probe_matches": {
+      "imposter": 3,
+      "regular": 3
+    }
+  },
+  "allowance": {
+    "day": "2026-12-06",
+    "remaining": 979
+  },
+  "last_attempt_at": 1796568534.1647444,
+  "smoke_attempts": [
+    {
+      "round_id": "topic-01",
+      "word": "agency",
+      "topic": "Civic life",
+      "status": "complete",
+      "imposter_id": "agent_d",
+      "imposter_position": 2,
+      "players": [
+        "agent_b",
+        "agent_d",
+        "agent_a",
+        "agent_c"
+      ],
+      "names": {
+        "agent_b": "Jamie",
+        "agent_d": "Sofia",
+        "agent_a": "Ethan",
+        "agent_c": "Miles"
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_name": "Jamie",
+          "agent_response": "governing body",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_name": "Sofia",
+          "agent_response": "town hall",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_name": "Ethan",
+          "agent_response": "empowerment",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_name": "Miles",
+          "agent_response": "structure",
+          "inference_mode": "openrouter"
+        }
+      ],
+      "debate": [],
+      "vote": {
+        "voted_agent_id": null,
+        "voted_agent_name": null,
+        "secret_word": "agency",
+        "imposter_was": "Sofia",
+        "agent_votes": [
+          {
+            "voter_agent_id": "agent_a",
+            "voter_agent_name": "Ethan",
+            "voted_for": "agent_d",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_b",
+            "voter_agent_name": "Jamie",
+            "voted_for": "agent_c",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_c",
+            "voter_agent_name": "Miles",
+            "voted_for": "agent_d",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_d",
+            "voter_agent_name": "Sofia",
+            "voted_for": "agent_a",
+            "inference_mode": "openrouter"
+          }
+        ],
+        "vote_counts": [
+          {
+            "player_id": "agent_d",
+            "player_name": "Sofia",
+            "votes": 2
+          },
+          {
+            "player_id": "agent_a",
+            "player_name": "Ethan",
+            "votes": 1
+          },
+          {
+            "player_id": "agent_c",
+            "player_name": "Miles",
+            "votes": 1
+          }
+        ],
+        "group_voted_player_id": "agent_d",
+        "group_voted_player_name": "Sofia",
+        "imposter_won": false,
+        "round_winner": "players"
+      },
+      "error": null,
+      "requests": [
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_a",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 13.35236459999578
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_b",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 15.353897600012715
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_c",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 6.3342783999978565
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_d",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 8.019845499991789
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 19.98274640001182
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 15.877364300002228
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 11.769359900004929
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 7.663628100010101
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 15.86254290000943
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 24.89192209999601
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 17.906384600006277
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 6.015839400002733
+        }
+      ]
+    },
+    {
+      "round_id": "topic-02",
+      "word": "commander",
+      "topic": "Military and conflict",
+      "status": "generation_failed",
+      "imposter_id": "agent_b",
+      "imposter_position": 1,
+      "players": [
+        "agent_b",
+        "agent_c",
+        "agent_d",
+        "agent_a"
+      ],
+      "names": {
+        "agent_b": "Daniel",
+        "agent_c": "Elena",
+        "agent_d": "Iris",
+        "agent_a": "Noah"
+      },
+      "clues": [],
+      "debate": [],
+      "vote": null,
+      "error": null,
+      "requests": [
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_a",
+          "retrieved": true,
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.3585546999966027
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_c",
+          "retrieved": true,
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.5357417999912286
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_d",
+          "retrieved": true,
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.4961617999942973
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_b",
+          "retrieved": true,
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.4720697000011569
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_a",
+          "retrieved": true,
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.8519296000013128
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_c",
+          "retrieved": true,
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.3514393000077689
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_d",
+          "retrieved": true,
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.3489878999971552
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_b",
+          "retrieved": true,
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.5007431999983964
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_a",
+          "retrieved": true,
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.44511930001317523
+        }
+      ]
+    }
+  ],
+  "retry_not_before": 1796568594.6189463,
+  "blocker": "Full-game smoke failed for baidu/ernie-5.5-flash-preview:free"
+}

@@ -19,7 +19,8 @@ def decision(prompt: str) -> dict:
     if "target_id" in properties:
         return {"target_id": next(p["id"] for p in context["players"]
                                   if p["id"] != context["your_id"])}
-    return {"comment": None if context.get("must_stay_silent") else "How does that clue fit?",
+    return {"own_clue_comment": None if context.get("must_stay_silent") else "Mine describes the way it moves.",
+            "replies": [],
             "memory": {"summary": "", "observations": [], "suspicions": [], "questions": []}}
 
 
@@ -51,15 +52,15 @@ def create_app(delay: float | None = None, scenario: str | None = None):
             wait = delay
             if scenario == "timeout" and call == 1:
                 wait = 21  # Exceeds the real inference client's 20-second HTTP timeout.
-            if scenario == "deadline" and '"comment"' in prompt.split("JSON schema:\n")[-1]:
+            if scenario == "deadline" and '"own_clue_comment"' in prompt.split("JSON schema:\n")[-1]:
                 wait = 60
             await asyncio.sleep(wait)
             if scenario == "rate_limit" and call == 1:
                 return JSONResponse({"error": {"message": "controlled rate limit"}},
                                     status_code=429, headers={"Retry-After": "0.05"})
             value = {} if scenario == "invalid" and call == 1 else decision(prompt)
-            if scenario == "silence" and "comment" in value:
-                value["comment"] = None
+            if scenario == "silence" and "own_clue_comment" in value:
+                value["own_clue_comment"] = None
             return {"id": f"stub-{call}", "provider": "local-stub", "model": "latency-stub",
                     "choices": [{"message": {"content": json.dumps(value)},
                                  "finish_reason": "stop"}],

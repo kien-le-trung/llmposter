@@ -37,6 +37,11 @@ class OpenRouterClient(httpx.AsyncClient):
     async def allow_pair(self, required):
         if self.checkpoint["model"] == GLM_MODEL:
             return self.checkpoint["total_attempts"] + required <= self.checkpoint["request_cap"]
+        await self.refresh_allowance()
+        self.trace(f"Daily requests remaining: {self.remaining}. Need {RESERVE + required} including reserve.")
+        return self.remaining >= RESERVE + required
+
+    async def refresh_allowance(self):
         response = await self.get(f"{API}/key")
         response.raise_for_status()
         reported = response.json()["data"]["free_model_daily_requests"]["remaining"]
@@ -47,8 +52,7 @@ class OpenRouterClient(httpx.AsyncClient):
         self.remaining = min(allowance["remaining"], reported) if allowance.get("day") == today else reported
         self.checkpoint["allowance"] = {"day": today, "remaining": self.remaining}
         self.persist()
-        self.trace(f"Daily requests remaining: {self.remaining}. Need {RESERVE + required} including reserve.")
-        return self.remaining >= RESERVE + required
+        return self.remaining
 
     async def post(self, url, **kwargs):
         if str(url) != f"{API}/chat/completions" or self.game is None:

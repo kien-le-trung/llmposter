@@ -1,26 +1,123 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Round, VoteResult, createRound, submitDiscussionComment, getRound,
+  Discussion, Round, VoteProgress, VoteResult, createRound, submitDiscussionComment, getRound, getVoteProgress,
   submitRoundClue, submitWordFeedback, voteRound,
 } from "@/lib/api";
 import { playerDisplayName } from "@/lib/player-names";
 import { DiscussionComposer } from "./discussion-composer";
+
+type TranscriptMessage = {
+  key: string;
+  sourceKey: string;
+  authorId: string;
+  authorName: string;
+  text: string;
+  isClue: boolean;
+  recipientId?: string | null;
+  replyTo?: string | null;
+  sending?: boolean;
+};
+
+const aiMessageIntervalMs = 3000;
+const emptyDiscussion: Discussion["messages"] = [];
+type PendingComment = {
+  key: string;
+  sequence: null;
+  player_id: "human";
+  player_name: string;
+  text: string;
+  reply_to: string | null;
+};
+type DiscussionEntry = PendingComment | { key: string; sequence: number };
+type VisibleComment = PendingComment | (Discussion["messages"][number] & { key: string });
+const emptyQueue = { entries: [] as DiscussionEntry[], lastAiRevealAt: undefined as number | undefined };
+
+function useDiscussionQueue(roundId: string | undefined, messages: Discussion["messages"]) {
+  const [{ entries, lastAiRevealAt }, setQueue] = useState(emptyQueue);
+  const revealTimer = useRef<number | undefined>(undefined);
+  const ordered = useMemo(() => [...messages].sort((a, b) => a.sequence - b.sequence), [messages]);
+  const revealed = new Set(entries.map((entry) => entry.sequence));
+  const queued = ordered.filter((message) => message.player_id !== "human" && !revealed.has(message.sequence));
+  const nextAiSequence = queued[0]?.sequence;
+  const bySequence = new Map(ordered.map((message) => [message.sequence, message]));
+
+  useEffect(() => {
+    const humanMessages = ordered.filter((message) => message.player_id === "human");
+    if (!humanMessages.length) return;
+    setQueue((current) => {
+      const shown = new Set(current.entries.map((entry) => entry.sequence));
+      const added = humanMessages.filter((message) => !shown.has(message.sequence))
+        .map(({ sequence }) => ({ key: `discussion:${sequence}`, sequence }));
+      return added.length ? { ...current, entries: [...current.entries, ...added] } : current;
+    });
+  }, [ordered]);
+
+  useEffect(() => {
+    if (!roundId || nextAiSequence === undefined) return;
+    const delay = lastAiRevealAt === undefined ? 0
+      : Math.max(0, Math.ceil(lastAiRevealAt + aiMessageIntervalMs - performance.now()));
+    const timer = window.setTimeout(() => {
+      const revealedAt = performance.now();
+      setQueue((current) => current.entries.some((entry) => entry.sequence === nextAiSequence)
+        ? current : {
+          entries: [...current.entries, { key: `discussion:${nextAiSequence}`, sequence: nextAiSequence }],
+          lastAiRevealAt: revealedAt,
+        });
+    }, delay);
+    revealTimer.current = timer;
+    return () => window.clearTimeout(timer);
+  }, [roundId, nextAiSequence, lastAiRevealAt]);
+
+  function revealAll() {
+    const revealedAt = performance.now();
+    setQueue((current) => {
+      const shown = new Set(current.entries.map((entry) => entry.sequence));
+      const added = queued.filter((message) => !shown.has(message.sequence))
+        .map(({ sequence }) => ({ key: `discussion:${sequence}`, sequence }));
+      return added.length ? { entries: [...current.entries, ...added], lastAiRevealAt: revealedAt } : current;
+    });
+  }
+
+  return {
+    visibleMessages: entries.flatMap<VisibleComment>((entry) => {
+      if (entry.sequence === null) return [entry];
+      const message = bySequence.get(entry.sequence);
+      return message ? [{ ...message, key: entry.key }] : [];
+    }),
+    queuedCount: queued.length,
+    revealAll,
+    addPending: (comment: PendingComment) => setQueue((current) => ({ ...current, entries: [...current.entries, comment] })),
+    settlePending: (key: string, sequence?: number) => setQueue((current) => ({
+      ...current,
+      entries: sequence === undefined ? current.entries.filter((entry) => entry.key !== key)
+        : current.entries.map((entry) => entry.key === key ? { key, sequence } : entry),
+    })),
+    resetQueue: () => {
+      window.clearTimeout(revealTimer.current);
+      setQueue(emptyQueue);
+    },
+  };
+}
 
 export function GameConsole() {
   const [humanName, setHumanName] = useState("");
   const [round, setRound] = useState<Round | null>(null);
   const [humanClueDraft, setHumanClueDraft] = useState("");
   const [voteResult, setVoteResult] = useState<VoteResult | null>(null);
+  const [voteProgress, setVoteProgress] = useState<VoteProgress | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isCreatingRound, setIsCreatingRound] = useState(false);
   const [isSubmittingClue, setIsSubmittingClue] = useState(false);
-  const [isVoting, setIsVoting] = useState(false);
+  const [pendingVoteId, setPendingVoteId] = useState<string | null>(null);
   const [commentDraft, setCommentDraft] = useState("");
+  const [commentSent, setCommentSent] = useState(false);
+  const [replyTo, setReplyTo] = useState<string | null>(null);
   const [discussionBusy, setDiscussionBusy] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const transcriptRef = useRef<HTMLOListElement>(null);
+  const commentInputRef = useRef<HTMLTextAreaElement>(null);
   const helpRef = useRef<HTMLDialogElement>(null);
   const feedbackRef = useRef<HTMLDialogElement>(null);
   const feedbackShownFor = useRef<string | null>(null);
@@ -32,8 +129,11 @@ export function GameConsole() {
 
   const roundId = round?.id;
   const roundStatus = round?.status;
+  const { visibleMessages, queuedCount, revealAll, addPending, settlePending, resetQueue } = useDiscussionQueue(
+    roundId, round?.discussion.messages ?? emptyDiscussion,
+  );
   const clueCount = round?.turns.reduce((count, turn) => count + turn.responses.length, 0) ?? 0;
-  const messageCount = clueCount + (round?.discussion.messages.length ?? 0);
+  const messageCount = clueCount + visibleMessages.length;
   const pendingPlayer = round?.status === "generating_clues"
     ? round.playing_order.find((player) => player.id === round.current_player_id && player.kind === "agent")
     : undefined;
@@ -82,6 +182,27 @@ export function GameConsole() {
     return () => { cancelled = true; window.clearInterval(interval); };
   }, [roundId, roundStatus]);
 
+  useEffect(() => {
+    if (!roundId || roundStatus !== "ready_to_vote") return;
+    const controller = new AbortController();
+    let timer: number | undefined;
+    async function refresh(id: string) {
+      try {
+        const progress = await getVoteProgress(id, controller.signal);
+        if (!controller.signal.aborted) setVoteProgress(progress);
+      } catch {
+        // The vote submission handles errors. Keep showing the last known progress.
+      } finally {
+        if (pendingVoteId && !controller.signal.aborted) timer = window.setTimeout(() => refresh(id), 500);
+      }
+    }
+    void refresh(roundId);
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [roundId, roundStatus, pendingVoteId]);
+
   function beginAction() {
     actionPending.current = true;
     setError(null);
@@ -94,7 +215,7 @@ export function GameConsole() {
     actionPending.current = false;
     setIsCreatingRound(false);
     setIsSubmittingClue(false);
-    setIsVoting(false);
+    setPendingVoteId(null);
     setDiscussionBusy(false);
   }
 
@@ -110,6 +231,8 @@ export function GameConsole() {
       setRound(created);
       setHumanClueDraft("");
       setCommentDraft("");
+      setCommentSent(false);
+      setReplyTo(null);
       setNow(Date.now());
       setVoteResult(null);
     } catch (caught) {
@@ -149,13 +272,29 @@ export function GameConsole() {
     if (!round || !discussionOpen || actionPending.current || !commentDraft.trim()) return;
     const version = beginAction();
     setDiscussionBusy(true);
+    setCommentSent(false);
+    const key = `pending:${version}`;
+    const text = commentDraft.trim();
+    addPending({ key, sequence: null, player_id: "human",
+      player_name: round.playing_order.find((player) => player.id === "human")?.name ?? humanName,
+      text, reply_to: replyTo });
     try {
-      const updated = await submitDiscussionComment(round.id, commentDraft.trim());
+      const updated = await submitDiscussionComment(round.id, text, replyTo ?? undefined);
       if (version !== actionVersion.current) return;
+      const previousSequences = new Set(round.discussion.messages.map((message) => message.sequence));
+      const sentSequence = updated.discussion.messages.reduce((latest, message) =>
+        message.player_id === "human" && message.text === text
+          && (message.reply_to ?? null) === replyTo && !previousSequences.has(message.sequence)
+          ? Math.max(latest, message.sequence) : latest, 0);
+      if (!sentSequence) throw new Error("Could not confirm your comment");
+      settlePending(key, sentSequence);
       setRound(updated);
+      setCommentSent(true);
       setCommentDraft("");
+      setReplyTo(null);
     } catch (caught) {
       if (version === actionVersion.current) {
+        settlePending(key);
         setError(caught instanceof Error ? caught.message : "Could not send your comment");
       }
     } finally {
@@ -163,10 +302,24 @@ export function GameConsole() {
     }
   }
 
+  function selectReply(sourceKey: string | null) {
+    setReplyTo(sourceKey);
+    commentInputRef.current?.focus();
+  }
+
+  function jumpToSource(sourceKey: string) {
+    const list = transcriptRef.current;
+    const source = document.getElementById(`chat-${sourceKey}`);
+    if (!list || !source || !list.contains(source)) return;
+    followMessages.current = false;
+    source.focus({ preventScroll: true });
+    list.scrollTop += source.getBoundingClientRect().top - list.getBoundingClientRect().top - 12;
+  }
+
   async function handleVote(agentId: string) {
-    if (!round || actionPending.current) return;
+    if (round?.status !== "ready_to_vote" || queuedCount || actionPending.current) return;
     const version = beginAction();
-    setIsVoting(true);
+    setPendingVoteId(agentId);
     try {
       const result = await voteRound(round.id, agentId);
       if (version !== actionVersion.current) return;
@@ -185,14 +338,18 @@ export function GameConsole() {
     actionVersion.current += 1;
     actionPending.current = false;
     followMessages.current = true;
+    resetQueue();
     setRound(null);
     setHumanClueDraft("");
     setCommentDraft("");
+    setCommentSent(false);
+    setReplyTo(null);
     setVoteResult(null);
+    setVoteProgress(null);
     setError(null);
     setIsCreatingRound(false);
     setIsSubmittingClue(false);
-    setIsVoting(false);
+    setPendingVoteId(null);
     setDiscussionBusy(false);
     setFeedbackSaving(false);
     setFeedbackError(null);
@@ -257,10 +414,35 @@ export function GameConsole() {
     const original = round.playing_order.find((player) => player.id === id)?.name ?? fallback;
     return original === displayName(id, fallback) ? undefined : `Original name: ${original}`;
   };
-  const statusText = isVoting ? "Collecting votes..."
+  const transcript: TranscriptMessage[] = [
+    ...round.turns.flatMap((turn) => turn.responses.map((response) => ({
+      key: `clue:${response.agent_id}`, sourceKey: `clue:${response.agent_id}`, authorId: response.agent_id,
+      authorName: response.agent_name, text: response.agent_response, isClue: true,
+    }))),
+    ...visibleMessages.map((message) => ({
+      key: message.key, sourceKey: message.sequence === null ? message.key : `discussion:${message.sequence}`,
+      authorId: message.player_id,
+      authorName: message.player_name, text: message.text, isClue: false,
+      recipientId: message.sequence === null ? undefined : message.recipient_player_id,
+      replyTo: message.reply_to, sending: message.sequence === null,
+    })),
+  ];
+  const messagesBySource = new Map(transcript.filter((message) => !message.sending)
+    .map((message) => [message.sourceKey, message]));
+  const selectedSource = replyTo ? messagesBySource.get(replyTo) : undefined;
+  const replyLabel = (source: TranscriptMessage) => {
+    if (source.authorId === "human") return source.isClue ? "Replying to your clue" : "Replying to you";
+    const author = displayName(source.authorId, source.authorName);
+    return source.isClue ? `Replying to ${author}’s clue` : `Replying to ${author}`;
+  };
+  const selectedVote = round.playing_order.find((player) => player.id === (pendingVoteId ?? voteProgress?.voted_agent_id));
+  const visibleVotes = voteResult?.agent_votes ?? voteProgress?.agent_votes ?? [];
+  const pendingAgentIds = voteResult ? [] : voteProgress?.pending_agent_ids ?? [];
+  const statusText = pendingVoteId ? "Waiting for player votes…"
     : round.status === "awaiting_human_clue" ? "Your turn. Share a short clue."
     : round.status === "discussion" ? (discussionOpen ? "Talk it out. Who is bluffing?" : "Discussion is closing...")
-    : round.status === "ready_to_vote" ? "Time to vote. Choose the player you suspect."
+    : round.status === "ready_to_vote" ? (selectedVote ? "Your vote is locked. Retry to finish collecting votes."
+      : queuedCount ? "Read the remaining messages before voting." : "Time to vote. Choose the player you suspect.")
     : round.status === "complete" ? "Round complete. The votes are in."
     : round.status === "generation_failed" ? "The clues couldn't be completed. Start a new round to try again."
     : "";
@@ -317,25 +499,36 @@ export function GameConsole() {
               {round.discussion.deadline && <span className="discussion-timer" role="timer">
                 {round.status === "discussion" ? `${remaining}s remaining` : "Discussion closed"}
               </span>}
+              {queuedCount > 0 && <button type="button" className="secondary-button show-queued-messages"
+                aria-controls="conversation-transcript" onClick={() => {
+                  transcriptRef.current?.focus({ preventScroll: true });
+                  revealAll();
+                }}>Show {queuedCount} queued {queuedCount === 1 ? "message" : "messages"}</button>}
             </div>
-            <ol ref={transcriptRef} className="chat-thread conversation-thread" aria-live="polite"
+            <ol id="conversation-transcript" ref={transcriptRef} tabIndex={-1} className="chat-thread conversation-thread" aria-live="polite"
               aria-relevant="additions" aria-label="Clues and discussion"
               onScroll={(event) => {
                 const list = event.currentTarget;
                 followMessages.current = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
               }}>
-              {round.turns.flatMap((turn) => turn.responses.map((response) => (
-                <ChatMessage key={`clue:${turn.id}:${response.agent_id}`} name={displayName(response.agent_id, response.agent_name)}
-                  originalName={response.agent_name} human={response.agent_id === "human"}>
-                  <p>{response.agent_response}</p>
-                </ChatMessage>
-              )))}
-              {[...round.discussion.messages].sort((a, b) => a.sequence - b.sequence).map((message) => (
-                <ChatMessage key={`discussion:${message.id}`} name={displayName(message.player_id, message.player_name)}
-                  originalName={message.player_name} human={message.player_id === "human"}>
+              {transcript.map((message) => {
+                const source = message.replyTo ? messagesBySource.get(message.replyTo) : undefined;
+                const name = displayName(message.authorId, message.authorName);
+                const recipient = round.playing_order.find((player) => player.id === message.recipientId);
+                const addressedToYou = message.recipientId === "human";
+                return <ChatMessage key={`${round.id}:${message.key}`} sourceKey={message.sending ? undefined : message.sourceKey}
+                  name={name} originalName={message.authorName} human={message.authorId === "human"}
+                  addressedToYou={addressedToYou}
+                  replyAction={discussionOpen && message.authorId !== "human" && <button type="button" className="reply-action"
+                    aria-label={message.isClue ? `Reply to ${name}’s clue` : `Reply to ${name}’s message`}
+                    disabled={discussionBusy} onClick={() => selectReply(message.sourceKey)}>Reply</button>}>
+                  {source ? <button type="button" className="reply-quote" onClick={() => jumpToSource(source.sourceKey)}>
+                    <span>{replyLabel(source)}</span><span className="reply-excerpt">{source.text}</span>
+                  </button> : recipient && <span className="reply-recipient">{addressedToYou ? "To you" : `To ${recipient.name}`}</span>}
                   <p>{message.text}</p>
-                </ChatMessage>
-              ))}
+                  {message.sending && <span className="chat-send-status">Sending…</span>}
+                </ChatMessage>;
+              })}
               {messageCount === 0 && !typingPlayer && <li className="chat-empty">Your conversation starts with a clue.</li>}
               {typingPlayer && <ChatMessage key={`typing:${typingPlayer.id}`} name={displayName(typingPlayer.id, typingPlayer.name)} originalName={typingPlayer.name}>
                 <div className="typing-indicator" role="status">
@@ -345,6 +538,7 @@ export function GameConsole() {
             </ol>
             <div className="chat-composer">
               {statusText && <p className={`game-status ${round.status === "generation_failed" ? "error" : ""}`} role="status">{statusText}</p>}
+              {commentSent && <p className="game-status" role="status">Message sent.</p>}
               {round.status === "awaiting_human_clue" && <form className="game-form" onSubmit={handleSubmitHumanClue}>
                 <label className="field"><span>Your clue</span>
                   <textarea maxLength={200} value={humanClueDraft} disabled={isSubmittingClue}
@@ -355,13 +549,21 @@ export function GameConsole() {
                 </button></div>
               </form>}
               {discussionOpen && <DiscussionComposer key={round.id} draft={commentDraft}
-                onChange={setCommentDraft} busy={discussionBusy} onSubmit={handleDiscussion} />}
-              {!discussionOpen && commentDraft && <div className="unsent-draft"><strong>Unsent draft</strong><p>{commentDraft}</p></div>}
+                onChange={(draft) => { setCommentDraft(draft); setCommentSent(false); }}
+                busy={discussionBusy} onSubmit={handleDiscussion} inputRef={commentInputRef}
+                replyPreview={selectedSource && <div className="composer-reply">
+                  <div className="reply-quote"><span>{replyLabel(selectedSource)}</span>
+                    <span className="reply-excerpt">{selectedSource.text}</span></div>
+                  <button type="button" className="reply-action" aria-label="Cancel reply" disabled={discussionBusy}
+                    onClick={() => selectReply(null)}>Cancel</button>
+                </div>} />}
+              {!discussionOpen && commentDraft && <div className="unsent-draft"><strong>Unsent draft</strong>
+                {selectedSource && <div>{replyLabel(selectedSource)}</div>}<p>{commentDraft}</p></div>}
               {round.discussion.error && <p role="alert" className="error">{round.discussion.error}</p>}
             </div>
           </section>
           {(round.status === "ready_to_vote" || round.status === "complete") && <section className="vote-panel">
-            <div className="panel-heading"><p className="eyebrow">Vote</p><h2>Choose the imposter</h2></div>
+            <div className="panel-heading"><p className="eyebrow">Vote</p><h2>{voteResult ? "Voting results" : selectedVote ? "Collecting votes" : "Choose the imposter"}</h2></div>
             {voteResult ? <div className={voteResult.imposter_won ? "vote-result imposter" : "vote-result players"}>
               <strong>{voteResult.imposter_won ? "Imposter wins" : "Players win"}</strong>
               <span>Group vote: <span title={identityTitle(voteResult.group_voted_player_id, voteResult.group_voted_player_name ?? "No consensus")}>
@@ -369,19 +571,27 @@ export function GameConsole() {
               </span>.</span>
               <span>Secret word: {voteResult.secret_word}.</span>
               <span>The imposter was <span title={identityTitle(null, voteResult.imposter_was)}>{displayName(null, voteResult.imposter_was)}</span>.</span>
+            </div> : selectedVote ? <div className="vote-result vote-pending">
+              <strong>Your selection</strong>
+              <span title={identityTitle(selectedVote.id, selectedVote.name)}>{displayName(selectedVote.id, selectedVote.name)}</span>
+              {pendingVoteId ? <TypingDots /> : <button type="button" disabled={queuedCount > 0}
+                onClick={() => handleVote(selectedVote.id)}>Retry vote collection</button>}
             </div> : <div className="vote-grid">
               {round.playing_order.filter((player) => player.kind === "agent").map((player) => <button
                 key={player.id} type="button" className="vote-button" title={identityTitle(player.id, player.name)}
-                disabled={isVoting} onClick={() => handleVote(player.id)}>{displayName(player.id, player.name)}</button>)}
+                disabled={queuedCount > 0} onClick={() => handleVote(player.id)}>{displayName(player.id, player.name)}</button>)}
             </div>}
-            {voteResult && <div className="agent-votes">
-              <strong>Vote count</strong><ul>{voteResult.vote_counts.map((count) => <li key={count.player_id}>
+            {(voteResult || visibleVotes.length > 0 || pendingAgentIds.length > 0) && <div className="agent-votes">
+              {voteResult && <><strong>Vote count</strong><ul>{voteResult.vote_counts.map((count) => <li key={count.player_id}>
                 <span title={identityTitle(count.player_id, count.player_name)}>{displayName(count.player_id, count.player_name)}</span>
                 <p>{count.votes} vote{count.votes === 1 ? "" : "s"}</p>
-              </li>)}</ul>
-              <strong>Player votes</strong><ul>{voteResult.agent_votes.map((vote) => <li key={vote.voter_agent_id}>
+              </li>)}</ul></>}
+              <strong role="status">{voteResult ? "Player votes" : `Player votes · ${visibleVotes.length} of ${visibleVotes.length + pendingAgentIds.length} ready`}</strong>
+              <ul>{visibleVotes.map((vote) => <li key={vote.voter_agent_id}>
                 <span title={identityTitle(vote.voter_agent_id, vote.voter_agent_name)}>{displayName(vote.voter_agent_id, vote.voter_agent_name)}</span>
-                <p title={identityTitle(null, vote.voted_for)}>{displayName(null, vote.voted_for)}</p>
+                <p title={identityTitle(vote.voted_for, vote.voted_for)}>{displayName(vote.voted_for, vote.voted_for)}</p>
+              </li>)}{pendingAgentIds.map((id) => <li key={id}>
+                <span title={identityTitle(id, id)}>{displayName(id, id)}</span><p>Waiting…</p>
               </li>)}</ul>
             </div>}
           </section>}
@@ -396,13 +606,18 @@ function TypingDots() {
   return <span className="typing-dots" aria-hidden="true"><span /><span /><span /></span>;
 }
 
-function ChatMessage({ name, originalName, human = false, children }: {
-  name: string; originalName: string; human?: boolean; children: React.ReactNode;
+function ChatMessage({ name, originalName, human = false, addressedToYou = false, sourceKey, replyAction, children }: {
+  name: string; originalName: string; human?: boolean; addressedToYou?: boolean;
+  sourceKey?: string; replyAction?: React.ReactNode; children: React.ReactNode;
 }) {
-  return <li className={`chat-message ${human ? "human" : "agent"}`}>
+  return <li className={`chat-message ${human ? "human" : "agent"}${addressedToYou ? " addressed-to-you" : ""}`}
+    id={sourceKey ? `chat-${sourceKey}` : undefined} tabIndex={sourceKey ? -1 : undefined}>
     <div className="chat-avatar" aria-hidden="true">{name[0]}</div>
     <div className="chat-bubble">
-      <strong title={originalName === name ? undefined : `Original name: ${originalName}`}>{name}</strong>
+      <div className="chat-message-header">
+        <strong title={originalName === name ? undefined : `Original name: ${originalName}`}>{name}</strong>
+        {replyAction}
+      </div>
       {children}
     </div>
   </li>;

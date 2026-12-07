@@ -1,0 +1,408 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "source": "C:\\Users\\ltkie\\Documents\\Projects\\llmposter\\experiments\\artifacts\\debate_history_replay\\20261206\\rounds.json",
+  "rounds": {
+    "r1": {
+      "target": {
+        "requests": [
+          {
+            "voter": "p1",
+            "http_status": 200,
+            "provider": "Reka",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00254328,
+            "ballot": {
+              "target_id": "p3"
+            },
+            "seconds": 77.57158119999804
+          },
+          {
+            "voter": "p2",
+            "http_status": 200,
+            "provider": "CoreWeave",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.0024266,
+            "ballot": {
+              "target_id": "p3"
+            },
+            "seconds": 20.54580600000918
+          },
+          {
+            "voter": "p3",
+            "http_status": 200,
+            "provider": "Wafer",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00035554,
+            "ballot": {
+              "target_id": "p4"
+            },
+            "seconds": 4.7381259000103455
+          },
+          {
+            "voter": "p5",
+            "http_status": 200,
+            "provider": "Particle AI",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00497639,
+            "ballot": {
+              "target_id": "p3"
+            },
+            "seconds": 42.918910599983064
+          }
+        ],
+        "targets": {
+          "p1": "p3",
+          "p2": "p3",
+          "p3": "p4",
+          "p5": "p3"
+        },
+        "group_target": "p3",
+        "seconds": 84.72804139999789
+      },
+      "probability": {
+        "requests": [
+          {
+            "voter": "p1",
+            "http_status": 200,
+            "provider": "Makora",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00061472,
+            "ballot": {
+              "probabilities": {
+                "p2": 0.15,
+                "p3": 0.2,
+                "p4": 0.5,
+                "p5": 0.15
+              }
+            },
+            "seconds": 0.967045400000643
+          },
+          {
+            "voter": "p2",
+            "http_status": 200,
+            "provider": "Particle AI",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00449669,
+            "ballot": {
+              "probabilities": {
+                "p1": 0.08,
+                "p3": 0.5,
+                "p4": 0.3,
+                "p5": 0.12
+              }
+            },
+            "seconds": 31.806074499996612
+          },
+          {
+            "voter": "p3",
+            "http_status": 200,
+            "provider": "InferenceNet",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.002369585,
+            "ballot": {
+              "probabilities": {
+                "p1": 0.1,
+                "p2": 0.2,
+                "p4": 0.6,
+                "p5": 0.1
+              }
+            },
+            "seconds": 63.90100720000919
+          },
+          {
+            "voter": "p5",
+            "http_status": 200,
+            "provider": "Wafer",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.001797814,
+            "ballot": {
+              "probabilities": {
+                "p1": 0.07,
+                "p2": 0.14,
+                "p3": 0.57,
+                "p4": 0.22
+              }
+            },
+            "seconds": 125.19197419998818
+          }
+        ],
+        "targets": {
+          "p1": "p4",
+          "p2": "p3",
+          "p3": "p4",
+          "p5": "p3"
+        },
+        "group_target": null,
+        "seconds": 125.69563350002863
+      }
+    },
+    "r2": {
+      "target": {
+        "requests": [
+          {
+            "voter": "p1",
+            "http_status": 200,
+            "provider": "CoreWeave",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.0019439,
+            "ballot": {
+              "target_id": "p5"
+            },
+            "seconds": 14.418054000008851
+          },
+          {
+            "voter": "p2",
+            "http_status": 200,
+            "provider": "DigitalOcean",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.0006109875,
+            "ballot": {
+              "target_id": "p5"
+            },
+            "seconds": 5.1488700000045355
+          },
+          {
+            "voter": "p3",
+            "http_status": 200,
+            "provider": "River",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.0005606,
+            "ballot": {
+              "target_id": "p5"
+            },
+            "seconds": 2.3110111999849323
+          },
+          {
+            "voter": "p4",
+            "http_status": 200,
+            "provider": "Makora",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00077003,
+            "ballot": {
+              "target_id": "p5"
+            },
+            "seconds": 5.77177490000031
+          }
+        ],
+        "targets": {
+          "p1": "p5",
+          "p2": "p5",
+          "p3": "p5",
+          "p4": "p5"
+        },
+        "group_target": "p5",
+        "seconds": 17.100085300015053
+      },
+      "probability": {
+        "requests": [
+          {
+            "voter": "p1",
+            "http_status": 200,
+            "provider": "CoreWeave",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00388854,
+            "ballot": {
+              "probabilities": {
+                "p2": 0.12,
+                "p3": 0.08,
+                "p4": 0.2,
+                "p5": 0.6
+              }
+            },
+            "seconds": 46.09434080001665
+          },
+          {
+            "voter": "p2",
+            "http_status": 200,
+            "provider": "River",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00120132,
+            "ballot": {
+              "probabilities": {
+                "p1": 0.08,
+                "p3": 0.07,
+                "p4": 0.2,
+                "p5": 0.65
+              }
+            },
+            "seconds": 9.944592999992892
+          },
+          {
+            "voter": "p3",
+            "http_status": 200,
+            "provider": "Particle AI",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00096694,
+            "ballot": {
+              "probabilities": {
+                "p1": 0.1,
+                "p2": 0.1,
+                "p4": 0.25,
+                "p5": 0.55
+              }
+            },
+            "seconds": 3.8130513000069186
+          },
+          {
+            "voter": "p4",
+            "http_status": 200,
+            "provider": "Crusoe",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00133452,
+            "ballot": {
+              "probabilities": {
+                "p1": 0.08,
+                "p2": 0.1,
+                "p3": 0.07,
+                "p5": 0.75
+              }
+            },
+            "seconds": 15.761276199977146
+          }
+        ],
+        "targets": {
+          "p1": "p5",
+          "p2": "p5",
+          "p3": "p5",
+          "p4": "p5"
+        },
+        "group_target": "p5",
+        "seconds": 46.5564942000201
+      }
+    },
+    "r3": {
+      "probability": {
+        "requests": [
+          {
+            "voter": "p1",
+            "http_status": 200,
+            "provider": "Wafer",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.000804126,
+            "ballot": {
+              "probabilities": {
+                "p2": 0.17,
+                "p3": 0.48,
+                "p4": 0.1,
+                "p5": 0.25
+              }
+            },
+            "seconds": 41.471096299996134
+          },
+          {
+            "voter": "p2",
+            "http_status": 200,
+            "provider": "CoreWeave",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.0023709,
+            "ballot": {
+              "probabilities": {
+                "p1": 0.05,
+                "p3": 0.25,
+                "p4": 0.55,
+                "p5": 0.15
+              }
+            },
+            "seconds": 23.868080499989446
+          },
+          {
+            "voter": "p4",
+            "http_status": 200,
+            "provider": "Particle AI",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00249671,
+            "ballot": {
+              "probabilities": {
+                "p1": 0.15,
+                "p2": 0.1,
+                "p3": 0.5,
+                "p5": 0.25
+              }
+            },
+            "seconds": 20.442223499994725
+          },
+          {
+            "voter": "p5",
+            "http_status": 200,
+            "provider": "Reka",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00154182,
+            "ballot": {
+              "probabilities": {
+                "p1": 0.1,
+                "p2": 0.1,
+                "p3": 0.55,
+                "p4": 0.25
+              }
+            },
+            "seconds": 38.583668200008105
+          }
+        ],
+        "targets": {
+          "p1": "p3",
+          "p2": "p4",
+          "p4": "p3",
+          "p5": "p3"
+        },
+        "group_target": "p3",
+        "seconds": 42.88995660000364
+      },
+      "target": {
+        "requests": [
+          {
+            "voter": "p1",
+            "http_status": 200,
+            "provider": "Particle AI",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00488147,
+            "ballot": {
+              "target_id": "p4"
+            },
+            "seconds": 41.772165800008224
+          },
+          {
+            "voter": "p2",
+            "http_status": 200,
+            "provider": "Together",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.0016863125,
+            "ballot": {
+              "target_id": "p4"
+            },
+            "seconds": 8.206062699988252
+          },
+          {
+            "voter": "p4",
+            "http_status": 200,
+            "provider": "Fireworks",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.0006388,
+            "ballot": {
+              "target_id": "p3"
+            },
+            "seconds": 1.9372879000147805
+          },
+          {
+            "voter": "p5",
+            "http_status": 200,
+            "provider": "Particle AI",
+            "model": "z-ai/glm-5.3-flash",
+            "cost": 0.00488207,
+            "ballot": {
+              "target_id": "p3"
+            },
+            "seconds": 46.13257670000894
+          }
+        ],
+        "targets": {
+          "p1": "p4",
+          "p2": "p4",
+          "p4": "p3",
+          "p5": "p3"
+        },
+        "group_target": null,
+        "seconds": 47.39859470000374
+      }
+    }
+  }
+}

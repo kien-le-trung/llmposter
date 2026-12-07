@@ -1,0 +1,14 @@
+[
+  {"id":"r1-sundial","round":"r1","at":15,"agent":"p3","kind":"older","expected":[6],"task":"Answer the new question about the sundial consistently with its earlier explanation."},
+  {"id":"r1-reign","round":"r1","at":18,"agent":"p1","kind":"recent","expected":[11],"task":"Explain whether the clue denotes the historical category or a labeled example within it."},
+  {"id":"r1-prehistoric","round":"r1","at":19,"agent":"p5","kind":"older","expected":[1],"task":"Answer the direct question about whether the clue is a named span or something within it."},
+  {"id":"r1-moment","round":"r1","at":25,"agent":"p2","kind":"older","expected":[16],"task":"Address the objection that the clue denotes too short a duration and explain the intended contrast."},
+  {"id":"r2-landmark","round":"r2","at":15,"agent":"p1","kind":"older","expected":[1],"task":"Answer whether the landmark connects through its physical location or through symbolism."},
+  {"id":"r2-weather","round":"r2","at":16,"agent":"p2","kind":"older","expected":[4],"task":"Explain the regional link behind the weather clue without confirming a candidate answer."},
+  {"id":"r2-river-control","round":"r2","at":18,"agent":"p3","kind":"recent","expected":[13],"task":"Answer how the river anchors the clues using public geography."},
+  {"id":"r2-river-repeated","round":"r2","at":32,"agent":"p3","kind":"older","expected":[6,13],"task":"Respond to the claim the river has not been explained, using the earlier exchange and clarifying geography versus cultural reach."},
+  {"id":"r3-lateral","round":"r3","at":22,"agent":"p4","kind":"older","expected":[9],"task":"Answer whether the relationship clue stays within a generation or crosses generations."},
+  {"id":"r3-counterpart","round":"r3","at":24,"agent":"p1","kind":"recent","expected":[19],"task":"Clarify which side of the relationship the clue describes and whether a counterpart is visible."},
+  {"id":"r3-link","round":"r3","at":33,"agent":"p4","kind":"older","expected":[9,23],"task":"Explain the connection between the lateral bond and the target concept without asking for or naming the answer."},
+  {"id":"r3-age","round":"r3","at":35,"agent":"p5","kind":"older","expected":[18,28],"task":"Recognize that the human already explained the age connection, then address the new question or redirect it to the clue's author."}
+]

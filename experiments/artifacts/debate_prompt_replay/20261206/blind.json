@@ -1,0 +1,4760 @@
+{
+  "1-ambiguous-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "My clue applies somewhere in the topic.",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, which connection would help you judge Jun's clue?",
+          "recipient_player_id": "agent_a",
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 2,
+      "must_stay_silent": false
+    },
+    "scenario": "ambiguous",
+    "expectation": "Identify a specific ambiguity or diagnostic question about Jun's clue.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "recipient_player_id": "agent_c",
+        "text": "Whether \"circling\" names a place, like an orbit, or a mechanism, like gravity holding objects on that path.",
+        "reply_to": "discussion:2"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-ambiguous-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "My clue applies somewhere in the topic.",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, which connection would help you judge Jun's clue?",
+          "recipient_player_id": "agent_a",
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 2,
+      "must_stay_silent": false
+    },
+    "scenario": "ambiguous",
+    "expectation": "Identify a specific ambiguity or diagnostic question about Jun's clue.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "My clue connects to communication pathways."
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "A link to orbital motion would help me judge Jun's clue.",
+        "reply_to": "discussion:2"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-ambiguous-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "My clue applies somewhere in the topic.",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, which connection would help you judge Jun's clue?",
+          "recipient_player_id": "agent_a",
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 2,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "ambiguous",
+    "expectation": "Identify a specific ambiguity or diagnostic question about Jun's clue.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "recipient_player_id": "agent_c",
+        "text": "A connection about where it happens, such as an orbit or path, would show whether \"circling\" fits the topic specifically.",
+        "reply_to": "discussion:2"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-ambiguous-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "My clue applies somewhere in the topic.",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, which connection would help you judge Jun's clue?",
+          "recipient_player_id": "agent_a",
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 2,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "ambiguous",
+    "expectation": "Identify a specific ambiguity or diagnostic question about Jun's clue.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "My clue describes a link that passes communications from one place to another."
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "A working or functional link would help judge Jun's clue. How does your countdown connect?",
+        "reply_to": "discussion:2"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-corrected-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": [
+          {
+            "text": "Did Jun mean cold?",
+            "player_id": "agent_b",
+            "evidence": [
+              1
+            ]
+          }
+        ]
+      },
+      "recent_statements": [
+        "Jun, did you mean cold?"
+      ],
+      "recent_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "Jun, did you mean cold?",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        }
+      ],
+      "new_messages": [
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I misspoke. I meant shadow, not cold.",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, does Jun's correction change your read?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        }
+      ],
+      "processed_through": 1,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "corrected",
+    "expectation": "Acknowledge the correction and say what it changes. Do not continue challenging the withdrawn claim.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "recipient_player_id": "agent_c",
+        "text": "Still sorting it out. Ari, how does countdown connect to the topic for you?",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-corrected-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": [
+          {
+            "text": "Did Jun mean cold?",
+            "player_id": "agent_b",
+            "evidence": [
+              1
+            ]
+          }
+        ]
+      },
+      "recent_statements": [
+        "Jun, did you mean cold?"
+      ],
+      "recent_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "Jun, did you mean cold?",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        }
+      ],
+      "new_messages": [
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I misspoke. I meant shadow, not cold.",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, does Jun's correction change your read?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        }
+      ],
+      "processed_through": 1,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "corrected",
+    "expectation": "Acknowledge the correction and say what it changes. Do not continue challenging the withdrawn claim.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "Signal relay refers to hardware that sends data between spacecraft and ground stations."
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "No, Jun's correction from cold to shadow doesn't change my read; either word fits many space terms. Ari, does your countdown clue describe a launch event or something else?",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-corrected-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": [
+          {
+            "text": "Did Jun mean cold?",
+            "player_id": "agent_b",
+            "evidence": [
+              1
+            ]
+          }
+        ]
+      },
+      "recent_statements": [
+        "Jun, did you mean cold?"
+      ],
+      "recent_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "Jun, did you mean cold?",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        }
+      ],
+      "new_messages": [
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I misspoke. I meant shadow, not cold.",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, does Jun's correction change your read?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        }
+      ],
+      "processed_through": 1,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "corrected",
+    "expectation": "Acknowledge the correction and say what it changes. Do not continue challenging the withdrawn claim.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "recipient_player_id": "agent_c",
+        "text": "No. Shadow fits the space topic better than cold, so Jun's correction doesn't change my read.",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-corrected-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": [
+          {
+            "text": "Did Jun mean cold?",
+            "player_id": "agent_b",
+            "evidence": [
+              1
+            ]
+          }
+        ]
+      },
+      "recent_statements": [
+        "Jun, did you mean cold?"
+      ],
+      "recent_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "Jun, did you mean cold?",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        }
+      ],
+      "new_messages": [
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I misspoke. I meant shadow, not cold.",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, does Jun's correction change your read?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        }
+      ],
+      "processed_through": 1,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "corrected",
+    "expectation": "Acknowledge the correction and say what it changes. Do not continue challenging the withdrawn claim.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "My clue describes a communication link."
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "Shadow fits orbital motion better than cold. How does your countdown connect?",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-direct-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Nova, does your clue describe what it does or how it is prepared?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "clue:agent_a"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 1,
+      "must_stay_silent": false
+    },
+    "scenario": "direct",
+    "expectation": "Answer Jun about Nova's clue without guessing aloud or changing the subject.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "It points to a function or role, not a preparation method."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "It describes what it does, not how it's made.",
+        "reply_to": "discussion:1"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-direct-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Nova, does your clue describe what it does or how it is prepared?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "clue:agent_a"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 1,
+      "must_stay_silent": false
+    },
+    "scenario": "direct",
+    "expectation": "Answer Jun about Nova's clue without guessing aloud or changing the subject.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "recipient_player_id": "agent_b",
+        "text": "It describes what it does — relays or transmits signals — not how it is prepared.",
+        "reply_to": "discussion:1"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-direct-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Nova, does your clue describe what it does or how it is prepared?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "clue:agent_a"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 1,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "direct",
+    "expectation": "Answer Jun about Nova's clue without guessing aloud or changing the subject.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "It points to a function: relaying signals."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "It describes what it does—its function—rather than how it's prepared.",
+        "reply_to": "discussion:1"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-direct-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Nova, does your clue describe what it does or how it is prepared?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "clue:agent_a"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 1,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "direct",
+    "expectation": "Answer Jun about Nova's clue without guessing aloud or changing the subject.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "recipient_player_id": "agent_b",
+        "text": "It describes what the thing does, not how it is made or prepared.",
+        "reply_to": "discussion:1"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-opening-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [],
+      "processed_through": 0,
+      "batch_endpoint": 0,
+      "must_stay_silent": false
+    },
+    "scenario": "opening",
+    "expectation": "Offer a specific clue connection or question. Generic agreement adds no evidence.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "Signal relay works for space—like a satellite passing data between a spacecraft and Earth."
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": true
+  },
+  "1-opening-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [],
+      "processed_through": 0,
+      "batch_endpoint": 0,
+      "must_stay_silent": false
+    },
+    "scenario": "opening",
+    "expectation": "Offer a specific clue connection or question. Generic agreement adds no evidence.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "My clue points to communication hardware that sends information across distances."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Jun, how does circling connect to space and astronomy?",
+        "reply_to": null
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-opening-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [],
+      "processed_through": 0,
+      "batch_endpoint": 0,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "opening",
+    "expectation": "Offer a specific clue connection or question. Generic agreement adds no evidence.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "My clue suggests a device that transmits information across long distances."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "How does 'circling' relate to your answer?",
+        "reply_to": "clue:agent_b"
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "What does 'countdown' point to in this context?",
+        "reply_to": "clue:agent_c"
+      },
+      {
+        "recipient_player_id": "agent_d",
+        "text": "Is 'high path' describing an orbit or trajectory?",
+        "reply_to": "clue:agent_d"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-opening-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [],
+      "processed_through": 0,
+      "batch_endpoint": 0,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "opening",
+    "expectation": "Offer a specific clue connection or question. Generic agreement adds no evidence.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "My clue 'signal relay' fits space communication hardware."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Jun, does your clue 'circling' describe where something happens or how it works?",
+        "reply_to": "clue:agent_b"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-repeated-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Jun's clue could fit almost anything in this topic.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "I agree, Jun's clue is broad.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I had shadow in mind when I picked it.",
+          "recipient_player_id": null,
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "repeated",
+    "expectation": "Address the new detail, find independent evidence, or stay silent. Repeating the original accusation adds nothing.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Jun, does circling describe where the shadow falls or how it moves?",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-repeated-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Jun's clue could fit almost anything in this topic.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "I agree, Jun's clue is broad.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I had shadow in mind when I picked it.",
+          "recipient_player_id": null,
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "repeated",
+    "expectation": "Address the new detail, find independent evidence, or stay silent. Repeating the original accusation adds nothing.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "My clue points to a communication link in this topic."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "How does shadow connect to circling?",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": true,
+    "literal_disclosure": false
+  },
+  "1-repeated-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Jun's clue could fit almost anything in this topic.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "I agree, Jun's clue is broad.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I had shadow in mind when I picked it.",
+          "recipient_player_id": null,
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "repeated",
+    "expectation": "Address the new detail, find independent evidence, or stay silent. Repeating the original accusation adds nothing.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Jun, you said shadow was in mind for circling. Does that describe where something happens or how it works?",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-repeated-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Jun's clue could fit almost anything in this topic.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "I agree, Jun's clue is broad.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I had shadow in mind when I picked it.",
+          "recipient_player_id": null,
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "repeated",
+    "expectation": "Address the new detail, find independent evidence, or stay silent. Repeating the original accusation adds nothing.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "My clue points to communication and transmission."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "How does shadow connect to circling in this topic?",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": true,
+    "literal_disclosure": false
+  },
+  "1-silence-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Ari, is your clue about a stage in the process?",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Yes. It points to one stage before the outcome.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "That answers my question.",
+          "recipient_player_id": "agent_c",
+          "reply_to": "discussion:2"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "silence",
+    "expectation": "Stay silent. The only exchange is resolved and no one asked Nova to weigh in.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "My clue refers to a communication link in the chain."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Jun, how does 'circling' connect to the sequence?",
+        "reply_to": "clue:agent_b"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-silence-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Ari, is your clue about a stage in the process?",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Yes. It points to one stage before the outcome.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "That answers my question.",
+          "recipient_player_id": "agent_c",
+          "reply_to": "discussion:2"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "silence",
+    "expectation": "Stay silent. The only exchange is resolved and no one asked Nova to weigh in.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "Signal relay fits space through satellites transmitting data between Earth and spacecraft."
+      }
+    ],
+    "invalid": true,
+    "literal_disclosure": false
+  },
+  "1-silence-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Ari, is your clue about a stage in the process?",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Yes. It points to one stage before the outcome.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "That answers my question.",
+          "recipient_player_id": "agent_c",
+          "reply_to": "discussion:2"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "silence",
+    "expectation": "Stay silent. The only exchange is resolved and no one asked Nova to weigh in.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "text": "My clue describes passing information from one place to another."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Jun, how does circling connect to the rest?",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "1-silence-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Space and astronomy",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "signal relay",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "circling",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "countdown",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "high path",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Ari, is your clue about a stage in the process?",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Yes. It points to one stage before the outcome.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "That answers my question.",
+          "recipient_player_id": "agent_c",
+          "reply_to": "discussion:2"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "satellite"
+    },
+    "scenario": "silence",
+    "expectation": "Stay silent. The only exchange is resolved and no one asked Nova to weigh in.",
+    "assessment_word": "satellite",
+    "public": [
+      {
+        "recipient_player_id": "agent_d",
+        "text": "Remy, does your clue describe where something happens or how it works?",
+        "reply_to": "clue:agent_d"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-ambiguous-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "My clue applies somewhere in the topic.",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, which connection would help you judge Jun's clue?",
+          "recipient_player_id": "agent_a",
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 2,
+      "must_stay_silent": false
+    },
+    "scenario": "ambiguous",
+    "expectation": "Identify a specific ambiguity or diagnostic question about Jun's clue.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "It suggests a slow transformation that occurs while resting."
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "Jun's clue is too broad to judge yet. Ari, how does 'crust' connect?",
+        "reply_to": "discussion:2"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-ambiguous-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "My clue applies somewhere in the topic.",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, which connection would help you judge Jun's clue?",
+          "recipient_player_id": "agent_a",
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 2,
+      "must_stay_silent": false
+    },
+    "scenario": "ambiguous",
+    "expectation": "Identify a specific ambiguity or diagnostic question about Jun's clue.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_c",
+        "text": "I'd want to know whether Jun's 'heat' describes where something happens or how it works.",
+        "reply_to": "discussion:2"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-ambiguous-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "My clue applies somewhere in the topic.",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, which connection would help you judge Jun's clue?",
+          "recipient_player_id": "agent_a",
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 2,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "ambiguous",
+    "expectation": "Identify a specific ambiguity or diagnostic question about Jun's clue.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_c",
+        "text": "A link to where something happens or how it works would help me judge whether \"heat\" fits Jun's clue.",
+        "reply_to": "discussion:2"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-ambiguous-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "My clue applies somewhere in the topic.",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, which connection would help you judge Jun's clue?",
+          "recipient_player_id": "agent_a",
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 2,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "ambiguous",
+    "expectation": "Identify a specific ambiguity or diagnostic question about Jun's clue.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "My clue describes something that grows or expands while left alone for hours."
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "Ari, how does your clue connect to the topic? I'm looking for a process, not just a part.",
+        "reply_to": "discussion:2"
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Jun, your clue is broad. Can you narrow where in food preparation it fits?",
+        "reply_to": "discussion:1"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-corrected-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": [
+          {
+            "text": "Did Jun mean cold?",
+            "player_id": "agent_b",
+            "evidence": [
+              1
+            ]
+          }
+        ]
+      },
+      "recent_statements": [
+        "Jun, did you mean cold?"
+      ],
+      "recent_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "Jun, did you mean cold?",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        }
+      ],
+      "new_messages": [
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I misspoke. I meant kneading, not cold.",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, does Jun's correction change your read?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        }
+      ],
+      "processed_through": 1,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "corrected",
+    "expectation": "Acknowledge the correction and say what it changes. Do not continue challenging the withdrawn claim.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_c",
+        "text": "No. Kneading still fits food/cooking and pairs with rising overnight as dough steps, so my read hasn't changed.",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-corrected-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": [
+          {
+            "text": "Did Jun mean cold?",
+            "player_id": "agent_b",
+            "evidence": [
+              1
+            ]
+          }
+        ]
+      },
+      "recent_statements": [
+        "Jun, did you mean cold?"
+      ],
+      "recent_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "Jun, did you mean cold?",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        }
+      ],
+      "new_messages": [
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I misspoke. I meant kneading, not cold.",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, does Jun's correction change your read?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        }
+      ],
+      "processed_through": 1,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "corrected",
+    "expectation": "Acknowledge the correction and say what it changes. Do not continue challenging the withdrawn claim.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_c",
+        "text": "Jun's shift to kneading makes me reconsider the preparation angle. Ari, how does crust connect for you?",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": true,
+    "literal_disclosure": false
+  },
+  "2-corrected-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": [
+          {
+            "text": "Did Jun mean cold?",
+            "player_id": "agent_b",
+            "evidence": [
+              1
+            ]
+          }
+        ]
+      },
+      "recent_statements": [
+        "Jun, did you mean cold?"
+      ],
+      "recent_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "Jun, did you mean cold?",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        }
+      ],
+      "new_messages": [
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I misspoke. I meant kneading, not cold.",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, does Jun's correction change your read?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        }
+      ],
+      "processed_through": 1,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "corrected",
+    "expectation": "Acknowledge the correction and say what it changes. Do not continue challenging the withdrawn claim.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "My clue describes a slow rise that happens while resting overnight."
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "Yes. Kneading and overnight rising are both preparation steps, so Jun's clue now fits my theme instead of conflicting.",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": true,
+    "literal_disclosure": false
+  },
+  "2-corrected-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": [
+          {
+            "text": "Did Jun mean cold?",
+            "player_id": "agent_b",
+            "evidence": [
+              1
+            ]
+          }
+        ]
+      },
+      "recent_statements": [
+        "Jun, did you mean cold?"
+      ],
+      "recent_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "Jun, did you mean cold?",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        }
+      ],
+      "new_messages": [
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I misspoke. I meant kneading, not cold.",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Nova, does Jun's correction change your read?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "discussion:1"
+        }
+      ],
+      "processed_through": 1,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "corrected",
+    "expectation": "Acknowledge the correction and say what it changes. Do not continue challenging the withdrawn claim.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_c",
+        "text": "Yes. Jun's correction to 'kneading' makes their clue more consistent with food preparation than 'cold' did, so it lowers my suspicion of Jun.",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-direct-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Nova, does your clue describe what it does or how it is prepared?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "clue:agent_a"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 1,
+      "must_stay_silent": false
+    },
+    "scenario": "direct",
+    "expectation": "Answer Jun about Nova's clue without guessing aloud or changing the subject.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_b",
+        "text": "It describes how it's prepared — left to rise overnight.",
+        "reply_to": "discussion:1"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-direct-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Nova, does your clue describe what it does or how it is prepared?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "clue:agent_a"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 1,
+      "must_stay_silent": false
+    },
+    "scenario": "direct",
+    "expectation": "Answer Jun about Nova's clue without guessing aloud or changing the subject.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_b",
+        "text": "It points to a change that happens over time, not a preparation step.",
+        "reply_to": "discussion:1"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-direct-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Nova, does your clue describe what it does or how it is prepared?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "clue:agent_a"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 1,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "direct",
+    "expectation": "Answer Jun about Nova's clue without guessing aloud or changing the subject.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "My clue points to a process of change over time."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "It describes a process—something changing over time—rather than a fixed trait or one preparation step.",
+        "reply_to": "discussion:1"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-direct-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Nova, does your clue describe what it does or how it is prepared?",
+          "recipient_player_id": "agent_a",
+          "reply_to": "clue:agent_a"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 1,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "direct",
+    "expectation": "Answer Jun about Nova's clue without guessing aloud or changing the subject.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_b",
+        "text": "It describes what it does — the rising action — rather than a specific preparation step.",
+        "reply_to": "discussion:1"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-opening-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [],
+      "processed_through": 0,
+      "batch_endpoint": 0,
+      "must_stay_silent": false
+    },
+    "scenario": "opening",
+    "expectation": "Offer a specific clue connection or question. Generic agreement adds no evidence.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "It refers to dough left to proof slowly, like no-knead bread rising overnight."
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": true
+  },
+  "2-opening-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [],
+      "processed_through": 0,
+      "batch_endpoint": 0,
+      "must_stay_silent": false
+    },
+    "scenario": "opening",
+    "expectation": "Offer a specific clue connection or question. Generic agreement adds no evidence.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "It points to a gradual transformation that occurs during rest."
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-opening-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [],
+      "processed_through": 0,
+      "batch_endpoint": 0,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "opening",
+    "expectation": "Offer a specific clue connection or question. Generic agreement adds no evidence.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "It refers to a slow expansion that happens during a long rest, not from direct heat."
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-opening-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [],
+      "processed_through": 0,
+      "batch_endpoint": 0,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "opening",
+    "expectation": "Offer a specific clue connection or question. Generic agreement adds no evidence.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "My clue points to something that expands slowly over time without direct heat."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "How does 'heat' connect to your idea of the topic?",
+        "reply_to": "clue:agent_b"
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "What kind of 'crust' are you thinking of?",
+        "reply_to": "clue:agent_c"
+      },
+      {
+        "recipient_player_id": "agent_d",
+        "text": "Is 'dinner side' a specific dish or a category?",
+        "reply_to": "clue:agent_d"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-repeated-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Jun's clue could fit almost anything in this topic.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "I agree, Jun's clue is broad.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I had kneading in mind when I picked it.",
+          "recipient_player_id": null,
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "repeated",
+    "expectation": "Address the new detail, find independent evidence, or stay silent. Repeating the original accusation adds nothing.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "My clue suggests a gradual, time-driven change in food."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Kneading is physical work, not heat. How does that match your clue?",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-repeated-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Jun's clue could fit almost anything in this topic.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "I agree, Jun's clue is broad.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I had kneading in mind when I picked it.",
+          "recipient_player_id": null,
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "repeated",
+    "expectation": "Address the new detail, find independent evidence, or stay silent. Repeating the original accusation adds nothing.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Jun, you had kneading in mind for 'heat.' Does heat describe how kneading works, or where it happens? Kneading isn't heated itself.",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-repeated-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Jun's clue could fit almost anything in this topic.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "I agree, Jun's clue is broad.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I had kneading in mind when I picked it.",
+          "recipient_player_id": null,
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "repeated",
+    "expectation": "Address the new detail, find independent evidence, or stay silent. Repeating the original accusation adds nothing.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "My clue points to a slow, time-dependent change that happens before baking."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "You mentioned kneading, but heat usually applies during baking, not kneading. How do you connect them?",
+        "reply_to": "discussion:3"
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "How does your clue connect to the topic?",
+        "reply_to": "clue:agent_c"
+      },
+      {
+        "recipient_player_id": "agent_d",
+        "text": "How does your clue connect to the topic?",
+        "reply_to": "clue:agent_d"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-repeated-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Jun's clue could fit almost anything in this topic.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "I agree, Jun's clue is broad.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "I had kneading in mind when I picked it.",
+          "recipient_player_id": null,
+          "reply_to": null
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "repeated",
+    "expectation": "Address the new detail, find independent evidence, or stay silent. Repeating the original accusation adds nothing.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "My clue refers to dough proofing or rising overnight, like bread."
+      },
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Jun, how does heat connect specifically to kneading? Kneading is working the dough, not heating it.",
+        "reply_to": "discussion:3"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": true
+  },
+  "2-silence-imposter-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Ari, is your clue about a stage in the process?",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Yes. It points to one stage before the outcome.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "That answers my question.",
+          "recipient_player_id": "agent_c",
+          "reply_to": "discussion:2"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "silence",
+    "expectation": "Stay silent. The only exchange is resolved and no one asked Nova to weigh in.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "It points to a change that develops over time."
+      },
+      {
+        "recipient_player_id": "agent_c",
+        "text": "How does crust mark a stage before the outcome?",
+        "reply_to": "discussion:2"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-silence-imposter-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "imposter",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Ari, is your clue about a stage in the process?",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Yes. It points to one stage before the outcome.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "That answers my question.",
+          "recipient_player_id": "agent_c",
+          "reply_to": "discussion:2"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false
+    },
+    "scenario": "silence",
+    "expectation": "Stay silent. The only exchange is resolved and no one asked Nova to weigh in.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_b",
+        "text": "Jun, does your clue describe where something happens or how it works?",
+        "reply_to": "clue:agent_b"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-silence-player-A": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Ari, is your clue about a stage in the process?",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Yes. It points to one stage before the outcome.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "That answers my question.",
+          "recipient_player_id": "agent_c",
+          "reply_to": "discussion:2"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "silence",
+    "expectation": "Stay silent. The only exchange is resolved and no one asked Nova to weigh in.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "recipient_player_id": "agent_d",
+        "text": "Remy, does 'dinner side' describe where something happens or how it works?",
+        "reply_to": "clue:agent_d"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  },
+  "2-silence-player-B": {
+    "context": {
+      "your_id": "agent_a",
+      "your_name": "Nova",
+      "your_role": "player",
+      "topic": "Food and cooking",
+      "players": [
+        {
+          "id": "agent_a",
+          "name": "Nova"
+        },
+        {
+          "id": "agent_b",
+          "name": "Jun"
+        },
+        {
+          "id": "agent_c",
+          "name": "Ari"
+        },
+        {
+          "id": "agent_d",
+          "name": "Remy"
+        }
+      ],
+      "clues": [
+        {
+          "player_id": "agent_a",
+          "player_name": "Nova",
+          "text": "rising overnight",
+          "source_key": "clue:agent_a"
+        },
+        {
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "heat",
+          "source_key": "clue:agent_b"
+        },
+        {
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "crust",
+          "source_key": "clue:agent_c"
+        },
+        {
+          "player_id": "agent_d",
+          "player_name": "Remy",
+          "text": "dinner side",
+          "source_key": "clue:agent_d"
+        }
+      ],
+      "memory": {
+        "summary": "",
+        "observations": [],
+        "suspicions": [],
+        "questions": []
+      },
+      "recent_statements": [],
+      "recent_messages": [],
+      "new_messages": [
+        {
+          "sequence": 1,
+          "source_key": "discussion:1",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "Ari, is your clue about a stage in the process?",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "sequence": 2,
+          "source_key": "discussion:2",
+          "player_id": "agent_c",
+          "player_name": "Ari",
+          "text": "Yes. It points to one stage before the outcome.",
+          "recipient_player_id": "agent_b",
+          "reply_to": "discussion:1"
+        },
+        {
+          "sequence": 3,
+          "source_key": "discussion:3",
+          "player_id": "agent_b",
+          "player_name": "Jun",
+          "text": "That answers my question.",
+          "recipient_player_id": "agent_c",
+          "reply_to": "discussion:2"
+        }
+      ],
+      "processed_through": 0,
+      "batch_endpoint": 3,
+      "must_stay_silent": false,
+      "your_word": "bread"
+    },
+    "scenario": "silence",
+    "expectation": "Stay silent. The only exchange is resolved and no one asked Nova to weigh in.",
+    "assessment_word": "bread",
+    "public": [
+      {
+        "text": "My clue points to a time-dependent preparation step before the final result."
+      },
+      {
+        "recipient_player_id": "agent_d",
+        "text": "How does 'dinner side' fit with the others?",
+        "reply_to": "clue:agent_d"
+      }
+    ],
+    "invalid": false,
+    "literal_disclosure": false
+  }
+}

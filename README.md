@@ -254,7 +254,9 @@ The debate timer continues while the pop-up is open. Previously collected
 browser-only responses are not automatically uploaded.
 
 Each AI runs a LangGraph debate turn: prepare a private snapshot, generate a
-structured memory update plus a comment or `null`, and validate the output.
+structured memory update plus an optional remark about its own clue and up to one
+reply per other player, and validate the output. Each item appears as a separate
+bubble, with a 200-character limit per bubble and 500 characters per AI turn.
 The backend schedules an opening turn, then reacts to messages from other players
 with a 500 ms debounce and a two-second cooldown after each attempt. After ten
 seconds of silence (or since its latest completed attempt), an AI can reconsider
@@ -271,7 +273,7 @@ Each player retains bounded private observations, beliefs, questions, and recent
 statements for this round. Requests include that memory, the last eight processed
 messages, and at most sixteen unseen messages. Catch-up turns update memory while
 remaining silent. The backend advances memory only through messages actually
-supplied, after successfully persisting any public comment. Voting still uses the
+supplied, after successfully persisting the public bubbles for that turn together. Voting still uses the
 full public transcript. Memory is compressed model output, so it may lose detail;
 the persisted public transcript remains authoritative.
 
@@ -282,18 +284,24 @@ Private graph tracing is disabled. Enable INFO logging for
 prompt size, snapshot lag, and result metadata without private prompts or memory.
 Latency improvement has not been benchmarked.
 The browser polls every 500 ms using ordinary HTTP requests. There are no
-WebSockets, token streams, or message queues. Live model latency is unmeasured.
+WebSockets, token streams, or server-side message queues. Live model latency is unmeasured.
 
 Each AI sees its own role, the shared topic, public identities, clues, and
 published discussion. Votes use the configured OpenRouter model.
+Use **Reply** on another player's clue or debate message to quote it in the composer.
+A quote in the transcript jumps to its source. Replies addressed to you are highlighted.
 The timer closes discussion immediately; unsent human text stays as a draft.
+The browser reveals one AI message every three seconds. Your message appears as soon
+as you send it, and queued AI messages appear below it. Use the queued-messages button
+to reveal the backlog. Voting opens after the remaining messages are visible.
 New messages scroll into view only when the reader is already near the bottom.
 
 `POST /rounds` retains `include_human: false` for AI-only experiments; these rounds also require discussion and explicitly requested LLM voting. The experiment runner defaults to a 180-second polling timeout. Round responses
 include a `discussion` object. `POST /rounds/{id}/discussion` accepts
-`{"text":"your comment"}` (up to 500 characters); authorship is determined by the
-server. The former action/player-ID parameters and raised-hand/floor fields
-have been removed. Existing discussion tables need no migration for free flow.
+`{"text":"your comment"}` (up to 500 characters) with an optional `reply_to`
+of `clue:<player_id>` or `discussion:<sequence>`. The server derives authorship
+and the reply recipient. Migration `0006_discussion_replies` adds nullable reply
+metadata to existing discussion messages.
 
 The backend Docker image runs `python -m alembic upgrade head` before starting
 Uvicorn. Migration failures prevent the server from starting. Set the hosting

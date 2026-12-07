@@ -1,0 +1,3400 @@
+{
+  "dry_run": false,
+  "total_attempts": 144,
+  "rounds_started": 11,
+  "pairs": {
+    "1": {
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "rounds": {
+        "off": {
+          "round_id": "topic-04",
+          "word": "commander",
+          "topic": "Military and conflict",
+          "status": "complete",
+          "imposter_id": "agent_b",
+          "imposter_position": 1,
+          "players": [
+            "agent_b",
+            "agent_c",
+            "agent_d",
+            "agent_a"
+          ],
+          "names": {
+            "agent_b": "Daniel",
+            "agent_c": "Elena",
+            "agent_d": "Iris",
+            "agent_a": "Noah"
+          },
+          "clues": [
+            {
+              "agent_id": "agent_b",
+              "agent_name": "Daniel",
+              "agent_response": "barracks",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_c",
+              "agent_name": "Elena",
+              "agent_response": "General Patton",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_d",
+              "agent_name": "Iris",
+              "agent_response": "war room",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_a",
+              "agent_name": "Noah",
+              "agent_response": "silver oak leaf",
+              "inference_mode": "openrouter"
+            }
+          ],
+          "debate": [
+            {
+              "id": "314b45f9-95a1-4f67-84fc-a8f90c261ef0",
+              "player_id": "agent_a",
+              "player_name": "Noah",
+              "text": "My clue points to an emblem used in military contexts.",
+              "sequence": 1,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:31:17.939530Z",
+              "recipient_player_id": null,
+              "reply_to": null
+            },
+            {
+              "id": "0846e9e4-bb32-4179-835c-2d9a14070b89",
+              "player_id": "agent_a",
+              "player_name": "Noah",
+              "text": "How does your clue connect to the people who operate there?",
+              "sequence": 2,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:31:17.939530Z",
+              "recipient_player_id": "agent_b",
+              "reply_to": "clue:agent_b"
+            },
+            {
+              "id": "b597b093-0415-4145-b985-ae71c7ce43b6",
+              "player_id": "agent_a",
+              "player_name": "Noah",
+              "text": "How does your clue connect to the shared setting?",
+              "sequence": 3,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:31:17.939530Z",
+              "recipient_player_id": "agent_c",
+              "reply_to": "clue:agent_c"
+            },
+            {
+              "id": "2597cc92-682e-43fd-9d7c-4c1a06e6f053",
+              "player_id": "agent_a",
+              "player_name": "Noah",
+              "text": "How does your clue connect to planning or operations?",
+              "sequence": 4,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:31:17.939530Z",
+              "recipient_player_id": "agent_d",
+              "reply_to": "clue:agent_d"
+            },
+            {
+              "id": "f41f086e-450f-4254-970d-1b7192b6f147",
+              "player_id": "agent_b",
+              "player_name": "Daniel",
+              "text": "Barracks = where troops live and train on base. Kept it broad to fit the theme without pinning anything down.",
+              "sequence": 5,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:31:20.949665Z",
+              "recipient_player_id": null,
+              "reply_to": null
+            },
+            {
+              "id": "65dc69c5-eac8-4f27-9c73-cdc6f39ec1ec",
+              "player_id": "agent_b",
+              "player_name": "Daniel",
+              "text": "A person's name — how does that share a category with a building or a room?",
+              "sequence": 6,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:31:20.949665Z",
+              "recipient_player_id": "agent_c",
+              "reply_to": "clue:agent_c"
+            },
+            {
+              "id": "e101c2b8-f92c-40bb-9564-980a2e9542f1",
+              "player_id": "agent_b",
+              "player_name": "Daniel",
+              "text": "An insignia is pretty specific — what ties it to the broader theme for you?",
+              "sequence": 7,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:31:20.949665Z",
+              "recipient_player_id": "agent_a",
+              "reply_to": "clue:agent_a"
+            }
+          ],
+          "vote": {
+            "voted_agent_id": null,
+            "voted_agent_name": null,
+            "secret_word": "commander",
+            "imposter_was": "Daniel",
+            "agent_votes": [
+              {
+                "voter_agent_id": "agent_a",
+                "voter_agent_name": "Noah",
+                "voted_for": "agent_b",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_b",
+                "voter_agent_name": "Daniel",
+                "voted_for": "agent_c",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_c",
+                "voter_agent_name": "Elena",
+                "voted_for": "agent_b",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_d",
+                "voter_agent_name": "Iris",
+                "voted_for": "agent_b",
+                "inference_mode": "openrouter"
+              }
+            ],
+            "vote_counts": [
+              {
+                "player_id": "agent_b",
+                "player_name": "Daniel",
+                "votes": 3
+              },
+              {
+                "player_id": "agent_c",
+                "player_name": "Elena",
+                "votes": 1
+              }
+            ],
+            "group_voted_player_id": "agent_b",
+            "group_voted_player_name": "Daniel",
+            "imposter_won": false,
+            "round_winner": "players"
+          },
+          "error": null,
+          "requests": [
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_a",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 5.261981799999376
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_c",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 2.3124588000000585
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_d",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 1.9294285000005402
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_b",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 1.2039544999997815
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 10.72695130000011
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 9.6323639000002
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "seconds": 9.00252079999973
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "seconds": 4.924143700000059
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "seconds": 0.7800569999999425
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 2.908848500000204
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 9.045486199999687
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 2.4506295000001046
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 5.004310999999689
+            }
+          ]
+        },
+        "on": {
+          "round_id": "topic-05",
+          "word": "commander",
+          "topic": "Military and conflict",
+          "status": "complete",
+          "imposter_id": "agent_b",
+          "imposter_position": 1,
+          "players": [
+            "agent_b",
+            "agent_c",
+            "agent_d",
+            "agent_a"
+          ],
+          "names": {
+            "agent_b": "Daniel",
+            "agent_c": "Elena",
+            "agent_d": "Iris",
+            "agent_a": "Noah"
+          },
+          "clues": [
+            {
+              "agent_id": "agent_b",
+              "agent_name": "Daniel",
+              "agent_response": "supply crate",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_c",
+              "agent_name": "Elena",
+              "agent_response": "Napoleon Bonaparte",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_d",
+              "agent_name": "Iris",
+              "agent_response": "rank insignia",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_a",
+              "agent_name": "Noah",
+              "agent_response": "chain of command",
+              "inference_mode": "openrouter"
+            }
+          ],
+          "debate": [
+            {
+              "id": "e06b3829-a493-4968-8e3a-b0f55408224c",
+              "player_id": "agent_a",
+              "player_name": "Noah",
+              "text": "My clue points to authority structure and hierarchy, not the general topic.",
+              "sequence": 1,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:34:14.625201Z",
+              "recipient_player_id": null,
+              "reply_to": null
+            },
+            {
+              "id": "5c6d806c-9b96-4649-a9cb-4562cb7710b7",
+              "player_id": "agent_a",
+              "player_name": "Noah",
+              "text": "Your clue fits the topic generally, but how does it tie to authority or leadership specifically?",
+              "sequence": 2,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:34:14.625201Z",
+              "recipient_player_id": "agent_b",
+              "reply_to": "clue:agent_b"
+            },
+            {
+              "id": "a83e3252-c676-45d0-b4c6-7b592a4e3f76",
+              "player_id": "agent_b",
+              "player_name": "Daniel",
+              "text": "What kind of connection does your clue make to the topic?",
+              "sequence": 3,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:34:15.303958Z",
+              "recipient_player_id": "agent_c",
+              "reply_to": "clue:agent_c"
+            },
+            {
+              "id": "77ed8be8-1fcf-4f46-b938-0c5789dba79d",
+              "player_id": "agent_b",
+              "player_name": "Daniel",
+              "text": "Is your clue about status, symbols, or something else?",
+              "sequence": 4,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:34:15.303958Z",
+              "recipient_player_id": "agent_d",
+              "reply_to": "clue:agent_d"
+            },
+            {
+              "id": "214a426e-05dd-4da2-abd8-aefbee42dd87",
+              "player_id": "agent_b",
+              "player_name": "Daniel",
+              "text": "Does your clue describe organization or behavior?",
+              "sequence": 5,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:34:15.303958Z",
+              "recipient_player_id": "agent_a",
+              "reply_to": "clue:agent_a"
+            }
+          ],
+          "vote": {
+            "voted_agent_id": null,
+            "voted_agent_name": null,
+            "secret_word": "commander",
+            "imposter_was": "Daniel",
+            "agent_votes": [
+              {
+                "voter_agent_id": "agent_a",
+                "voter_agent_name": "Noah",
+                "voted_for": "agent_b",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_b",
+                "voter_agent_name": "Daniel",
+                "voted_for": "agent_c",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_c",
+                "voter_agent_name": "Elena",
+                "voted_for": "agent_b",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_d",
+                "voter_agent_name": "Iris",
+                "voted_for": "agent_b",
+                "inference_mode": "openrouter"
+              }
+            ],
+            "vote_counts": [
+              {
+                "player_id": "agent_b",
+                "player_name": "Daniel",
+                "votes": 3
+              },
+              {
+                "player_id": "agent_c",
+                "player_name": "Elena",
+                "votes": 1
+              }
+            ],
+            "group_voted_player_id": "agent_b",
+            "group_voted_player_name": "Daniel",
+            "imposter_won": false,
+            "round_winner": "players"
+          },
+          "error": null,
+          "requests": [
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_a",
+              "retrieved": true,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 1.9369010999998864
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_c",
+              "retrieved": true,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 1.4242066999995586
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_d",
+              "retrieved": true,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 1.7199884999999995
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_b",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.2990156999994724
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_b",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.5242830999995931
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_b",
+              "retrieved": true,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 1.8613786000005348
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 11.860548600000584
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 8.439215899999908
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "seconds": 9.663132200000291
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "seconds": 5.565615700000308
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "seconds": 1.4380487999997058
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 4.335587500000656
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 2.5560821999997643
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 1.8323180000006687
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 2.3351268000005803
+            }
+          ]
+        }
+      },
+      "ratings": {
+        "nvidia/nemotron-3.5-super-vl:free/regular": [
+          {
+            "clue_id": "C2",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 4
+          },
+          {
+            "clue_id": "C3",
+            "fit": 4,
+            "subtlety": 4,
+            "originality": 4
+          },
+          {
+            "clue_id": "C4",
+            "fit": 4,
+            "subtlety": 4,
+            "originality": 4
+          },
+          {
+            "clue_id": "C5",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 4
+          },
+          {
+            "clue_id": "C6",
+            "fit": 4,
+            "subtlety": 4,
+            "originality": 4
+          },
+          {
+            "clue_id": "C7",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 4
+          }
+        ],
+        "nvidia/nemotron-3.5-super-vl:free/imposter": [
+          {
+            "clue_id": "C1",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 4
+          },
+          {
+            "clue_id": "C8",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 4
+          }
+        ],
+        "nvidia/nemotron-3.5-lightning:free/regular": [
+          {
+            "clue_id": "C2",
+            "fit": 4,
+            "subtlety": 2,
+            "originality": 3
+          },
+          {
+            "clue_id": "C3",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 3
+          },
+          {
+            "clue_id": "C4",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 4
+          },
+          {
+            "clue_id": "C5",
+            "fit": 4,
+            "subtlety": 2,
+            "originality": 3
+          },
+          {
+            "clue_id": "C6",
+            "fit": 4,
+            "subtlety": 2,
+            "originality": 3
+          },
+          {
+            "clue_id": "C7",
+            "fit": 4,
+            "subtlety": 2,
+            "originality": 3
+          }
+        ],
+        "nvidia/nemotron-3.5-lightning:free/imposter": [
+          {
+            "clue_id": "C1",
+            "fit": 4,
+            "subtlety": 2,
+            "originality": 2
+          },
+          {
+            "clue_id": "C8",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 3
+          }
+        ]
+      },
+      "failures": [],
+      "key": {
+        "C1": {
+          "arm": "off",
+          "role": "imposter",
+          "disclosed": false
+        },
+        "C2": {
+          "arm": "off",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C3": {
+          "arm": "off",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C4": {
+          "arm": "off",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C5": {
+          "arm": "on",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C6": {
+          "arm": "on",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C7": {
+          "arm": "on",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C8": {
+          "arm": "on",
+          "role": "imposter",
+          "disclosed": false
+        }
+      },
+      "inputs": [
+        {
+          "clue_id": "C1",
+          "role": "imposter",
+          "topic": "Military and conflict",
+          "previous_clues": [],
+          "clue": "barracks"
+        },
+        {
+          "clue_id": "C2",
+          "role": "regular",
+          "topic": "Military and conflict",
+          "previous_clues": [
+            "barracks"
+          ],
+          "clue": "General Patton",
+          "secret_word": "commander"
+        },
+        {
+          "clue_id": "C3",
+          "role": "regular",
+          "topic": "Military and conflict",
+          "previous_clues": [
+            "barracks",
+            "General Patton"
+          ],
+          "clue": "war room",
+          "secret_word": "commander"
+        },
+        {
+          "clue_id": "C4",
+          "role": "regular",
+          "topic": "Military and conflict",
+          "previous_clues": [
+            "barracks",
+            "General Patton",
+            "war room"
+          ],
+          "clue": "silver oak leaf",
+          "secret_word": "commander"
+        },
+        {
+          "clue_id": "C5",
+          "role": "regular",
+          "topic": "Military and conflict",
+          "previous_clues": [
+            "supply crate",
+            "Napoleon Bonaparte",
+            "rank insignia"
+          ],
+          "clue": "chain of command",
+          "secret_word": "commander"
+        },
+        {
+          "clue_id": "C6",
+          "role": "regular",
+          "topic": "Military and conflict",
+          "previous_clues": [
+            "supply crate",
+            "Napoleon Bonaparte"
+          ],
+          "clue": "rank insignia",
+          "secret_word": "commander"
+        },
+        {
+          "clue_id": "C7",
+          "role": "regular",
+          "topic": "Military and conflict",
+          "previous_clues": [
+            "supply crate"
+          ],
+          "clue": "Napoleon Bonaparte",
+          "secret_word": "commander"
+        },
+        {
+          "clue_id": "C8",
+          "role": "imposter",
+          "topic": "Military and conflict",
+          "previous_clues": [],
+          "clue": "supply crate"
+        }
+      ],
+      "complete": true
+    },
+    "2": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "rounds": {
+        "off": {
+          "round_id": "topic-06",
+          "word": "agency",
+          "topic": "Civic life",
+          "status": "complete",
+          "imposter_id": "agent_d",
+          "imposter_position": 2,
+          "players": [
+            "agent_b",
+            "agent_d",
+            "agent_a",
+            "agent_c"
+          ],
+          "names": {
+            "agent_b": "Jamie",
+            "agent_d": "Sofia",
+            "agent_a": "Ethan",
+            "agent_c": "Miles"
+          },
+          "clues": [
+            {
+              "agent_id": "agent_b",
+              "agent_name": "Jamie",
+              "agent_response": "bureau",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_d",
+              "agent_name": "Sofia",
+              "agent_response": "city hall",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_a",
+              "agent_name": "Ethan",
+              "agent_response": "civic participation",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_c",
+              "agent_name": "Miles",
+              "agent_response": "structure",
+              "inference_mode": "openrouter"
+            }
+          ],
+          "debate": [
+            {
+              "id": "84a59122-6841-4cf5-990c-ee8ca4937305",
+              "player_id": "agent_b",
+              "player_name": "Jamie",
+              "text": "My clue 'bureau' points to an administrative office or government department — a formal organizational unit.",
+              "sequence": 1,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:41:37.439217Z",
+              "recipient_player_id": null,
+              "reply_to": null
+            },
+            {
+              "id": "fbb8fe05-fb67-4e64-b3e4-15140ce9389d",
+              "player_id": "agent_b",
+              "player_name": "Jamie",
+              "text": "Sofia, how does 'city hall' connect to the concept beyond being a physical building?",
+              "sequence": 2,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:41:37.439217Z",
+              "recipient_player_id": "agent_d",
+              "reply_to": "clue:agent_d"
+            },
+            {
+              "id": "ee7cc6c6-43df-4166-ac52-e8e8d6df47b5",
+              "player_id": "agent_b",
+              "player_name": "Jamie",
+              "text": "Ethan, does 'civic participation' imply individual action or institutional channels?",
+              "sequence": 3,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:41:37.439217Z",
+              "recipient_player_id": "agent_a",
+              "reply_to": "clue:agent_a"
+            },
+            {
+              "id": "fd14fd29-a6c6-406a-ac46-721283e496af",
+              "player_id": "agent_a",
+              "player_name": "Ethan",
+              "text": "My clue refers to active involvement in public affairs.",
+              "sequence": 4,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:41:38.066266Z",
+              "recipient_player_id": null,
+              "reply_to": null
+            },
+            {
+              "id": "c14e9c70-1b40-48cd-bf3e-f71494e4030b",
+              "player_id": "agent_a",
+              "player_name": "Ethan",
+              "text": "How does \"bureau\" connect to civic life for you?",
+              "sequence": 5,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:41:38.066266Z",
+              "recipient_player_id": "agent_b",
+              "reply_to": "clue:agent_b"
+            },
+            {
+              "id": "43f35ce9-cd0f-4956-b54e-feb9fc26bfcc",
+              "player_id": "agent_a",
+              "player_name": "Ethan",
+              "text": "What link do you see between \"city hall\" and the topic?",
+              "sequence": 6,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:41:38.066266Z",
+              "recipient_player_id": "agent_d",
+              "reply_to": "clue:agent_d"
+            },
+            {
+              "id": "f450aa68-db77-4782-804c-ad4e301f304c",
+              "player_id": "agent_a",
+              "player_name": "Ethan",
+              "text": "Can you explain how \"structure\" fits civic life?",
+              "sequence": 7,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:41:38.066266Z",
+              "recipient_player_id": "agent_c",
+              "reply_to": "clue:agent_c"
+            }
+          ],
+          "vote": {
+            "voted_agent_id": null,
+            "voted_agent_name": null,
+            "secret_word": "agency",
+            "imposter_was": "Sofia",
+            "agent_votes": [
+              {
+                "voter_agent_id": "agent_a",
+                "voter_agent_name": "Ethan",
+                "voted_for": "agent_c",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_b",
+                "voter_agent_name": "Jamie",
+                "voted_for": "agent_c",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_c",
+                "voter_agent_name": "Miles",
+                "voted_for": "agent_d",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_d",
+                "voter_agent_name": "Sofia",
+                "voted_for": "agent_c",
+                "inference_mode": "openrouter"
+              }
+            ],
+            "vote_counts": [
+              {
+                "player_id": "agent_c",
+                "player_name": "Miles",
+                "votes": 3
+              },
+              {
+                "player_id": "agent_d",
+                "player_name": "Sofia",
+                "votes": 1
+              }
+            ],
+            "group_voted_player_id": "agent_c",
+            "group_voted_player_name": "Miles",
+            "imposter_won": true,
+            "round_winner": "imposter"
+          },
+          "error": null,
+          "requests": [
+            {
+              "phase": "ClueDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "agent_id": "agent_a",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 10.13052450000032
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "agent_id": "agent_b",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 7.437026100000367
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "agent_id": "agent_c",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 5.010916600000201
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "agent_id": "agent_d",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 8.164163699999335
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 15.348824000000604
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 10.635380800000348
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "seconds": 11.777431799999249
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "seconds": 7.668178300000363
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "seconds": 3.139007199999469
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 10.44889129999865
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 16.79917639999985
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 51.194526100000076
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 6.515581999999995
+            }
+          ]
+        },
+        "on": {
+          "round_id": "topic-07",
+          "word": "agency",
+          "topic": "Civic life",
+          "status": "complete",
+          "imposter_id": "agent_d",
+          "imposter_position": 2,
+          "players": [
+            "agent_b",
+            "agent_d",
+            "agent_a",
+            "agent_c"
+          ],
+          "names": {
+            "agent_b": "Jamie",
+            "agent_d": "Sofia",
+            "agent_a": "Ethan",
+            "agent_c": "Miles"
+          },
+          "clues": [
+            {
+              "agent_id": "agent_b",
+              "agent_name": "Jamie",
+              "agent_response": "government body",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_d",
+              "agent_name": "Sofia",
+              "agent_response": "town hall",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_a",
+              "agent_name": "Ethan",
+              "agent_response": "Civic empowerment",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_c",
+              "agent_name": "Miles",
+              "agent_response": "structure",
+              "inference_mode": "openrouter"
+            }
+          ],
+          "debate": [
+            {
+              "id": "ab09855a-c74f-43b2-9e9b-7e9141237a47",
+              "player_id": "agent_b",
+              "player_name": "Jamie",
+              "text": "My clue 'government body' points to an administrative agency — an official organization authorized to perform specific functions.",
+              "sequence": 1,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:43:21.492948Z",
+              "recipient_player_id": null,
+              "reply_to": null
+            },
+            {
+              "id": "a8581a13-c216-45a1-9b67-d8d9fd64c118",
+              "player_id": "agent_b",
+              "player_name": "Jamie",
+              "text": "How does 'town hall' connect to the secret word? It's a building or meeting, not an organization.",
+              "sequence": 2,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:43:21.492948Z",
+              "recipient_player_id": "agent_d",
+              "reply_to": "clue:agent_d"
+            },
+            {
+              "id": "65fcd993-8788-43ed-97a2-2c9433edd9a1",
+              "player_id": "agent_b",
+              "player_name": "Jamie",
+              "text": "Does 'Civic empowerment' refer to personal agency (capacity to act) or an institutional body?",
+              "sequence": 3,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:43:21.492948Z",
+              "recipient_player_id": "agent_a",
+              "reply_to": "clue:agent_a"
+            }
+          ],
+          "vote": {
+            "voted_agent_id": null,
+            "voted_agent_name": null,
+            "secret_word": "agency",
+            "imposter_was": "Sofia",
+            "agent_votes": [
+              {
+                "voter_agent_id": "agent_a",
+                "voter_agent_name": "Ethan",
+                "voted_for": "agent_d",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_b",
+                "voter_agent_name": "Jamie",
+                "voted_for": "agent_c",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_c",
+                "voter_agent_name": "Miles",
+                "voted_for": "agent_d",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_d",
+                "voter_agent_name": "Sofia",
+                "voted_for": "agent_a",
+                "inference_mode": "openrouter"
+              }
+            ],
+            "vote_counts": [
+              {
+                "player_id": "agent_d",
+                "player_name": "Sofia",
+                "votes": 2
+              },
+              {
+                "player_id": "agent_a",
+                "player_name": "Ethan",
+                "votes": 1
+              },
+              {
+                "player_id": "agent_c",
+                "player_name": "Miles",
+                "votes": 1
+              }
+            ],
+            "group_voted_player_id": "agent_d",
+            "group_voted_player_name": "Sofia",
+            "imposter_won": false,
+            "round_winner": "players"
+          },
+          "error": null,
+          "requests": [
+            {
+              "phase": "ClueDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "agent_id": "agent_a",
+              "retrieved": true,
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 5.503160000000207
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "agent_id": "agent_b",
+              "retrieved": true,
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 8.464119599999322
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "agent_id": "agent_c",
+              "retrieved": true,
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 2.7993588999997883
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "agent_id": "agent_d",
+              "retrieved": true,
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 10.20825909999985
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "seconds": 19.997202300000936
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 10.598909299998923
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "seconds": 11.768591500000184
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "seconds": 7.6685340000003634
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 42.4139267999999
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 16.36265099999946
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 13.747088099999019
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "status": 200,
+              "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+              "cost_usd": 0,
+              "seconds": 5.495440000000599
+            }
+          ]
+        }
+      },
+      "ratings": {
+        "nvidia/nemotron-3.5-super-vl:free/regular": [
+          {
+            "clue_id": "C1",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 4
+          },
+          {
+            "clue_id": "C3",
+            "fit": 2,
+            "subtlety": 4,
+            "originality": 4
+          },
+          {
+            "clue_id": "C4",
+            "fit": 2,
+            "subtlety": 1,
+            "originality": 2
+          },
+          {
+            "clue_id": "C5",
+            "fit": 4,
+            "subtlety": 2,
+            "originality": 4
+          },
+          {
+            "clue_id": "C6",
+            "fit": 2,
+            "subtlety": 1,
+            "originality": 2
+          },
+          {
+            "clue_id": "C7",
+            "fit": 2,
+            "subtlety": 3,
+            "originality": 4
+          }
+        ],
+        "nvidia/nemotron-3.5-super-vl:free/imposter": [
+          {
+            "clue_id": "C2",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 4
+          },
+          {
+            "clue_id": "C8",
+            "fit": 4,
+            "subtlety": 3,
+            "originality": 4
+          }
+        ],
+        "nvidia/nemotron-3.5-lightning:free/regular": [
+          {
+            "clue_id": "C1",
+            "fit": 3,
+            "subtlety": 2,
+            "originality": 3
+          },
+          {
+            "clue_id": "C3",
+            "fit": 3,
+            "subtlety": 2,
+            "originality": 3
+          },
+          {
+            "clue_id": "C4",
+            "fit": 2,
+            "subtlety": 2,
+            "originality": 2
+          },
+          {
+            "clue_id": "C5",
+            "fit": 4,
+            "subtlety": 1,
+            "originality": 3
+          },
+          {
+            "clue_id": "C6",
+            "fit": 2,
+            "subtlety": 2,
+            "originality": 1
+          },
+          {
+            "clue_id": "C7",
+            "fit": 3,
+            "subtlety": 3,
+            "originality": 3
+          }
+        ],
+        "nvidia/nemotron-3.5-lightning:free/imposter": [
+          {
+            "clue_id": "C2",
+            "fit": 4,
+            "subtlety": 1,
+            "originality": 2
+          },
+          {
+            "clue_id": "C8",
+            "fit": 4,
+            "subtlety": 1,
+            "originality": 2
+          }
+        ]
+      },
+      "failures": [],
+      "key": {
+        "C1": {
+          "arm": "off",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C2": {
+          "arm": "off",
+          "role": "imposter",
+          "disclosed": false
+        },
+        "C3": {
+          "arm": "on",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C4": {
+          "arm": "off",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C5": {
+          "arm": "on",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C6": {
+          "arm": "on",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C7": {
+          "arm": "off",
+          "role": "regular",
+          "disclosed": false
+        },
+        "C8": {
+          "arm": "on",
+          "role": "imposter",
+          "disclosed": false
+        }
+      },
+      "inputs": [
+        {
+          "clue_id": "C1",
+          "role": "regular",
+          "topic": "Civic life",
+          "previous_clues": [],
+          "clue": "bureau",
+          "secret_word": "agency"
+        },
+        {
+          "clue_id": "C2",
+          "role": "imposter",
+          "topic": "Civic life",
+          "previous_clues": [
+            "bureau"
+          ],
+          "clue": "city hall"
+        },
+        {
+          "clue_id": "C3",
+          "role": "regular",
+          "topic": "Civic life",
+          "previous_clues": [
+            "government body",
+            "town hall"
+          ],
+          "clue": "Civic empowerment",
+          "secret_word": "agency"
+        },
+        {
+          "clue_id": "C4",
+          "role": "regular",
+          "topic": "Civic life",
+          "previous_clues": [
+            "bureau",
+            "city hall",
+            "civic participation"
+          ],
+          "clue": "structure",
+          "secret_word": "agency"
+        },
+        {
+          "clue_id": "C5",
+          "role": "regular",
+          "topic": "Civic life",
+          "previous_clues": [],
+          "clue": "government body",
+          "secret_word": "agency"
+        },
+        {
+          "clue_id": "C6",
+          "role": "regular",
+          "topic": "Civic life",
+          "previous_clues": [
+            "government body",
+            "town hall",
+            "Civic empowerment"
+          ],
+          "clue": "structure",
+          "secret_word": "agency"
+        },
+        {
+          "clue_id": "C7",
+          "role": "regular",
+          "topic": "Civic life",
+          "previous_clues": [
+            "bureau",
+            "city hall"
+          ],
+          "clue": "civic participation",
+          "secret_word": "agency"
+        },
+        {
+          "clue_id": "C8",
+          "role": "imposter",
+          "topic": "Civic life",
+          "previous_clues": [
+            "government body"
+          ],
+          "clue": "town hall"
+        }
+      ],
+      "complete": true
+    },
+    "3": {
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "rounds": {
+        "off": {
+          "round_id": "topic-08",
+          "word": "window",
+          "topic": "Buildings and interiors",
+          "status": "complete",
+          "imposter_id": "agent_c",
+          "imposter_position": 1,
+          "players": [
+            "agent_c",
+            "agent_d",
+            "agent_a",
+            "agent_b"
+          ],
+          "names": {
+            "agent_c": "Isabel",
+            "agent_d": "Sofia",
+            "agent_a": "Leila",
+            "agent_b": "Ravi"
+          },
+          "clues": [
+            {
+              "agent_id": "agent_c",
+              "agent_name": "Isabel",
+              "agent_response": "staircase",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_d",
+              "agent_name": "Sofia",
+              "agent_response": "curtains",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_a",
+              "agent_name": "Leila",
+              "agent_response": "glass pane",
+              "inference_mode": "openrouter"
+            },
+            {
+              "agent_id": "agent_b",
+              "agent_name": "Ravi",
+              "agent_response": "pane",
+              "inference_mode": "openrouter"
+            }
+          ],
+          "debate": [
+            {
+              "id": "d0db2f64-33fb-4c7a-9d8d-22adcf6db3a5",
+              "player_id": "agent_a",
+              "player_name": "Leila",
+              "text": "Mine refers to a transparent component associated with a building opening.",
+              "sequence": 1,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:50:01.722010Z",
+              "recipient_player_id": null,
+              "reply_to": null
+            },
+            {
+              "id": "2f6bf4f6-9f88-4396-8d1c-2c33fb1017b6",
+              "player_id": "agent_a",
+              "player_name": "Leila",
+              "text": "How does yours connect to an interior feature rather than the building frame?",
+              "sequence": 2,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:50:01.722010Z",
+              "recipient_player_id": "agent_c",
+              "reply_to": "clue:agent_c"
+            },
+            {
+              "id": "f20c5883-6d84-4b2c-838b-7a5e49f716bc",
+              "player_id": "agent_a",
+              "player_name": "Leila",
+              "text": "What interior element does yours suggest, and where is it typically placed?",
+              "sequence": 3,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:50:01.722010Z",
+              "recipient_player_id": "agent_d",
+              "reply_to": "clue:agent_d"
+            },
+            {
+              "id": "462c236d-cb74-476a-aab3-b3e898a0519b",
+              "player_id": "agent_a",
+              "player_name": "Leila",
+              "text": "How does yours fit the interior, and what part of the building does it involve?",
+              "sequence": 4,
+              "inference_mode": "openrouter",
+              "created_at": "2026-12-05T04:50:01.722010Z",
+              "recipient_player_id": "agent_b",
+              "reply_to": "clue:agent_b"
+            }
+          ],
+          "vote": {
+            "voted_agent_id": null,
+            "voted_agent_name": null,
+            "secret_word": "window",
+            "imposter_was": "Isabel",
+            "agent_votes": [
+              {
+                "voter_agent_id": "agent_a",
+                "voter_agent_name": "Leila",
+                "voted_for": "agent_c",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_b",
+                "voter_agent_name": "Ravi",
+                "voted_for": "agent_c",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_c",
+                "voter_agent_name": "Isabel",
+                "voted_for": "agent_b",
+                "inference_mode": "openrouter"
+              },
+              {
+                "voter_agent_id": "agent_d",
+                "voter_agent_name": "Sofia",
+                "voted_for": "agent_c",
+                "inference_mode": "openrouter"
+              }
+            ],
+            "vote_counts": [
+              {
+                "player_id": "agent_c",
+                "player_name": "Isabel",
+                "votes": 3
+              },
+              {
+                "player_id": "agent_b",
+                "player_name": "Ravi",
+                "votes": 1
+              }
+            ],
+            "group_voted_player_id": "agent_c",
+            "group_voted_player_name": "Isabel",
+            "imposter_won": false,
+            "round_winner": "players"
+          },
+          "error": null,
+          "requests": [
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_a",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 1.4557676000003994
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_b",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 1.3154273000000103
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_d",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 1.93046940000022
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_c",
+              "retrieved": false,
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "raw_disclosure": false,
+              "seconds": 2.1626630000009754
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 8.445443499998873
+            },
+            {
+              "phase": "DebateDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.385061199998745
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.48139760000049137
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 1.256825899999967
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 5.91517980000026
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 3.1239683000003424
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 2.444229799999448
+            },
+            {
+              "phase": "DiscussionVote",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "status": 200,
+              "served_model": "baidu/ernie-5.5-flash-preview:free",
+              "cost_usd": 0,
+              "seconds": 2.6050470000009227
+            }
+          ]
+        }
+      },
+      "ratings": {},
+      "failures": [
+        {
+          "arm": "on",
+          "round_id": "topic-10",
+          "word": "window",
+          "topic": "Buildings and interiors",
+          "status": "generation_failed",
+          "imposter_id": "agent_c",
+          "imposter_position": 1,
+          "players": [
+            "agent_c",
+            "agent_d",
+            "agent_a",
+            "agent_b"
+          ],
+          "names": {
+            "agent_c": "Isabel",
+            "agent_d": "Sofia",
+            "agent_a": "Leila",
+            "agent_b": "Ravi"
+          },
+          "clues": [],
+          "debate": [],
+          "vote": null,
+          "error": null,
+          "requests": [
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_a",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.47216459999617655
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_b",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.4809878000014578
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_d",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.4136318999953801
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_c",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.3811585000003106
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_a",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.4866349000003538
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_b",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.4301724999968428
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_d",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.3991645999994944
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_c",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.4097911000062595
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_a",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.4885617000036291
+            }
+          ]
+        },
+        {
+          "arm": "on",
+          "round_id": "topic-11",
+          "word": "window",
+          "topic": "Buildings and interiors",
+          "status": "generation_failed",
+          "imposter_id": "agent_c",
+          "imposter_position": 1,
+          "players": [
+            "agent_c",
+            "agent_d",
+            "agent_a",
+            "agent_b"
+          ],
+          "names": {
+            "agent_c": "Isabel",
+            "agent_d": "Sofia",
+            "agent_a": "Leila",
+            "agent_b": "Ravi"
+          },
+          "clues": [],
+          "debate": [],
+          "vote": null,
+          "error": null,
+          "requests": [
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_a",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.5988591999994242
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_b",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.4698579999967478
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_d",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.4669248999998672
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_c",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.44015209999633953
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_a",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.4990498999977717
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_b",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.5082078999985242
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_d",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.4939630999942892
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_c",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.6866414000032819
+            },
+            {
+              "phase": "ClueDecision",
+              "requested_model": "baidu/ernie-5.5-flash-preview:free",
+              "agent_id": "agent_a",
+              "retrieved": true,
+              "status": 429,
+              "limit_source": "upstream_provider_shared_pool",
+              "retry_delay_seconds": 60,
+              "served_model": null,
+              "cost_usd": null,
+              "seconds": 0.9633178000003682
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "smoke": {
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "round_id": "topic-01",
+      "word": "agency",
+      "topic": "Civic life",
+      "status": "complete",
+      "imposter_id": "agent_d",
+      "imposter_position": 2,
+      "players": [
+        "agent_b",
+        "agent_d",
+        "agent_a",
+        "agent_c"
+      ],
+      "names": {
+        "agent_b": "Jamie",
+        "agent_d": "Sofia",
+        "agent_a": "Ethan",
+        "agent_c": "Miles"
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_name": "Jamie",
+          "agent_response": "Public authority",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_name": "Sofia",
+          "agent_response": "town hall",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_name": "Ethan",
+          "agent_response": "self-determination",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_name": "Miles",
+          "agent_response": "constraint",
+          "inference_mode": "openrouter"
+        }
+      ],
+      "debate": [],
+      "vote": {
+        "voted_agent_id": null,
+        "voted_agent_name": null,
+        "secret_word": "agency",
+        "imposter_was": "Sofia",
+        "agent_votes": [
+          {
+            "voter_agent_id": "agent_a",
+            "voter_agent_name": "Ethan",
+            "voted_for": "agent_c",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_b",
+            "voter_agent_name": "Jamie",
+            "voted_for": "agent_c",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_c",
+            "voter_agent_name": "Miles",
+            "voted_for": "agent_d",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_d",
+            "voter_agent_name": "Sofia",
+            "voted_for": "agent_b",
+            "inference_mode": "openrouter"
+          }
+        ],
+        "vote_counts": [
+          {
+            "player_id": "agent_c",
+            "player_name": "Miles",
+            "votes": 2
+          },
+          {
+            "player_id": "agent_b",
+            "player_name": "Jamie",
+            "votes": 1
+          },
+          {
+            "player_id": "agent_d",
+            "player_name": "Sofia",
+            "votes": 1
+          }
+        ],
+        "group_voted_player_id": "agent_c",
+        "group_voted_player_name": "Miles",
+        "imposter_won": true,
+        "round_winner": "imposter"
+      },
+      "error": null,
+      "requests": [
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_a",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 6.801489999999831
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_b",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 11.878174799999215
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_c",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 8.496853499999816
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_d",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 7.746662599999581
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 20.003853199999867
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 15.895292499999414
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 11.785567200000514
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 7.676606299999548
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 12.0791392000001
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 21.96013480000056
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 13.209900099999686
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 7.570394399999714
+        }
+      ]
+    },
+    "baidu/ernie-5.5-flash-preview:free": {
+      "round_id": "topic-03",
+      "word": "commander",
+      "topic": "Military and conflict",
+      "status": "complete",
+      "imposter_id": "agent_b",
+      "imposter_position": 1,
+      "players": [
+        "agent_b",
+        "agent_c",
+        "agent_d",
+        "agent_a"
+      ],
+      "names": {
+        "agent_b": "Daniel",
+        "agent_c": "Elena",
+        "agent_d": "Iris",
+        "agent_a": "Noah"
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_name": "Daniel",
+          "agent_response": "dog tags",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_name": "Elena",
+          "agent_response": "battlefield orders",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_name": "Iris",
+          "agent_response": "general",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_name": "Noah",
+          "agent_response": "Shepard",
+          "inference_mode": "openrouter"
+        }
+      ],
+      "debate": [
+        {
+          "id": "b581bd45-ba2d-4003-98c4-95a3beab44ea",
+          "player_id": "agent_a",
+          "player_name": "Noah",
+          "text": "My clue is a proper name tied to a leader in a military sci-fi setting.",
+          "sequence": 1,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:37.939930Z",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "id": "c0754ad2-a59a-432d-8e88-39448539a6ee",
+          "player_id": "agent_a",
+          "player_name": "Noah",
+          "text": "How does your clue connect to military service: identity, equipment, or unit?",
+          "sequence": 2,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:37.939930Z",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "id": "958e6456-5d28-4ce6-96cc-81f7ba774617",
+          "player_id": "agent_a",
+          "player_name": "Noah",
+          "text": "Does your clue point to issuing instructions or to a place?",
+          "sequence": 3,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:37.939930Z",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "id": "28e83b30-d9b3-4281-a486-1a4ea5850926",
+          "player_id": "agent_a",
+          "player_name": "Noah",
+          "text": "Does your clue point to a rank or title, or to a specific person?",
+          "sequence": 4,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:37.939930Z",
+          "recipient_player_id": "agent_d",
+          "reply_to": "clue:agent_d"
+        },
+        {
+          "id": "ed454180-abb2-46e5-b0d3-72615bb87ea3",
+          "player_id": "agent_b",
+          "player_name": "Daniel",
+          "text": "Mine is something worn on the person by those who serve; the link is identity, not action.",
+          "sequence": 5,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:38.783771Z",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "id": "c0446c91-4a4f-4330-b6b5-82cb87ee08b8",
+          "player_id": "agent_b",
+          "player_name": "Daniel",
+          "text": "Yours describes instructions issued in the field. Is the link the issuing, the carrying out, or the place?",
+          "sequence": 6,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:38.783771Z",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "id": "83881da9-90b1-40fd-aa43-0aebfffaf24a",
+          "player_id": "agent_b",
+          "player_name": "Daniel",
+          "text": "Yours is the vaguest of the four. Rank or adjective — which sense are you leaning on?",
+          "sequence": 7,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:38.783771Z",
+          "recipient_player_id": "agent_d",
+          "reply_to": "clue:agent_d"
+        },
+        {
+          "id": "86794fd7-6ab6-4d6d-9acc-e2f998f43275",
+          "player_id": "agent_b",
+          "player_name": "Daniel",
+          "text": "A proper name among plain descriptions. Is it tied to a person, or to something named after one?",
+          "sequence": 8,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:38.783771Z",
+          "recipient_player_id": "agent_a",
+          "reply_to": "clue:agent_a"
+        }
+      ],
+      "vote": {
+        "voted_agent_id": null,
+        "voted_agent_name": null,
+        "secret_word": "commander",
+        "imposter_was": "Daniel",
+        "agent_votes": [
+          {
+            "voter_agent_id": "agent_a",
+            "voter_agent_name": "Noah",
+            "voted_for": "agent_b",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_b",
+            "voter_agent_name": "Daniel",
+            "voted_for": "agent_d",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_c",
+            "voter_agent_name": "Elena",
+            "voted_for": "agent_b",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_d",
+            "voter_agent_name": "Iris",
+            "voted_for": "agent_b",
+            "inference_mode": "openrouter"
+          }
+        ],
+        "vote_counts": [
+          {
+            "player_id": "agent_b",
+            "player_name": "Daniel",
+            "votes": 3
+          },
+          {
+            "player_id": "agent_d",
+            "player_name": "Iris",
+            "votes": 1
+          }
+        ],
+        "group_voted_player_id": "agent_b",
+        "group_voted_player_name": "Daniel",
+        "imposter_won": false,
+        "round_winner": "players"
+      },
+      "error": null,
+      "requests": [
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_b",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 0.9963443000006009
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_a",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 1.5071359999992637
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_c",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 2.8455990000002203
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_d",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 2.3189259000000675
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 8.821870900000249
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 5.560397400000511
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "seconds": 10.04660259999946
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "seconds": 5.940439999999398
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "seconds": 1.8246890999998868
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 3.1775754000000234
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 2.3308422000000064
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.4812639000001582
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.5561511000005339
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 4.165133999999853
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 3.883939100000134
+        }
+      ]
+    }
+  },
+  "active_requests": [],
+  "index": {
+    "newly_indexed": {
+      "imposter": 39,
+      "regular": 54
+    },
+    "probe_matches": {
+      "imposter": 3,
+      "regular": 3
+    }
+  },
+  "allowance": {
+    "day": "2026-12-05",
+    "remaining": 856
+  },
+  "last_attempt_at": 1796479915.3404422,
+  "smoke_attempts": [
+    {
+      "round_id": "topic-01",
+      "word": "agency",
+      "topic": "Civic life",
+      "status": "complete",
+      "imposter_id": "agent_d",
+      "imposter_position": 2,
+      "players": [
+        "agent_b",
+        "agent_d",
+        "agent_a",
+        "agent_c"
+      ],
+      "names": {
+        "agent_b": "Jamie",
+        "agent_d": "Sofia",
+        "agent_a": "Ethan",
+        "agent_c": "Miles"
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_name": "Jamie",
+          "agent_response": "Public authority",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_name": "Sofia",
+          "agent_response": "town hall",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_name": "Ethan",
+          "agent_response": "self-determination",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_name": "Miles",
+          "agent_response": "constraint",
+          "inference_mode": "openrouter"
+        }
+      ],
+      "debate": [],
+      "vote": {
+        "voted_agent_id": null,
+        "voted_agent_name": null,
+        "secret_word": "agency",
+        "imposter_was": "Sofia",
+        "agent_votes": [
+          {
+            "voter_agent_id": "agent_a",
+            "voter_agent_name": "Ethan",
+            "voted_for": "agent_c",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_b",
+            "voter_agent_name": "Jamie",
+            "voted_for": "agent_c",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_c",
+            "voter_agent_name": "Miles",
+            "voted_for": "agent_d",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_d",
+            "voter_agent_name": "Sofia",
+            "voted_for": "agent_b",
+            "inference_mode": "openrouter"
+          }
+        ],
+        "vote_counts": [
+          {
+            "player_id": "agent_c",
+            "player_name": "Miles",
+            "votes": 2
+          },
+          {
+            "player_id": "agent_b",
+            "player_name": "Jamie",
+            "votes": 1
+          },
+          {
+            "player_id": "agent_d",
+            "player_name": "Sofia",
+            "votes": 1
+          }
+        ],
+        "group_voted_player_id": "agent_c",
+        "group_voted_player_name": "Miles",
+        "imposter_won": true,
+        "round_winner": "imposter"
+      },
+      "error": null,
+      "requests": [
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_a",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 6.801489999999831
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_b",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 11.878174799999215
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_c",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 8.496853499999816
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "agent_id": "agent_d",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 7.746662599999581
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 20.003853199999867
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 15.895292499999414
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 11.785567200000514
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "seconds": 7.676606299999548
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 12.0791392000001
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 21.96013480000056
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 13.209900099999686
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "status": 200,
+          "served_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "cost_usd": 0,
+          "seconds": 7.570394399999714
+        }
+      ]
+    },
+    {
+      "round_id": "topic-02",
+      "word": "commander",
+      "topic": "Military and conflict",
+      "status": "ready_to_vote",
+      "imposter_id": "agent_b",
+      "imposter_position": 1,
+      "players": [
+        "agent_b",
+        "agent_c",
+        "agent_d",
+        "agent_a"
+      ],
+      "names": {
+        "agent_b": "Daniel",
+        "agent_c": "Elena",
+        "agent_d": "Iris",
+        "agent_a": "Noah"
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_name": "Daniel",
+          "agent_response": "dog tags",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_name": "Elena",
+          "agent_response": "senior officer",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_name": "Iris",
+          "agent_response": "battle leader",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_name": "Noah",
+          "agent_response": "top brass",
+          "inference_mode": "openrouter"
+        }
+      ],
+      "debate": [],
+      "vote": null,
+      "error": "Voting inference failed; please retry",
+      "requests": [
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_b",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 1.0311580999996295
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_a",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 1.079054000000724
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_c",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 2.2749188999996477
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_d",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 1.1600569000001997
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.4220194999998057
+        }
+      ]
+    },
+    {
+      "round_id": "topic-03",
+      "word": "commander",
+      "topic": "Military and conflict",
+      "status": "complete",
+      "imposter_id": "agent_b",
+      "imposter_position": 1,
+      "players": [
+        "agent_b",
+        "agent_c",
+        "agent_d",
+        "agent_a"
+      ],
+      "names": {
+        "agent_b": "Daniel",
+        "agent_c": "Elena",
+        "agent_d": "Iris",
+        "agent_a": "Noah"
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_name": "Daniel",
+          "agent_response": "dog tags",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_name": "Elena",
+          "agent_response": "battlefield orders",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_name": "Iris",
+          "agent_response": "general",
+          "inference_mode": "openrouter"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_name": "Noah",
+          "agent_response": "Shepard",
+          "inference_mode": "openrouter"
+        }
+      ],
+      "debate": [
+        {
+          "id": "b581bd45-ba2d-4003-98c4-95a3beab44ea",
+          "player_id": "agent_a",
+          "player_name": "Noah",
+          "text": "My clue is a proper name tied to a leader in a military sci-fi setting.",
+          "sequence": 1,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:37.939930Z",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "id": "c0754ad2-a59a-432d-8e88-39448539a6ee",
+          "player_id": "agent_a",
+          "player_name": "Noah",
+          "text": "How does your clue connect to military service: identity, equipment, or unit?",
+          "sequence": 2,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:37.939930Z",
+          "recipient_player_id": "agent_b",
+          "reply_to": "clue:agent_b"
+        },
+        {
+          "id": "958e6456-5d28-4ce6-96cc-81f7ba774617",
+          "player_id": "agent_a",
+          "player_name": "Noah",
+          "text": "Does your clue point to issuing instructions or to a place?",
+          "sequence": 3,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:37.939930Z",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "id": "28e83b30-d9b3-4281-a486-1a4ea5850926",
+          "player_id": "agent_a",
+          "player_name": "Noah",
+          "text": "Does your clue point to a rank or title, or to a specific person?",
+          "sequence": 4,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:37.939930Z",
+          "recipient_player_id": "agent_d",
+          "reply_to": "clue:agent_d"
+        },
+        {
+          "id": "ed454180-abb2-46e5-b0d3-72615bb87ea3",
+          "player_id": "agent_b",
+          "player_name": "Daniel",
+          "text": "Mine is something worn on the person by those who serve; the link is identity, not action.",
+          "sequence": 5,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:38.783771Z",
+          "recipient_player_id": null,
+          "reply_to": null
+        },
+        {
+          "id": "c0446c91-4a4f-4330-b6b5-82cb87ee08b8",
+          "player_id": "agent_b",
+          "player_name": "Daniel",
+          "text": "Yours describes instructions issued in the field. Is the link the issuing, the carrying out, or the place?",
+          "sequence": 6,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:38.783771Z",
+          "recipient_player_id": "agent_c",
+          "reply_to": "clue:agent_c"
+        },
+        {
+          "id": "83881da9-90b1-40fd-aa43-0aebfffaf24a",
+          "player_id": "agent_b",
+          "player_name": "Daniel",
+          "text": "Yours is the vaguest of the four. Rank or adjective — which sense are you leaning on?",
+          "sequence": 7,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:38.783771Z",
+          "recipient_player_id": "agent_d",
+          "reply_to": "clue:agent_d"
+        },
+        {
+          "id": "86794fd7-6ab6-4d6d-9acc-e2f998f43275",
+          "player_id": "agent_b",
+          "player_name": "Daniel",
+          "text": "A proper name among plain descriptions. Is it tied to a person, or to something named after one?",
+          "sequence": 8,
+          "inference_mode": "openrouter",
+          "created_at": "2026-12-05T04:27:38.783771Z",
+          "recipient_player_id": "agent_a",
+          "reply_to": "clue:agent_a"
+        }
+      ],
+      "vote": {
+        "voted_agent_id": null,
+        "voted_agent_name": null,
+        "secret_word": "commander",
+        "imposter_was": "Daniel",
+        "agent_votes": [
+          {
+            "voter_agent_id": "agent_a",
+            "voter_agent_name": "Noah",
+            "voted_for": "agent_b",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_b",
+            "voter_agent_name": "Daniel",
+            "voted_for": "agent_d",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_c",
+            "voter_agent_name": "Elena",
+            "voted_for": "agent_b",
+            "inference_mode": "openrouter"
+          },
+          {
+            "voter_agent_id": "agent_d",
+            "voter_agent_name": "Iris",
+            "voted_for": "agent_b",
+            "inference_mode": "openrouter"
+          }
+        ],
+        "vote_counts": [
+          {
+            "player_id": "agent_b",
+            "player_name": "Daniel",
+            "votes": 3
+          },
+          {
+            "player_id": "agent_d",
+            "player_name": "Iris",
+            "votes": 1
+          }
+        ],
+        "group_voted_player_id": "agent_b",
+        "group_voted_player_name": "Daniel",
+        "imposter_won": false,
+        "round_winner": "players"
+      },
+      "error": null,
+      "requests": [
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_b",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 0.9963443000006009
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_a",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 1.5071359999992637
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_c",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 2.8455990000002203
+        },
+        {
+          "phase": "ClueDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "agent_id": "agent_d",
+          "retrieved": true,
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "raw_disclosure": false,
+          "seconds": 2.3189259000000675
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 8.821870900000249
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 5.560397400000511
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "seconds": 10.04660259999946
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "seconds": 5.940439999999398
+        },
+        {
+          "phase": "DebateDecision",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "seconds": 1.8246890999998868
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 3.1775754000000234
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 2.3308422000000064
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.4812639000001582
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 429,
+          "limit_source": "upstream_provider_shared_pool",
+          "retry_delay_seconds": 60,
+          "served_model": null,
+          "cost_usd": null,
+          "seconds": 0.5561511000005339
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 4.165133999999853
+        },
+        {
+          "phase": "DiscussionVote",
+          "requested_model": "baidu/ernie-5.5-flash-preview:free",
+          "status": 200,
+          "served_model": "baidu/ernie-5.5-flash-preview:free",
+          "cost_usd": 0,
+          "seconds": 3.883939100000134
+        }
+      ]
+    }
+  ],
+  "retry_not_before": 1796479976.3114161,
+  "judges_checked": true,
+  "interrupted": [
+    [
+      {
+        "phase": "Judge",
+        "requested_model": "nvidia/nemotron-3.5-lightning:free",
+        "status": 200,
+        "served_model": "nvidia/nemotron-3.5-lightning:free",
+        "cost_usd": 0,
+        "seconds": 17.52496439999959
+      },
+      {
+        "phase": "Judge",
+        "requested_model": "nvidia/nemotron-3.5-lightning:free",
+        "status": 200,
+        "served_model": "nvidia/nemotron-3.5-lightning:free",
+        "cost_usd": 0,
+        "seconds": 24.661966900000152
+      },
+      {
+        "phase": "Judge",
+        "requested_model": "nvidia/nemotron-3.5-lightning:free",
+        "status": 200,
+        "served_model": "nvidia/nemotron-3.5-lightning:free",
+        "cost_usd": 0,
+        "seconds": 21.866092299999764
+      }
+    ],
+    [
+      {
+        "phase": "ClueDecision",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "agent_id": "agent_a",
+        "retrieved": true,
+        "status": 200,
+        "served_model": "baidu/ernie-5.5-flash-preview:free",
+        "cost_usd": 0,
+        "raw_disclosure": false,
+        "seconds": 1.072325200000705
+      },
+      {
+        "phase": "ClueDecision",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "agent_id": "agent_b",
+        "retrieved": true,
+        "status": 200,
+        "served_model": "baidu/ernie-5.5-flash-preview:free",
+        "cost_usd": 0,
+        "raw_disclosure": false,
+        "seconds": 2.5576868999996805
+      },
+      {
+        "phase": "ClueDecision",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "agent_id": "agent_d",
+        "retrieved": true,
+        "status": 200,
+        "served_model": "baidu/ernie-5.5-flash-preview:free",
+        "cost_usd": 0,
+        "raw_disclosure": false,
+        "seconds": 0.8950752000000648
+      },
+      {
+        "phase": "ClueDecision",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "agent_id": "agent_c",
+        "retrieved": true,
+        "status": 200,
+        "served_model": "baidu/ernie-5.5-flash-preview:free",
+        "cost_usd": 0,
+        "raw_disclosure": false,
+        "seconds": 1.2253233000010368
+      },
+      {
+        "phase": "DebateDecision",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "seconds": 17.168110100001286
+      },
+      {
+        "phase": "DebateDecision",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "status": 200,
+        "served_model": "baidu/ernie-5.5-flash-preview:free",
+        "cost_usd": 0,
+        "seconds": 9.155942299999879
+      },
+      {
+        "phase": "DebateDecision",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "status": 200,
+        "served_model": "baidu/ernie-5.5-flash-preview:free",
+        "cost_usd": 0,
+        "seconds": 8.027188000000024
+      },
+      {
+        "phase": "DebateDecision",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "seconds": 4.8743910000011965
+      },
+      {
+        "phase": "DebateDecision",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "seconds": 0.3625147000002471
+      },
+      {
+        "phase": "DiscussionVote",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "status": 429,
+        "limit_source": "upstream_provider_shared_pool",
+        "retry_delay_seconds": 60,
+        "served_model": null,
+        "cost_usd": null,
+        "seconds": 0.30704209999930754
+      },
+      {
+        "phase": "DiscussionVote",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "status": 429,
+        "limit_source": "upstream_provider_shared_pool",
+        "retry_delay_seconds": 60,
+        "served_model": null,
+        "cost_usd": null,
+        "seconds": 0.4577924000004714
+      },
+      {
+        "phase": "DiscussionVote",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "status": 200,
+        "served_model": "baidu/ernie-5.5-flash-preview:free",
+        "cost_usd": 0,
+        "seconds": 1.4941360999982862
+      },
+      {
+        "phase": "DiscussionVote",
+        "requested_model": "baidu/ernie-5.5-flash-preview:free",
+        "status": 429,
+        "limit_source": "upstream_provider_shared_pool",
+        "retry_delay_seconds": 60,
+        "served_model": null,
+        "cost_usd": null,
+        "seconds": 0.3117567000008421
+      }
+    ]
+  ],
+  "blocker": "Pair 3 on failed twice; see checkpoint"
+}

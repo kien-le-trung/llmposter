@@ -1,10 +1,10 @@
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_app_settings
 from app.db.session import get_db
 from app.services.game import engine, schemas
-from app.services.voting.schemas import VoteResponse
+from app.services.voting.schemas import VoteProgressResponse, VoteResponse
 
 router = APIRouter(prefix="/rounds", tags=["rounds"])
 
@@ -53,6 +53,15 @@ async def submit_clue(
         return await engine.submit_clue(
             round_id, payload, db, settings, http_client=http_client, schedule=background_tasks.add_task,
         )
+    except engine.GameError as exc:
+        raise _http_error(exc) from exc
+
+
+@router.get("/{round_id}/vote/progress", response_model=VoteProgressResponse)
+async def get_vote_progress(round_id: str, response: Response) -> VoteProgressResponse:
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        return await engine.get_vote_progress(round_id)
     except engine.GameError as exc:
         raise _http_error(exc) from exc
 

@@ -1,0 +1,50 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "paired_rounds": 3,
+  "planned_rounds": 3,
+  "arms": {
+    "target": {
+      "regular_correct": 5,
+      "regular_votes": 9,
+      "imposters_caught": 1,
+      "ties": 1,
+      "vote_seconds_median": 47.39859470000374,
+      "vote_seconds_p95": 84.72804139999789,
+      "requests": 12,
+      "successful_response_retries": 0,
+      "providers": {
+        "Reka": 1,
+        "CoreWeave": 2,
+        "Wafer": 1,
+        "Particle AI": 3,
+        "DigitalOcean": 1,
+        "River": 1,
+        "Makora": 1,
+        "Together": 1,
+        "Fireworks": 1
+      },
+      "cost": 0.02627598
+    },
+    "probability": {
+      "regular_correct": 3,
+      "regular_votes": 9,
+      "imposters_caught": 0,
+      "ties": 1,
+      "vote_seconds_median": 46.5564942000201,
+      "vote_seconds_p95": 125.69563350002863,
+      "requests": 12,
+      "successful_response_retries": 0,
+      "providers": {
+        "Makora": 1,
+        "Particle AI": 3,
+        "InferenceNet": 1,
+        "Wafer": 2,
+        "CoreWeave": 2,
+        "River": 1,
+        "Crusoe": 1,
+        "Reka": 1
+      },
+      "cost": 0.023883685
+    }
+  }
+}

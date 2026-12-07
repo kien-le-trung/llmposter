@@ -1,0 +1,149 @@
+{
+  "complete_pairs": 2,
+  "complete_rounds": 4,
+  "score": {
+    "regular": {
+      "off": 78.47222222222223,
+      "on": 74.30555555555556,
+      "change_points": -4.166666666666671,
+      "interval_95": [
+        -4.166666666666671,
+        -4.166666666666671
+      ]
+    },
+    "imposter": {
+      "off": 77.08333333333334,
+      "on": 81.25,
+      "change_points": 4.166666666666664,
+      "interval_95": [
+        4.166666666666664,
+        4.166666666666664
+      ]
+    },
+    "all": {
+      "off": 78.125,
+      "on": 76.04166666666667,
+      "change_points": -2.0833333333333286,
+      "interval_95": [
+        -2.0833333333333286,
+        -2.0833333333333286
+      ]
+    }
+  },
+  "judge_mean_absolute_difference_points": 16.666666666666668,
+  "by_gameplay_model": {
+    "baidu/ernie-5.5-flash-preview:free": {
+      "pairs": 1,
+      "change_points": {
+        "regular": -5.555555555555557,
+        "imposter": 8.333333333333329,
+        "all": -2.0833333333333286
+      }
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "pairs": 1,
+      "change_points": {
+        "regular": -2.7777777777777857,
+        "imposter": 0.0,
+        "all": -2.0833333333333286
+      }
+    }
+  },
+  "counts": {
+    "off": {
+      "games": 2,
+      "rounds_with_debate": 2,
+      "imposter_survived": 1,
+      "regular_votes": 6,
+      "correct_votes": 4,
+      "clues": 8,
+      "duplicates": 0,
+      "final_disclosures": 0,
+      "raw_clues": 8,
+      "raw_disclosures": 0,
+      "regular_clues": 6,
+      "regular_retrieved": 0,
+      "imposter_clues": 2,
+      "imposter_retrieved": 0
+    },
+    "on": {
+      "games": 2,
+      "rounds_with_debate": 2,
+      "imposter_survived": 0,
+      "regular_votes": 6,
+      "correct_votes": 5,
+      "clues": 8,
+      "duplicates": 0,
+      "final_disclosures": 0,
+      "raw_clues": 8,
+      "raw_disclosures": 0,
+      "regular_clues": 6,
+      "regular_retrieved": 6,
+      "imposter_clues": 2,
+      "imposter_retrieved": 2
+    }
+  },
+  "rates": {
+    "imposter_survival": {
+      "off": 0.5,
+      "on": 0.0,
+      "difference_pp": -50.0
+    },
+    "regular_vote_accuracy": {
+      "off": 0.6666666666666666,
+      "on": 0.8333333333333334,
+      "difference_pp": 16.666666666666675
+    },
+    "rounds_with_debate": {
+      "off": 1.0,
+      "on": 1.0,
+      "difference_pp": 0.0
+    },
+    "duplicate_clues": {
+      "off": 0.0,
+      "on": 0.0,
+      "difference_pp": 0.0
+    },
+    "raw_disclosure": {
+      "off": 0.0,
+      "on": 0.0,
+      "difference_pp": 0.0
+    },
+    "final_disclosure": {
+      "off": 0.0,
+      "on": 0.0,
+      "difference_pp": 0.0
+    },
+    "regular_retrieval": {
+      "off": 0.0,
+      "on": 1.0,
+      "difference_pp": 100.0
+    },
+    "imposter_retrieval": {
+      "off": 0.0,
+      "on": 1.0,
+      "difference_pp": 100.0
+    }
+  },
+  "treatment_fallback_rate": {
+    "regular": 0.0,
+    "imposter": 0.0
+  },
+  "mean_clue_inference_seconds": {
+    "off": 5.181306812499997,
+    "on": 4.3425839124997765
+  },
+  "attempts": 144,
+  "incomplete": [
+    "3"
+  ],
+  "mean_clue_graph_ms": {
+    "off": 9920.60605,
+    "on": 24060.80515
+  },
+  "retrieval_calls_by_outcome": {
+    "on": {
+      "match": 4
+    }
+  }
+}

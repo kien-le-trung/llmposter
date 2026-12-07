@@ -37,6 +37,7 @@ class InferenceRequest:
     prompt: str
     agent: AgentConfig
     response_schema: dict[str, Any] | None = None
+    prefer_native_schema: bool = False
 
 
 @dataclass(frozen=True)
@@ -49,6 +50,22 @@ class InferenceServiceError(Exception):
     """Raised when the model inference service cannot return a usable response."""
 
 
+def _strict_wire_schema(schema: dict[str, Any]) -> dict[str, Any]:
+    """Keep the provider-portable shape. Pydantic still enforces local field bounds."""
+    result = {key: schema[key] for key in ("type", "$ref", "enum", "const", "description") if key in schema}
+    for key in ("$defs", "properties"):
+        if key in schema:
+            result[key] = {name: _strict_wire_schema(value) for name, value in schema[key].items()}
+    if result.get("type") == "object":
+        result["required"] = list(result["properties"])
+        result["additionalProperties"] = False
+    if "anyOf" in schema:
+        result["anyOf"] = [_strict_wire_schema(choice) for choice in schema["anyOf"]]
+    if "items" in schema:
+        result["items"] = _strict_wire_schema(schema["items"])
+    return result
+
+
 class InferenceClient:
     def __init__(self, settings, max_concurrent_requests: int | None = None, *, http_client: httpx.AsyncClient | None = None) -> None:
         self.settings = settings
@@ -59,6 +76,10 @@ class InferenceClient:
         self._semaphore = asyncio.Semaphore(limit)
         self._limit = limit
         self._http_client = http_client
+
+    def _uses_native_schema(self, request: InferenceRequest) -> bool:
+        return (request.prefer_native_schema and self.settings.openrouter_strict_gameplay_schema_enabled
+                and self.llm_config.provider == "openrouter" and self.settings.inference_mode == "remote")
 
     def require_transport(self):
         if self._http_client is None:
@@ -131,6 +152,12 @@ class InferenceClient:
             "max_tokens": self._resolve_max_tokens(request, llm_config),
             "model": llm_config.model,
         }
+        if request.response_schema is not None and self._uses_native_schema(request):
+            payload["provider"] = {"require_parameters": True}
+            payload["response_format"] = {"type": "json_schema", "json_schema": {
+                "name": request.response_schema["title"], "strict": True,
+                "schema": _strict_wire_schema(request.response_schema),
+            }}
 
         last_error: Exception | None = None
         for attempt in range(1, DEFAULT_MAX_ATTEMPTS + 1):
@@ -271,8 +298,9 @@ class InferenceClient:
         max_attempts: int = 3,
         validate: Callable[[StructuredModel], None] | None = None,
     ) -> tuple[StructuredModel, InferenceResult]:
-        response_schema = response_model.model_json_schema()
-        prompt = self._build_structured_prompt(request.prompt, response_schema)
+        response_schema = request.response_schema if request.response_schema is not None else response_model.model_json_schema()
+        native_schema = self._uses_native_schema(request)
+        prompt = request.prompt if native_schema else self._build_structured_prompt(request.prompt, response_schema)
         last_error = "unknown validation error"
 
         with measure_stage(
@@ -294,6 +322,7 @@ class InferenceClient:
                             prompt=retry_prompt,
                             agent=request.agent,
                             response_schema=response_schema,
+                            prefer_native_schema=request.prefer_native_schema,
                         )
                         with latency.scope(structured_attempt=attempt + 1):
                             result = await self.generate(structured_request)
@@ -310,7 +339,7 @@ class InferenceClient:
                     with measure_stage("schema_validation", {"attempt": str(attempt + 1)}), latency.span(
                         "schema_validation", structured_attempt=attempt + 1,
                     ):
-                        json_text = _extract_json_object(result.text)
+                        json_text = result.text if native_schema else _extract_json_object(result.text)
                         validation_reason = "schema_validation"
                         structured_response = response_model.model_validate_json(json_text)
                         validation_reason = "domain_validation"
@@ -339,20 +368,36 @@ class InferenceClient:
                     inference_mode="fake",
                 )
 
-            if "comment" in properties and "memory" in properties:
-                return InferenceResult(
-                    text=json.dumps({"comment": "Could you explain how your clue fits?",
-                                     "memory": {"summary": "", "observations": [],
-                                                "suspicions": [], "questions": []}}),
-                    inference_mode="fake",
-                )
-
-            if "target_id" in properties:
+            if "replies" in properties and "memory" in properties:
                 context, _ = json.JSONDecoder().raw_decode(
                     request.prompt.split("GAME_CONTEXT:\n", 1)[1]
                 )
-                target = next(p["id"] for p in context["players"] if p["id"] != context["your_id"])
-                return InferenceResult(text=json.dumps({"target_id": target}), inference_mode="fake")
+                sources = context["new_messages"][::-1] + context["recent_messages"][::-1] + context["clues"]
+                source = next((entry for entry in sources if entry["player_id"] != context["your_id"]), None)
+                replies = []
+                if source is not None and not context["must_stay_silent"]:
+                    replies.append({"recipient_player_id": source["player_id"],
+                                    "text": "Could you explain how your clue fits?",
+                                    "reply_to": source["source_key"]})
+                output = {"own_clue_comment": None, "replies": replies,
+                          "memory": {"summary": "", "observations": [], "suspicions": [], "questions": []}}
+                if "probabilities" in properties:
+                    eligible = [p["id"] for p in context["players"] if p["id"] != context["your_id"]]
+                    output["probabilities"] = {player_id: float(index == 0) for index, player_id in enumerate(eligible)}
+                return InferenceResult(
+                    text=json.dumps(output),
+                    inference_mode="fake",
+                )
+
+            if "target_id" in properties or "probabilities" in properties:
+                context, _ = json.JSONDecoder().raw_decode(
+                    request.prompt.split("GAME_CONTEXT:\n", 1)[1]
+                )
+                eligible = [p["id"] for p in context["players"] if p["id"] != context["your_id"]]
+                target = eligible[0]
+                ballot = ({"probabilities": {player_id: float(player_id == target) for player_id in eligible}}
+                          if "probabilities" in properties else {"target_id": target})
+                return InferenceResult(text=json.dumps(ballot), inference_mode="fake")
 
         return InferenceResult(
             text=(

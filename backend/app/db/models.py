@@ -97,6 +97,9 @@ class DiscussionMessageModel(Base):
     sequence: Mapped[int] = mapped_column(Integer, nullable=False)
     inference_mode: Mapped[str] = mapped_column(String(64), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    recipient_player_id: Mapped[str | None] = mapped_column(String(64))
+    reply_to: Mapped[str | None] = mapped_column(String(96))
+    episode: Mapped[dict | None] = mapped_column(JSON(none_as_null=True), nullable=True)
 
 
 class WordFeedbackModel(Base):

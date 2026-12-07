@@ -7,6 +7,12 @@ class AgentVoteResponse(BaseModel):
     inference_mode: str
 
 
+class VoteProgressResponse(BaseModel):
+    voted_agent_id: str | None
+    agent_votes: list[AgentVoteResponse]
+    pending_agent_ids: list[str]
+
+
 class VoteCountResponse(BaseModel):
     player_id: str
     player_name: str

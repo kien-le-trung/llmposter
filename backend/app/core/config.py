@@ -67,12 +67,17 @@ class Settings(BaseSettings):
     agent_config_source: str = Field(default="static", alias="AGENT_CONFIG_SOURCE")
     # Experiment-tunable settings.
     llm_config: LLMConfig = DEFAULT_LLM_CONFIG
+    openrouter_strict_gameplay_schema_enabled: bool = False
+    vote_probabilities_enabled: bool = False
     inference_mode: str = Field(default="remote")
     discussion_duration_seconds: int = Field(default=120, ge=1, le=600)
     discussion_debounce_seconds: float = Field(default=0.5, gt=0, le=60)
     discussion_cooldown_seconds: float = Field(default=2, gt=0, le=60)
     discussion_silence_seconds: float = Field(default=10, gt=0, le=600)
     discussion_max_concurrent_turns: int = Field(default=4, ge=1, le=64)
+    debate_episode_capture_enabled: bool = False
+    debate_episode_retrieval_enabled: bool = False
+    debate_episode_corpus_path: Path | None = None
     clue_prompt_technique: str = Field(default="few_shot")
     imposter_clue_rag_enabled: bool = False
     non_imposter_clue_rag_enabled: bool = False

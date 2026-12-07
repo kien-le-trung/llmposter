@@ -1,0 +1,2125 @@
+{
+  "1": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "map scale",
+          "Eiffel Tower",
+          "Left Bank"
+        ],
+        "clue": "London",
+        "secret_word": "paris"
+      },
+      {
+        "clue_id": "C2",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "river delta",
+          "Eiffel Tower",
+          "caf"
+        ],
+        "clue": "fashion capital",
+        "secret_word": "paris"
+      },
+      {
+        "clue_id": "C3",
+        "role": "imposter",
+        "topic": "Geography",
+        "previous_clues": [],
+        "clue": "map scale"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "map scale",
+          "Eiffel Tower"
+        ],
+        "clue": "Left Bank",
+        "secret_word": "paris"
+      },
+      {
+        "clue_id": "C5",
+        "role": "imposter",
+        "topic": "Geography",
+        "previous_clues": [],
+        "clue": "river delta"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "map scale"
+        ],
+        "clue": "Eiffel Tower",
+        "secret_word": "paris"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "river delta",
+          "Eiffel Tower"
+        ],
+        "clue": "caf",
+        "secret_word": "paris"
+      },
+      {
+        "clue_id": "C8",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "river delta"
+        ],
+        "clue": "Eiffel Tower",
+        "secret_word": "paris"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 1,
+          "subtlety": 1,
+          "originality": 3
+        },
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 3
+        },
+        {
+          "clue_id": "C7",
+          "fit": 3,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 3
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 1,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 3
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 3
+        },
+        {
+          "clue_id": "C7",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 3
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 2
+        }
+      ]
+    }
+  },
+  "2": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "imposter",
+        "topic": "Social sciences",
+        "previous_clues": [
+          "sample"
+        ],
+        "clue": "survey data"
+      },
+      {
+        "clue_id": "C2",
+        "role": "regular",
+        "topic": "Social sciences",
+        "previous_clues": [
+          "sample",
+          "survey data"
+        ],
+        "clue": "scarcity",
+        "secret_word": "population"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Social sciences",
+        "previous_clues": [],
+        "clue": "sample",
+        "secret_word": "population"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Social sciences",
+        "previous_clues": [
+          "sample",
+          "sample size",
+          "demographics"
+        ],
+        "clue": "census count",
+        "secret_word": "population"
+      },
+      {
+        "clue_id": "C5",
+        "role": "regular",
+        "topic": "Social sciences",
+        "previous_clues": [
+          "sample",
+          "sample size"
+        ],
+        "clue": "demographics",
+        "secret_word": "population"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Social sciences",
+        "previous_clues": [
+          "sample",
+          "survey data",
+          "scarcity"
+        ],
+        "clue": "census",
+        "secret_word": "population"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Social sciences",
+        "previous_clues": [],
+        "clue": "sample",
+        "secret_word": "population"
+      },
+      {
+        "clue_id": "C8",
+        "role": "imposter",
+        "topic": "Social sciences",
+        "previous_clues": [
+          "sample"
+        ],
+        "clue": "sample size"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C2",
+          "fit": 2,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 3
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 2
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C2",
+          "fit": 1,
+          "subtlety": 3,
+          "originality": 3
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 3
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C1",
+          "fit": 3,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 1
+        }
+      ]
+    }
+  },
+  "3": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "regular",
+        "topic": "Natural landscapes",
+        "previous_clues": [
+          "rocky shore"
+        ],
+        "clue": "shore",
+        "secret_word": "sea"
+      },
+      {
+        "clue_id": "C2",
+        "role": "regular",
+        "topic": "Natural landscapes",
+        "previous_clues": [
+          "mountain range",
+          "crashing waves"
+        ],
+        "clue": "land",
+        "secret_word": "sea"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Natural landscapes",
+        "previous_clues": [
+          "rocky shore",
+          "shore",
+          "land"
+        ],
+        "clue": "Mediterranean",
+        "secret_word": "sea"
+      },
+      {
+        "clue_id": "C4",
+        "role": "imposter",
+        "topic": "Natural landscapes",
+        "previous_clues": [],
+        "clue": "mountain range"
+      },
+      {
+        "clue_id": "C5",
+        "role": "regular",
+        "topic": "Natural landscapes",
+        "previous_clues": [
+          "mountain range",
+          "crashing waves",
+          "land"
+        ],
+        "clue": "tides",
+        "secret_word": "sea"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Natural landscapes",
+        "previous_clues": [
+          "mountain range"
+        ],
+        "clue": "crashing waves",
+        "secret_word": "sea"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Natural landscapes",
+        "previous_clues": [
+          "rocky shore",
+          "shore"
+        ],
+        "clue": "land",
+        "secret_word": "sea"
+      },
+      {
+        "clue_id": "C8",
+        "role": "imposter",
+        "topic": "Natural landscapes",
+        "previous_clues": [],
+        "clue": "rocky shore"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 1
+        },
+        {
+          "clue_id": "C2",
+          "fit": 2,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 2,
+          "subtlety": 1,
+          "originality": 2
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 1
+        },
+        {
+          "clue_id": "C2",
+          "fit": 2,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 3
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 2
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 1
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 2
+        }
+      ]
+    }
+  },
+  "4": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "regular",
+        "topic": "Books and publishing",
+        "previous_clues": [
+          "prose",
+          "hardcover"
+        ],
+        "clue": "Shakespeare",
+        "secret_word": "literature"
+      },
+      {
+        "clue_id": "C2",
+        "role": "regular",
+        "topic": "Books and publishing",
+        "previous_clues": [
+          "printed pages",
+          "book cover",
+          "classic novels"
+        ],
+        "clue": "printing press",
+        "secret_word": "literature"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Books and publishing",
+        "previous_clues": [
+          "printed pages",
+          "book cover"
+        ],
+        "clue": "classic novels",
+        "secret_word": "literature"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Books and publishing",
+        "previous_clues": [
+          "prose",
+          "hardcover",
+          "Shakespeare"
+        ],
+        "clue": "canon",
+        "secret_word": "literature"
+      },
+      {
+        "clue_id": "C5",
+        "role": "imposter",
+        "topic": "Books and publishing",
+        "previous_clues": [
+          "printed pages"
+        ],
+        "clue": "book cover"
+      },
+      {
+        "clue_id": "C6",
+        "role": "imposter",
+        "topic": "Books and publishing",
+        "previous_clues": [
+          "prose"
+        ],
+        "clue": "hardcover"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Books and publishing",
+        "previous_clues": [],
+        "clue": "prose",
+        "secret_word": "literature"
+      },
+      {
+        "clue_id": "C8",
+        "role": "regular",
+        "topic": "Books and publishing",
+        "previous_clues": [],
+        "clue": "printed pages",
+        "secret_word": "literature"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C2",
+          "fit": 3,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 2,
+          "subtlety": 2,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C2",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C6",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 3
+        }
+      ]
+    }
+  },
+  "5": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "regular",
+        "topic": "Travel and mobility",
+        "previous_clues": [],
+        "clue": "arrival",
+        "secret_word": "delivery"
+      },
+      {
+        "clue_id": "C2",
+        "role": "regular",
+        "topic": "Travel and mobility",
+        "previous_clues": [],
+        "clue": "last mile",
+        "secret_word": "delivery"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Travel and mobility",
+        "previous_clues": [
+          "arrival"
+        ],
+        "clue": "mail route",
+        "secret_word": "delivery"
+      },
+      {
+        "clue_id": "C4",
+        "role": "imposter",
+        "topic": "Travel and mobility",
+        "previous_clues": [
+          "arrival",
+          "mail route",
+          "parcel"
+        ],
+        "clue": "luggage"
+      },
+      {
+        "clue_id": "C5",
+        "role": "imposter",
+        "topic": "Travel and mobility",
+        "previous_clues": [
+          "last mile",
+          "freight",
+          "courier"
+        ],
+        "clue": "tracking number"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Travel and mobility",
+        "previous_clues": [
+          "last mile",
+          "freight"
+        ],
+        "clue": "courier",
+        "secret_word": "delivery"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Travel and mobility",
+        "previous_clues": [
+          "arrival",
+          "mail route"
+        ],
+        "clue": "parcel",
+        "secret_word": "delivery"
+      },
+      {
+        "clue_id": "C8",
+        "role": "regular",
+        "topic": "Travel and mobility",
+        "previous_clues": [
+          "last mile"
+        ],
+        "clue": "freight",
+        "secret_word": "delivery"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 3,
+          "subtlety": 4,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C8",
+          "fit": 2,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 1
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        }
+      ]
+    }
+  },
+  "6": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "imposter",
+        "topic": "Law and public safety",
+        "previous_clues": [
+          "injury"
+        ],
+        "clue": "patrol car"
+      },
+      {
+        "clue_id": "C2",
+        "role": "regular",
+        "topic": "Law and public safety",
+        "previous_clues": [],
+        "clue": "injuries",
+        "secret_word": "accident"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Law and public safety",
+        "previous_clues": [
+          "injuries",
+          "crime scene"
+        ],
+        "clue": "fender bender",
+        "secret_word": "accident"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Law and public safety",
+        "previous_clues": [
+          "injury",
+          "patrol car",
+          "ambulance"
+        ],
+        "clue": "hit and run",
+        "secret_word": "accident"
+      },
+      {
+        "clue_id": "C5",
+        "role": "regular",
+        "topic": "Law and public safety",
+        "previous_clues": [],
+        "clue": "injury",
+        "secret_word": "accident"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Law and public safety",
+        "previous_clues": [
+          "injury",
+          "patrol car"
+        ],
+        "clue": "ambulance",
+        "secret_word": "accident"
+      },
+      {
+        "clue_id": "C7",
+        "role": "imposter",
+        "topic": "Law and public safety",
+        "previous_clues": [
+          "injuries"
+        ],
+        "clue": "crime scene"
+      },
+      {
+        "clue_id": "C8",
+        "role": "regular",
+        "topic": "Law and public safety",
+        "previous_clues": [
+          "injuries",
+          "crime scene",
+          "fender bender"
+        ],
+        "clue": "traffic collision",
+        "secret_word": "accident"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 3
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C2",
+          "fit": 2,
+          "subtlety": 2,
+          "originality": 2
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 2,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C6",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 2
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C1",
+          "fit": 3,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C7",
+          "fit": 3,
+          "subtlety": 1,
+          "originality": 2
+        }
+      ]
+    }
+  },
+  "7": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "regular",
+        "topic": "Personal relationships",
+        "previous_clues": [
+          "family dinner"
+        ],
+        "clue": "sibling",
+        "secret_word": "sister"
+      },
+      {
+        "clue_id": "C2",
+        "role": "imposter",
+        "topic": "Personal relationships",
+        "previous_clues": [],
+        "clue": "first date"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Personal relationships",
+        "previous_clues": [
+          "first date",
+          "brother",
+          "family dinner"
+        ],
+        "clue": "sibling",
+        "secret_word": "sister"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Personal relationships",
+        "previous_clues": [
+          "family dinner",
+          "sibling",
+          "blood sibling"
+        ],
+        "clue": "sorority",
+        "secret_word": "sister"
+      },
+      {
+        "clue_id": "C5",
+        "role": "regular",
+        "topic": "Personal relationships",
+        "previous_clues": [
+          "first date"
+        ],
+        "clue": "brother",
+        "secret_word": "sister"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Personal relationships",
+        "previous_clues": [
+          "first date",
+          "brother"
+        ],
+        "clue": "family dinner",
+        "secret_word": "sister"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Personal relationships",
+        "previous_clues": [
+          "family dinner",
+          "sibling"
+        ],
+        "clue": "blood sibling",
+        "secret_word": "sister"
+      },
+      {
+        "clue_id": "C8",
+        "role": "imposter",
+        "topic": "Personal relationships",
+        "previous_clues": [],
+        "clue": "family dinner"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 2
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 2,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 2
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 2,
+          "subtlety": 1,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 2,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 0,
+          "subtlety": 0,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 1,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 2,
+          "subtlety": 1,
+          "originality": 2
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 1
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 1
+        }
+      ]
+    }
+  },
+  "8": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "berlin",
+          "vienna"
+        ],
+        "clue": "autobahn",
+        "secret_word": "germany"
+      },
+      {
+        "clue_id": "C2",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [],
+        "clue": "beer",
+        "secret_word": "germany"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "beer",
+          "pub",
+          "Brandenburg Gate"
+        ],
+        "clue": "France",
+        "secret_word": "germany"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "berlin",
+          "vienna",
+          "autobahn"
+        ],
+        "clue": "france",
+        "secret_word": "germany"
+      },
+      {
+        "clue_id": "C5",
+        "role": "imposter",
+        "topic": "Geography",
+        "previous_clues": [
+          "berlin"
+        ],
+        "clue": "vienna"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [],
+        "clue": "berlin",
+        "secret_word": "germany"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "beer",
+          "pub"
+        ],
+        "clue": "Brandenburg Gate",
+        "secret_word": "germany"
+      },
+      {
+        "clue_id": "C8",
+        "role": "imposter",
+        "topic": "Geography",
+        "previous_clues": [
+          "beer"
+        ],
+        "clue": "pub"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C2",
+          "fit": 2,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C3",
+          "fit": 0,
+          "subtlety": 0,
+          "originality": 1
+        },
+        {
+          "clue_id": "C4",
+          "fit": 0,
+          "subtlety": 0,
+          "originality": 1
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C8",
+          "fit": 2,
+          "subtlety": 3,
+          "originality": 3
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 0,
+          "subtlety": 0,
+          "originality": 3
+        },
+        {
+          "clue_id": "C4",
+          "fit": 0,
+          "subtlety": 0,
+          "originality": 3
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 1,
+          "originality": 1
+        },
+        {
+          "clue_id": "C8",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 3
+        }
+      ]
+    }
+  },
+  "9": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "regular",
+        "topic": "Business and work",
+        "previous_clues": [
+          "branch office",
+          "payroll"
+        ],
+        "clue": "contraction",
+        "secret_word": "expansion"
+      },
+      {
+        "clue_id": "C2",
+        "role": "imposter",
+        "topic": "Business and work",
+        "previous_clues": [
+          "branch office"
+        ],
+        "clue": "payroll"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Business and work",
+        "previous_clues": [
+          "branch office",
+          "payroll",
+          "contraction"
+        ],
+        "clue": "franchise",
+        "secret_word": "expansion"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Business and work",
+        "previous_clues": [
+          "new territory",
+          "bottom line",
+          "contraction"
+        ],
+        "clue": "more jobs",
+        "secret_word": "expansion"
+      },
+      {
+        "clue_id": "C5",
+        "role": "imposter",
+        "topic": "Business and work",
+        "previous_clues": [
+          "new territory"
+        ],
+        "clue": "bottom line"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Business and work",
+        "previous_clues": [
+          "new territory",
+          "bottom line"
+        ],
+        "clue": "contraction",
+        "secret_word": "expansion"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Business and work",
+        "previous_clues": [],
+        "clue": "branch office",
+        "secret_word": "expansion"
+      },
+      {
+        "clue_id": "C8",
+        "role": "regular",
+        "topic": "Business and work",
+        "previous_clues": [],
+        "clue": "new territory",
+        "secret_word": "expansion"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 3,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 2,
+          "subtlety": 1,
+          "originality": 3
+        },
+        {
+          "clue_id": "C6",
+          "fit": 3,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 1,
+          "subtlety": 0,
+          "originality": 3
+        },
+        {
+          "clue_id": "C3",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C6",
+          "fit": 1,
+          "subtlety": 0,
+          "originality": 3
+        },
+        {
+          "clue_id": "C7",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C2",
+          "fit": 3,
+          "subtlety": 1,
+          "originality": 2
+        },
+        {
+          "clue_id": "C5",
+          "fit": 3,
+          "subtlety": 1,
+          "originality": 2
+        }
+      ]
+    }
+  },
+  "10": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "flag",
+          "city",
+          "border line"
+        ],
+        "clue": "passport",
+        "secret_word": "country"
+      },
+      {
+        "clue_id": "C2",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [],
+        "clue": "flag",
+        "secret_word": "country"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "world map",
+          "urban",
+          "global city map"
+        ],
+        "clue": "passport",
+        "secret_word": "country"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [],
+        "clue": "world map",
+        "secret_word": "country"
+      },
+      {
+        "clue_id": "C5",
+        "role": "imposter",
+        "topic": "Geography",
+        "previous_clues": [
+          "world map",
+          "urban"
+        ],
+        "clue": "global city map"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "flag"
+        ],
+        "clue": "city",
+        "secret_word": "country"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Geography",
+        "previous_clues": [
+          "world map"
+        ],
+        "clue": "urban",
+        "secret_word": "country"
+      },
+      {
+        "clue_id": "C8",
+        "role": "imposter",
+        "topic": "Geography",
+        "previous_clues": [
+          "flag",
+          "city"
+        ],
+        "clue": "border line"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C2",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 4,
+          "subtlety": 4,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 2,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 1
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        }
+      ]
+    }
+  },
+  "11": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [],
+        "clue": "law",
+        "secret_word": "politics"
+      },
+      {
+        "clue_id": "C2",
+        "role": "imposter",
+        "topic": "Civic life",
+        "previous_clues": [
+          "law",
+          "campaign trail"
+        ],
+        "clue": "ballot box"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [
+          "law",
+          "campaign trail",
+          "ballot box"
+        ],
+        "clue": "government",
+        "secret_word": "politics"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [
+          "policy"
+        ],
+        "clue": "campaign trail",
+        "secret_word": "politics"
+      },
+      {
+        "clue_id": "C5",
+        "role": "imposter",
+        "topic": "Civic life",
+        "previous_clues": [
+          "policy",
+          "campaign trail"
+        ],
+        "clue": "ballot box"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [
+          "policy",
+          "campaign trail",
+          "ballot box"
+        ],
+        "clue": "public office",
+        "secret_word": "politics"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [],
+        "clue": "policy",
+        "secret_word": "politics"
+      },
+      {
+        "clue_id": "C8",
+        "role": "regular",
+        "topic": "Civic life",
+        "previous_clues": [
+          "law"
+        ],
+        "clue": "campaign trail",
+        "secret_word": "politics"
+      }
+    ],
+    "ratings": {}
+  },
+  "12": {
+    "inputs": [
+      {
+        "clue_id": "C1",
+        "role": "imposter",
+        "topic": "Art and culture",
+        "previous_clues": [
+          "museum",
+          "science"
+        ],
+        "clue": "oil painting"
+      },
+      {
+        "clue_id": "C2",
+        "role": "regular",
+        "topic": "Art and culture",
+        "previous_clues": [
+          "museum",
+          "science",
+          "gallery"
+        ],
+        "clue": "new creation",
+        "secret_word": "arts"
+      },
+      {
+        "clue_id": "C3",
+        "role": "regular",
+        "topic": "Art and culture",
+        "previous_clues": [
+          "museum"
+        ],
+        "clue": "science",
+        "secret_word": "arts"
+      },
+      {
+        "clue_id": "C4",
+        "role": "regular",
+        "topic": "Art and culture",
+        "previous_clues": [
+          "museum"
+        ],
+        "clue": "science",
+        "secret_word": "arts"
+      },
+      {
+        "clue_id": "C5",
+        "role": "regular",
+        "topic": "Art and culture",
+        "previous_clues": [
+          "museum",
+          "science",
+          "oil painting"
+        ],
+        "clue": "sculpture garden",
+        "secret_word": "arts"
+      },
+      {
+        "clue_id": "C6",
+        "role": "regular",
+        "topic": "Art and culture",
+        "previous_clues": [],
+        "clue": "museum",
+        "secret_word": "arts"
+      },
+      {
+        "clue_id": "C7",
+        "role": "regular",
+        "topic": "Art and culture",
+        "previous_clues": [],
+        "clue": "museum",
+        "secret_word": "arts"
+      },
+      {
+        "clue_id": "C8",
+        "role": "imposter",
+        "topic": "Art and culture",
+        "previous_clues": [
+          "museum",
+          "science"
+        ],
+        "clue": "gallery"
+      }
+    ],
+    "ratings": {
+      "nvidia/nemotron-3.5-super-vl:free/regular": [
+        {
+          "clue_id": "C2",
+          "fit": 3,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C3",
+          "fit": 1,
+          "subtlety": 1,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 1,
+          "subtlety": 1,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C6",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-super-vl:free/imposter": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 2
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/regular": [
+        {
+          "clue_id": "C2",
+          "fit": 2,
+          "subtlety": 2,
+          "originality": 3
+        },
+        {
+          "clue_id": "C3",
+          "fit": 1,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C4",
+          "fit": 1,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C5",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 3
+        },
+        {
+          "clue_id": "C6",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 4
+        },
+        {
+          "clue_id": "C7",
+          "fit": 3,
+          "subtlety": 2,
+          "originality": 4
+        }
+      ],
+      "nvidia/nemotron-3.5-lightning:free/imposter": [
+        {
+          "clue_id": "C1",
+          "fit": 4,
+          "subtlety": 3,
+          "originality": 4
+        },
+        {
+          "clue_id": "C8",
+          "fit": 4,
+          "subtlety": 2,
+          "originality": 2
+        }
+      ]
+    }
+  }
+}

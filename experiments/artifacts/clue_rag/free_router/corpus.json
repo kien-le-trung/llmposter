@@ -1,0 +1,1655 @@
+[
+  [
+    "glm53_memory_fix_5",
+    {
+      "word": "london",
+      "imposter_id": "agent_a",
+      "topic": "Geography",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "compass rose"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "Thames"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "Big Ben"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "Buckingham Palace"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_memory_fix_5",
+    {
+      "word": "data",
+      "imposter_id": "agent_b",
+      "topic": "Computing",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "related idea"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "cloud storage"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "gut feeling"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "bytes"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_memory_fix_5",
+    {
+      "word": "street",
+      "imposter_id": "agent_b",
+      "topic": "Urban infrastructure",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "sidewalk"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "crosswalk"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "traffic light"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "traffic lights"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_memory_fix_5",
+    {
+      "word": "music",
+      "imposter_id": "agent_c",
+      "topic": "Art and culture",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "dancing"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "sheet notes"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "stage lights"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "orchestra"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_memory_fix_5",
+    {
+      "word": "development",
+      "imposter_id": "agent_b",
+      "topic": "Business and work",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "morning commute"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "startup growth"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "startup"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "construction site"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_prompt_revision_10",
+    {
+      "word": "data",
+      "imposter_id": "agent_b",
+      "topic": "Computing",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "anecdote"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "memory bank"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "gut feeling"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "bits and bytes"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_prompt_revision_10",
+    {
+      "word": "street",
+      "imposter_id": "agent_b",
+      "topic": "Urban infrastructure",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "crosswalk"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "traffic"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "subway"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "traffic lights"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_prompt_revision_10",
+    {
+      "word": "music",
+      "imposter_id": "agent_c",
+      "topic": "Art and culture",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "Beethoven"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "concert hall"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "violin solo"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "sheet notes"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_prompt_revision_10",
+    {
+      "word": "development",
+      "imposter_id": "agent_b",
+      "topic": "Business and work",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "coffee break"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "real estate"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "startup growth"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "stagnation"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_prompt_revision_10",
+    {
+      "word": "apple",
+      "imposter_id": "agent_b",
+      "topic": "Food and drink",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "orchard fruit"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "harvest pie"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "cider"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "Granny Smith"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_prompt_revision_10",
+    {
+      "word": "baseball",
+      "imposter_id": "agent_b",
+      "topic": "Sport and competition",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "final whistle"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "home run"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "seventh inning"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "cricket"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_prompt_revision_10",
+    {
+      "word": "cancer",
+      "imposter_id": "agent_c",
+      "topic": "Health and medicine",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "oncology ward"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "zodiac sign"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "zodiac crab"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "summer constellation"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_prompt_revision_10",
+    {
+      "word": "mountain",
+      "imposter_id": "agent_d",
+      "topic": "Natural landscapes",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "summit"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "everest"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "avalanche"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "glacier"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_prompt_revision_10",
+    {
+      "word": "aircraft",
+      "imposter_id": "agent_b",
+      "topic": "Travel and mobility",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "cockpit"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "runway"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "Boeing 747"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "boarding pass"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_smoke_10",
+    {
+      "word": "london",
+      "imposter_id": "agent_a",
+      "topic": "Geography",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "river delta"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "Thames"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "Big Ben"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "underground tube"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_smoke_10",
+    {
+      "word": "data",
+      "imposter_id": "agent_b",
+      "topic": "Computing",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "gut feeling"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "cloud storage"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "noise"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "mining"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_smoke_10",
+    {
+      "word": "street",
+      "imposter_id": "agent_b",
+      "topic": "Urban infrastructure",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "pavement"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "crosswalk"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "traffic light"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "sidewalk"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_smoke_10",
+    {
+      "word": "music",
+      "imposter_id": "agent_c",
+      "topic": "Art and culture",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "silence"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "concert hall"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "applause"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "melody"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_smoke_10",
+    {
+      "word": "development",
+      "imposter_id": "agent_b",
+      "topic": "Business and work",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "meeting room"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "startup growth"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "stagnation"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "decline"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_smoke_10",
+    {
+      "word": "apple",
+      "imposter_id": "agent_b",
+      "topic": "Food and drink",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "Granny Smith"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "fruit bowl"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "orange"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "orchard"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_smoke_10",
+    {
+      "word": "baseball",
+      "imposter_id": "agent_b",
+      "topic": "Sport and competition",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "trophy shelf"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "home run"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "Yankees"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "cricket"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_smoke_10",
+    {
+      "word": "cancer",
+      "imposter_id": "agent_c",
+      "topic": "Health and medicine",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "oncology ward"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "chemotherapy"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "tumor"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "radiation therapy"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_smoke_10",
+    {
+      "word": "mountain",
+      "imposter_id": "agent_d",
+      "topic": "Natural landscapes",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "summit"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "avalanche"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "valley"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "ridge"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_smoke_10",
+    {
+      "word": "aircraft",
+      "imposter_id": "agent_b",
+      "topic": "Travel and mobility",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "runway takeoff"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "contrail"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "jet lag"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "layover"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "moment",
+      "imposter_id": "agent_a",
+      "topic": "point",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "perfect timing"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "decisive instant"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "eternity"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "turning point"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "moment",
+      "imposter_id": "agent_a",
+      "topic": "point",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "split second"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "split second"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "eternity"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "decimal"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "history",
+      "imposter_id": "agent_a",
+      "topic": "past",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "old photo album"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "future"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "textbook chapter"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "repeats itself"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "london",
+      "imposter_id": "agent_a",
+      "topic": "capital",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "Big Ben"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "Big Ben"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "London clock"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "New York"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "london",
+      "imposter_id": "agent_a",
+      "topic": "capital",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "Big Ben"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "Big Ben"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "London clock"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "not Paris"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "idea",
+      "imposter_id": "agent_a",
+      "topic": "noesis",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "deep insight"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "lightbulb moment"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "brainstorming session"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "brainstorming session"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "idea",
+      "imposter_id": "agent_a",
+      "topic": "noesis",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "deep insight"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "brainstorm"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "brainstorm"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "brainstorm"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "money",
+      "imposter_id": "agent_c",
+      "topic": "standard",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "piggy bank"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "coins"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "shopping"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "bank vault"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "money",
+      "imposter_id": "agent_c",
+      "topic": "standard",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "bank vault"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "safe deposit"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "shopping spree"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "cash register"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "video",
+      "imposter_id": "agent_c",
+      "topic": "telecom",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "YouTube"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "streaming playback"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "streaming playback"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "buffering"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "video",
+      "imposter_id": "agent_c",
+      "topic": "telecom",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "YouTube"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "home movie"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "streaming"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "binge watching"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "development",
+      "imposter_id": "agent_c",
+      "topic": "improvement",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "construction site"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "construction site"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "zoning"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "renovation"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "development",
+      "imposter_id": "agent_c",
+      "topic": "improvement",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "growing suburb"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "construction site"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "housing project"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "urban development"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "data",
+      "imposter_id": "agent_c",
+      "topic": "information",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "versus wisdom"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "bits and bytes"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "informed decisions"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "data stream"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "data",
+      "imposter_id": "agent_c",
+      "topic": "information",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "gut feeling"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "gigabytes"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "analysis"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "data stream"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "road",
+      "imposter_id": "agent_d",
+      "topic": "way",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "crosswalk"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "railway"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "asphalt"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "traffic lane"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "road",
+      "imposter_id": "agent_d",
+      "topic": "way",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "long highway trip"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "less traveled"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "asphalt journey"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "scenic route"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "food",
+      "imposter_id": "agent_a",
+      "topic": "matter",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "physical substance"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "full stomach"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "Thanksgiving dinner"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "picnic blanket"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "food",
+      "imposter_id": "agent_a",
+      "topic": "matter",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "physical substance"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "full stomach"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "sushi"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "kitchen"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "street",
+      "imposter_id": "agent_b",
+      "topic": "thoroughfare",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "traffic"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "busy street"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "parade"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "downtown traffic"
+        }
+      ]
+    }
+  ],
+  [
+    "glm53_few_vs_zero_live",
+    {
+      "word": "street",
+      "imposter_id": "agent_b",
+      "topic": "thoroughfare",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "traffic lights"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "busy intersection"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "traffic lights"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "city crosswalk"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "family",
+      "imposter_id": "agent_d",
+      "topic": "organization",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "group structure rules"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "Brady Bunch"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "holiday dinner table"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "homecoming dinner"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "video",
+      "imposter_id": "agent_c",
+      "topic": "telecom",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "camera roll"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "audio opposite"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "play button glow"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "signal bars glow"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "office",
+      "imposter_id": "agent_a",
+      "topic": "establishment",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "domestic versus commercial"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "opening hours sign"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "cubicle farm"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "swivel chair squeak"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "office",
+      "imposter_id": "agent_a",
+      "topic": "establishment",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "desk job"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "front door"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "place of work"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "place of work"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "problem",
+      "imposter_id": "agent_d",
+      "topic": "difficulty",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_d",
+          "agent_response": "steep learning curve"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "a difficult situation"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "solution's opposite"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "during a crisis"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "history",
+      "imposter_id": "agent_a",
+      "topic": "past",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "old photograph"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "ancient ruins tour"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "Ancient Rome"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "ancient parchment"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "data",
+      "imposter_id": "agent_c",
+      "topic": "information",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "facts and figures"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "information bits"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "facts and figures"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "data points"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "child",
+      "imposter_id": "agent_b",
+      "topic": "juvenile",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "bedtime story listener"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "young human"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "recess whistle"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "son or daughter"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "art",
+      "imposter_id": "agent_d",
+      "topic": "creation",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_a",
+          "agent_response": "Pablo Picasso"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "artistic creation"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "gallery opening night"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "Leonardo da Vinci"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "education",
+      "imposter_id": "agent_c",
+      "topic": "noesis",
+      "vote": {
+        "imposter_won": false
+      },
+      "clues": [
+        {
+          "agent_id": "agent_c",
+          "agent_response": "quiet study session"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "university lecture hall"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "classroom chalkboard"
+        },
+        {
+          "agent_id": "agent_b",
+          "agent_response": "chalkboard lesson"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "london",
+      "imposter_id": "agent_a",
+      "topic": "capital",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "red double-decker bus"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "foggy thames crossing"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "black cab queue"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "big ben chimes"
+        }
+      ]
+    }
+  ],
+  [
+    "openrouter_router_full",
+    {
+      "word": "road",
+      "imposter_id": "agent_d",
+      "topic": "way",
+      "vote": {
+        "imposter_won": true
+      },
+      "clues": [
+        {
+          "agent_id": "agent_b",
+          "agent_response": "traffic jam"
+        },
+        {
+          "agent_id": "agent_c",
+          "agent_response": "connected cities"
+        },
+        {
+          "agent_id": "agent_a",
+          "agent_response": "railway rival"
+        },
+        {
+          "agent_id": "agent_d",
+          "agent_response": "highway route"
+        }
+      ]
+    }
+  ]
+]

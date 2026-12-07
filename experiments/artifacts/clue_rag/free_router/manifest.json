@@ -1,0 +1,302 @@
+[
+  {
+    "pair": 1,
+    "word": "paris",
+    "topic": "Geography",
+    "seat": 1,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 293328102
+  },
+  {
+    "pair": 2,
+    "word": "population",
+    "topic": "Social sciences",
+    "seat": 2,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 987979315
+  },
+  {
+    "pair": 3,
+    "word": "sea",
+    "topic": "Natural landscapes",
+    "seat": 1,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 3291056984
+  },
+  {
+    "pair": 4,
+    "word": "literature",
+    "topic": "Books and publishing",
+    "seat": 2,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 2186172990
+  },
+  {
+    "pair": 5,
+    "word": "delivery",
+    "topic": "Travel and mobility",
+    "seat": 4,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 3568752975
+  },
+  {
+    "pair": 6,
+    "word": "accident",
+    "topic": "Law and public safety",
+    "seat": 2,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 225157695
+  },
+  {
+    "pair": 7,
+    "word": "sister",
+    "topic": "Personal relationships",
+    "seat": 1,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 102922000
+  },
+  {
+    "pair": 8,
+    "word": "germany",
+    "topic": "Geography",
+    "seat": 2,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 1770010302
+  },
+  {
+    "pair": 9,
+    "word": "expansion",
+    "topic": "Business and work",
+    "seat": 2,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 1200056156
+  },
+  {
+    "pair": 10,
+    "word": "country",
+    "topic": "Geography",
+    "seat": 3,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 206198579
+  },
+  {
+    "pair": 11,
+    "word": "politics",
+    "topic": "Civic life",
+    "seat": 3,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 1470210034
+  },
+  {
+    "pair": 12,
+    "word": "arts",
+    "topic": "Art and culture",
+    "seat": 3,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 2670982717
+  },
+  {
+    "pair": 13,
+    "word": "son",
+    "topic": "Personal relationships",
+    "seat": 1,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 1537481583
+  },
+  {
+    "pair": 14,
+    "word": "department",
+    "topic": "Civic life",
+    "seat": 1,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 3219624246
+  },
+  {
+    "pair": 15,
+    "word": "breath",
+    "topic": "Anatomy and senses",
+    "seat": 3,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 42707650
+  },
+  {
+    "pair": 16,
+    "word": "agent",
+    "topic": "Business and work",
+    "seat": 4,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 2725921193
+  },
+  {
+    "pair": 17,
+    "word": "estate",
+    "topic": "Business and work",
+    "seat": 1,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 914448445
+  },
+  {
+    "pair": 18,
+    "word": "song",
+    "topic": "Art and culture",
+    "seat": 4,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 319188107
+  },
+  {
+    "pair": 19,
+    "word": "storage",
+    "topic": "Computing",
+    "seat": 2,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 1674954771
+  },
+  {
+    "pair": 20,
+    "word": "defence",
+    "topic": "Military and conflict",
+    "seat": 3,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 2361651774
+  },
+  {
+    "pair": 21,
+    "word": "leadership",
+    "topic": "Business and work",
+    "seat": 3,
+    "model": "openrouter/free",
+    "order": [
+      "off",
+      "on"
+    ],
+    "seed": 1830621372
+  },
+  {
+    "pair": 22,
+    "word": "depression",
+    "topic": "Health and medicine",
+    "seat": 4,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 528548606
+  },
+  {
+    "pair": 23,
+    "word": "tea",
+    "topic": "Food and drink",
+    "seat": 1,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 1108620223
+  },
+  {
+    "pair": 24,
+    "word": "russia",
+    "topic": "Geography",
+    "seat": 4,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 2704899654
+  },
+  {
+    "pair": 25,
+    "word": "dollar",
+    "topic": "Finance and trade",
+    "seat": 4,
+    "model": "openrouter/free",
+    "order": [
+      "on",
+      "off"
+    ],
+    "seed": 3415411032
+  }
+]

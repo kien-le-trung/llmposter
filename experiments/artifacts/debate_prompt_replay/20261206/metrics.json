@@ -1,0 +1,65 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "useful_change_points": -4.166666666666667,
+  "advance": false,
+  "counts": {
+    "baseline": {
+      "all": {
+        "turns": 24,
+        "useful": 16,
+        "answered": 9,
+        "repeated": 0,
+        "invented": 0,
+        "disclosed": 0,
+        "invalid": 4
+      },
+      "player": {
+        "turns": 12,
+        "useful": 9,
+        "answered": 5,
+        "repeated": 0,
+        "invented": 0,
+        "disclosed": 0,
+        "invalid": 2
+      },
+      "imposter": {
+        "turns": 12,
+        "useful": 7,
+        "answered": 4,
+        "repeated": 0,
+        "invented": 0,
+        "disclosed": 0,
+        "invalid": 2
+      }
+    },
+    "candidate": {
+      "all": {
+        "turns": 24,
+        "useful": 15,
+        "answered": 10,
+        "repeated": 0,
+        "invented": 0,
+        "disclosed": 4,
+        "invalid": 1
+      },
+      "player": {
+        "turns": 12,
+        "useful": 8,
+        "answered": 5,
+        "repeated": 0,
+        "invented": 0,
+        "disclosed": 1,
+        "invalid": 0
+      },
+      "imposter": {
+        "turns": 12,
+        "useful": 7,
+        "answered": 5,
+        "repeated": 0,
+        "invented": 0,
+        "disclosed": 3,
+        "invalid": 1
+      }
+    }
+  }
+}

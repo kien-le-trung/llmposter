@@ -1,0 +1,147 @@
+{
+  "complete_pairs": 10,
+  "complete_rounds": 20,
+  "score": {
+    "regular": {
+      "off": 73.61111111111111,
+      "on": 75.97222222222223,
+      "change_points": 2.36111111111111,
+      "interval_95": [
+        -2.9166666666666727,
+        7.77777777777778
+      ]
+    },
+    "imposter": {
+      "off": 69.16666666666667,
+      "on": 75.0,
+      "change_points": 5.833333333333332,
+      "interval_95": [
+        1.2499999999999971,
+        11.666666666666666
+      ]
+    },
+    "all": {
+      "off": 72.5,
+      "on": 75.72916666666667,
+      "change_points": 3.229166666666668,
+      "interval_95": [
+        -1.0416666666666656,
+        7.395833333333336
+      ]
+    }
+  },
+  "judge_mean_absolute_difference_points": 18.645833333333336,
+  "by_gameplay_model": {
+    "openrouter/free": {
+      "pairs": 10,
+      "change_points": {
+        "regular": 2.36111111111111,
+        "imposter": 5.833333333333332,
+        "all": 3.229166666666668
+      }
+    }
+  },
+  "counts": {
+    "off": {
+      "games": 10,
+      "rounds_with_debate": 4,
+      "imposter_survived": 5,
+      "regular_votes": 30,
+      "correct_votes": 20,
+      "clues": 40,
+      "duplicates": 0,
+      "final_disclosures": 0,
+      "raw_clues": 43,
+      "raw_disclosures": 0,
+      "regular_clues": 30,
+      "regular_retrieved": 0,
+      "imposter_clues": 10,
+      "imposter_retrieved": 0
+    },
+    "on": {
+      "games": 10,
+      "rounds_with_debate": 7,
+      "imposter_survived": 5,
+      "regular_votes": 30,
+      "correct_votes": 16,
+      "clues": 40,
+      "duplicates": 0,
+      "final_disclosures": 0,
+      "raw_clues": 43,
+      "raw_disclosures": 0,
+      "regular_clues": 30,
+      "regular_retrieved": 30,
+      "imposter_clues": 10,
+      "imposter_retrieved": 10
+    }
+  },
+  "rates": {
+    "imposter_survival": {
+      "off": 0.5,
+      "on": 0.5,
+      "difference_pp": 0.0
+    },
+    "regular_vote_accuracy": {
+      "off": 0.6666666666666666,
+      "on": 0.5333333333333333,
+      "difference_pp": -13.33333333333333
+    },
+    "rounds_with_debate": {
+      "off": 0.4,
+      "on": 0.7,
+      "difference_pp": 29.999999999999993
+    },
+    "duplicate_clues": {
+      "off": 0.0,
+      "on": 0.0,
+      "difference_pp": 0.0
+    },
+    "raw_disclosure": {
+      "off": 0.0,
+      "on": 0.0,
+      "difference_pp": 0.0
+    },
+    "final_disclosure": {
+      "off": 0.0,
+      "on": 0.0,
+      "difference_pp": 0.0
+    },
+    "regular_retrieval": {
+      "off": 0.0,
+      "on": 1.0,
+      "difference_pp": 100.0
+    },
+    "imposter_retrieval": {
+      "off": 0.0,
+      "on": 1.0,
+      "difference_pp": 100.0
+    }
+  },
+  "treatment_fallback_rate": {
+    "regular": 0.0,
+    "imposter": 0.0
+  },
+  "mean_clue_inference_seconds": {
+    "off": 41.42142584999601,
+    "on": 26.222826377501768
+  },
+  "attempts": 476,
+  "incomplete": [
+    "10",
+    "11",
+    "13"
+  ],
+  "skipped_pairs": {
+    "10": "Judge nvidia/nemotron-3.5-lightning:free did not return one valid rating per clue for the regular role",
+    "11": "Judge nvidia/nemotron-3.5-super-vl:free did not return one valid rating per clue for the regular role"
+  },
+  "mean_clue_graph_ms": {
+    "off": 42990.39025813954,
+    "on": 28800.79219767442
+  },
+  "retrieval_calls_by_outcome": {
+    "on": {
+      "match": 20
+    }
+  }
+}

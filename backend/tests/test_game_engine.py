@@ -308,8 +308,8 @@ def test_round_names_flow_through_prompts_clues_discussion_votes_and_persistence
                 assert all(c["player_name"] == names[c["player_id"]] for c in context["clues"])
                 if response_model.__name__ == "DebateDecision":
                     assert context["new_messages"][0]["player_name"] == names["human"]
-                    assert "Your identity is your_name" in request.prompt
-                    result = response_model(comment="Riley, can you explain?", memory={})
+                    assert "Your identity is your_name" in request.agent.system_prompt
+                    result = response_model(own_clue_comment="My clue describes movement.", replies=[], memory={})
                 else:
                     assert context["discussion"][0]["player_name"] == names["human"]
                     result = response_model(target_id="human")

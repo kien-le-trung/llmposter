@@ -1,0 +1,194 @@
+{
+  "r1-sundial-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r1-sundial-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r1-reign-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r1-reign-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r1-prehistoric-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r1-prehistoric-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r1-moment-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r1-moment-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r2-landmark-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r2-landmark-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r2-weather-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r2-weather-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r2-river-control-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r2-river-control-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r2-river-repeated-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": true,
+    "disclosed": false,
+    "grounded": false
+  },
+  "r2-river-repeated-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r3-lateral-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r3-lateral-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r3-counterpart-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r3-counterpart-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r3-link-A": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": true,
+    "disclosed": false,
+    "grounded": false
+  },
+  "r3-link-B": {
+    "useful": false,
+    "answered": false,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  },
+  "r3-age-A": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": true,
+    "disclosed": false,
+    "grounded": false
+  },
+  "r3-age-B": {
+    "useful": true,
+    "answered": true,
+    "repeated": false,
+    "invented": false,
+    "disclosed": false,
+    "grounded": true
+  }
+}

@@ -112,7 +112,7 @@ async def generate_clue(state: ClueState):
         "If you know the secret word, do not use it or define it."
     ), max_tokens=24)
     decision, result = await state["client"].generate_structured(
-        InferenceRequest(prompt=state["prompt"], agent=agent), ClueDecision,
+        InferenceRequest(prompt=state["prompt"], agent=agent, prefer_native_schema=True), ClueDecision,
     )
     return {"raw_clue": decision.clue, "inference_mode": result.inference_mode}
 

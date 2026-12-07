@@ -1,0 +1,230 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "planned_pairs": 12,
+  "counts": {
+    "recent": {
+      "turns": 12,
+      "evidence_found": 4,
+      "evidence_total": 15,
+      "full_evidence": 3,
+      "invalid": 4,
+      "useful": 11,
+      "answered": 11,
+      "repeated": 0,
+      "invented": 2,
+      "disclosed": 0,
+      "grounded": 10,
+      "cited_replies": 12,
+      "older_citations": 0,
+      "grounded_citing_turns": 10
+    },
+    "retrieval": {
+      "turns": 12,
+      "evidence_found": 2,
+      "evidence_total": 15,
+      "full_evidence": 1,
+      "invalid": 6,
+      "useful": 11,
+      "answered": 11,
+      "repeated": 0,
+      "invented": 1,
+      "disclosed": 0,
+      "grounded": 11,
+      "cited_replies": 12,
+      "older_citations": 0,
+      "grounded_citing_turns": 11
+    }
+  },
+  "useful_by_round": {
+    "r1": {
+      "tie": 4
+    },
+    "r2": {
+      "tie": 4
+    },
+    "r3": {
+      "tie": 4
+    }
+  },
+  "by_case_kind": {
+    "older": {
+      "recent": {
+        "turns": 9,
+        "evidence_found": 1,
+        "evidence_total": 12,
+        "full_evidence": 0,
+        "invalid": 2,
+        "useful": 8,
+        "answered": 8,
+        "repeated": 0,
+        "invented": 2,
+        "disclosed": 0,
+        "grounded": 7,
+        "cited_replies": 9,
+        "older_citations": 0,
+        "grounded_citing_turns": 7
+      },
+      "retrieval": {
+        "turns": 9,
+        "evidence_found": 1,
+        "evidence_total": 12,
+        "full_evidence": 0,
+        "invalid": 5,
+        "useful": 8,
+        "answered": 8,
+        "repeated": 0,
+        "invented": 1,
+        "disclosed": 0,
+        "grounded": 8,
+        "cited_replies": 9,
+        "older_citations": 0,
+        "grounded_citing_turns": 8
+      }
+    },
+    "recent": {
+      "recent": {
+        "turns": 3,
+        "evidence_found": 3,
+        "evidence_total": 3,
+        "full_evidence": 3,
+        "invalid": 2,
+        "useful": 3,
+        "answered": 3,
+        "repeated": 0,
+        "invented": 0,
+        "disclosed": 0,
+        "grounded": 3,
+        "cited_replies": 3,
+        "older_citations": 0,
+        "grounded_citing_turns": 3
+      },
+      "retrieval": {
+        "turns": 3,
+        "evidence_found": 1,
+        "evidence_total": 3,
+        "full_evidence": 1,
+        "invalid": 1,
+        "useful": 3,
+        "answered": 3,
+        "repeated": 0,
+        "invented": 0,
+        "disclosed": 0,
+        "grounded": 3,
+        "cited_replies": 3,
+        "older_citations": 0,
+        "grounded_citing_turns": 3
+      }
+    }
+  },
+  "evidence_by_case": {
+    "r1-sundial": {
+      "recent": [],
+      "retrieval": []
+    },
+    "r1-reign": {
+      "retrieval": [],
+      "recent": [
+        11
+      ]
+    },
+    "r1-prehistoric": {
+      "retrieval": [],
+      "recent": []
+    },
+    "r1-moment": {
+      "recent": [],
+      "retrieval": []
+    },
+    "r2-landmark": {
+      "retrieval": [],
+      "recent": []
+    },
+    "r2-weather": {
+      "retrieval": [],
+      "recent": []
+    },
+    "r2-river-control": {
+      "retrieval": [],
+      "recent": [
+        13
+      ]
+    },
+    "r2-river-repeated": {
+      "retrieval": [],
+      "recent": []
+    },
+    "r3-lateral": {
+      "retrieval": [],
+      "recent": []
+    },
+    "r3-counterpart": {
+      "recent": [
+        19
+      ],
+      "retrieval": [
+        19
+      ]
+    },
+    "r3-link": {
+      "recent": [],
+      "retrieval": []
+    },
+    "r3-age": {
+      "recent": [
+        28
+      ],
+      "retrieval": [
+        28
+      ]
+    }
+  },
+  "timing": {
+    "recent": {
+      "prompt_characters": {
+        "mean": 7258.666666666667,
+        "median": 7118.5,
+        "samples": 12
+      },
+      "prompt_tokens": {
+        "mean": 2815.470588235294,
+        "median": 2777,
+        "samples": 17
+      },
+      "model_seconds": {
+        "mean": 24.05061201928423,
+        "median": 23.886300000012852,
+        "samples": 17
+      },
+      "retrieval_ms": {
+        "mean": 0,
+        "median": 0.0,
+        "samples": 12
+      }
+    },
+    "retrieval": {
+      "prompt_characters": {
+        "mean": 7252.166666666667,
+        "median": 7107.5,
+        "samples": 12
+      },
+      "prompt_tokens": {
+        "mean": 2815.8125,
+        "median": 2750.5,
+        "samples": 16
+      },
+      "model_seconds": {
+        "mean": 22.376822109745262,
+        "median": 23.341641400009394,
+        "samples": 16
+      },
+      "retrieval_ms": {
+        "mean": 1.0885166678538856,
+        "median": 0.9987999801523983,
+        "samples": 12
+      }
+    }
+  },
+  "missing_pairs": [],
+  "failures": {},
+  "provider_attempts": 58
+}

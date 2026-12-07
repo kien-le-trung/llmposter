@@ -184,7 +184,7 @@ def test_discussion_telemetry_keeps_silence_and_expired_turns(events, monkeypatc
         async def decision(*args):
             if mode == "deadline":
                 await asyncio.Event().wait()
-            return {"decision": DebateDecision(comment=None, memory=DebateMemory()),
+            return {"decision": DebateDecision(own_clue_comment=None, replies=[], memory=DebateMemory()),
                     "inference_mode": "test", "prompt_characters": 0}
 
         monkeypatch.setattr(chat, "run_turn", decision)
