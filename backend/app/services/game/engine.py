@@ -9,12 +9,14 @@ import re
 from typing import Literal
 from uuid import uuid4
 
+from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.db.models import (
-    ClueModel, ImposterClueExampleModel, NonImposterClueExampleModel, VoteModel, WordFeedbackModel,
+    ClueModel, DebateThoughtModel, ImposterClueExampleModel, NonImposterClueExampleModel,
+    VoteModel, WordFeedbackModel,
 )
 from app.db.session import SessionLocal
 from app.services import latency
@@ -38,6 +40,7 @@ from app.services.game.schemas import (
     AgentTurnResponse, TurnResponse, PlayerResponse, RoundResponse,
     CreateRoundRequest, VoteRequest, SubmitClueRequest,
     SubmitDiscussionComment, SubmitWordFeedback, WordFeedbackResponse,
+    ReplayAgent, ReplayThought, ReplaySuspectedPlayer, RoundReplayResponse,
 )
 from app.services.game.state import (
     RoundState, ROUNDS, ACTIVE_GENERATION_ROUNDS, HUMAN_PLAYER_ID,
@@ -487,6 +490,45 @@ async def get_round(round_id: str) -> RoundResponse:
     if round_state is None:
         raise GameError("not_found", "Unknown round")
     return round_state_to_round_response(round_state)
+
+
+async def get_round_replay(round_id: str, db: Session) -> RoundReplayResponse:
+    round_state = ROUNDS.get(round_id)
+    if round_state is None:
+        raise GameError("not_found", "Unknown round")
+    if round_state.status != "complete":
+        raise GameError("conflict", "Replay is available after the round is complete")
+
+    names = get_player_names_by_id_from_round(round_state)
+    agents = [ReplayAgent(
+        player_id=player_id,
+        player_name=names[player_id],
+        role="imposter" if player_id == round_state.imposter_player_id else "regular",
+    ) for player_id in round_state.playing_order if player_id != HUMAN_PLAYER_ID]
+    rows = db.scalars(select(DebateThoughtModel).where(
+        DebateThoughtModel.round_id == round_id,
+    ).order_by(DebateThoughtModel.created_at, DebateThoughtModel.agent_id,
+               DebateThoughtModel.memory_version)).all()
+    thoughts = [ReplayThought(
+        agent_id=row.agent_id,
+        agent_name=row.agent_name,
+        role=row.role,
+        memory_version=row.memory_version,
+        processed_through=row.processed_through,
+        created_at=row.created_at,
+        suspicions=[ReplaySuspectedPlayer(
+            player_id=entry["player_id"],
+            player_name=names.get(entry["player_id"], entry["player_id"]),
+            text=entry["text"],
+            evidence=entry.get("evidence", []),
+        ) for entry in row.suspicions],
+    ) for row in rows]
+    return RoundReplayResponse(
+        round_id=round_id,
+        agents=agents,
+        messages=round_state.discussion.messages,
+        thoughts=thoughts,
+    )
 
 
 async def submit_clue(

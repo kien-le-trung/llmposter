@@ -2,8 +2,8 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Discussion, Round, VoteProgress, VoteResult, createRound, submitDiscussionComment, getRound, getVoteProgress,
-  submitRoundClue, submitWordFeedback, voteRound,
+  Discussion, Round, RoundReplay, VoteProgress, VoteResult, createRound, submitDiscussionComment, getRound,
+  getRoundReplay, getVoteProgress, submitRoundClue, submitWordFeedback, voteRound,
 } from "@/lib/api";
 import { playerDisplayName } from "@/lib/player-names";
 import { DiscussionComposer } from "./discussion-composer";
@@ -107,6 +107,10 @@ export function GameConsole() {
   const [humanClueDraft, setHumanClueDraft] = useState("");
   const [voteResult, setVoteResult] = useState<VoteResult | null>(null);
   const [voteProgress, setVoteProgress] = useState<VoteProgress | null>(null);
+  const [replayData, setReplayData] = useState<RoundReplay | null>(null);
+  const [replayOpen, setReplayOpen] = useState(false);
+  const [replayLoading, setReplayLoading] = useState(false);
+  const [replayError, setReplayError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isCreatingRound, setIsCreatingRound] = useState(false);
   const [isSubmittingClue, setIsSubmittingClue] = useState(false);
@@ -334,6 +338,20 @@ export function GameConsole() {
     }
   }
 
+  async function handleOpenReplay() {
+    if (!round || replayLoading) return;
+    setReplayLoading(true);
+    setReplayError(null);
+    try {
+      setReplayData(await getRoundReplay(round.id));
+      setReplayOpen(true);
+    } catch (caught) {
+      setReplayError(caught instanceof Error ? caught.message : "Could not load the replay");
+    } finally {
+      setReplayLoading(false);
+    }
+  }
+
   function resetRound() {
     actionVersion.current += 1;
     actionPending.current = false;
@@ -346,6 +364,9 @@ export function GameConsole() {
     setReplyTo(null);
     setVoteResult(null);
     setVoteProgress(null);
+    setReplayData(null);
+    setReplayOpen(false);
+    setReplayError(null);
     setError(null);
     setIsCreatingRound(false);
     setIsSubmittingClue(false);
@@ -447,6 +468,15 @@ export function GameConsole() {
     : round.status === "generation_failed" ? "The clues couldn't be completed. Start a new round to try again."
     : "";
 
+  if (replayOpen && replayData) {
+    return <div className="game-screen">
+      <header className="header game-header">
+        <h1><span className="brand-accent">llm</span>poster</h1>
+      </header>
+      <RoundReplayView data={replayData} onBack={() => setReplayOpen(false)} onNewRound={resetRound} />
+    </div>;
+  }
+
   return (
     <div className="game-screen">
       <dialog ref={feedbackRef} className="help-dialog word-feedback-dialog"
@@ -464,7 +494,7 @@ export function GameConsole() {
       </dialog>
       <header className="header game-header">
         <h1><span className="brand-accent">llm</span>poster</h1>
-        <button type="button" className="secondary-button" onClick={resetRound}>New Round</button>
+        {round.status !== "complete" && <button type="button" className="secondary-button" onClick={resetRound}>New Round</button>}
       </header>
       <section className="game-layout">
         <aside className="table-panel">
@@ -571,6 +601,12 @@ export function GameConsole() {
               </span>.</span>
               <span>Secret word: {voteResult.secret_word}.</span>
               <span>The imposter was <span title={identityTitle(null, voteResult.imposter_was)}>{displayName(null, voteResult.imposter_was)}</span>.</span>
+              <div className="actions end-game-actions">
+                <button type="button" onClick={handleOpenReplay} disabled={replayLoading}>
+                  {replayLoading ? "Loading replay..." : "Replay round"}
+                </button>
+                <button type="button" className="secondary-button" onClick={resetRound}>New round</button>
+              </div>
             </div> : selectedVote ? <div className="vote-result vote-pending">
               <strong>Your selection</strong>
               <span title={identityTitle(selectedVote.id, selectedVote.name)}>{displayName(selectedVote.id, selectedVote.name)}</span>
@@ -595,11 +631,101 @@ export function GameConsole() {
               </li>)}</ul>
             </div>}
           </section>}
+          {replayError && <p className="error" role="alert">{replayError}</p>}
           {error && <p className="error" role="alert">{error}</p>}
         </section>
       </section>
     </div>
   );
+}
+
+function RoundReplayView({ data, onBack, onNewRound }: {
+  data: RoundReplay;
+  onBack: () => void;
+  onNewRound: () => void;
+}) {
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const thought = data.thoughts[index];
+  const priorThought = thought && [...data.thoughts.slice(0, index)].reverse()
+    .find((item) => item.agent_id === thought.agent_id);
+  const previousThrough = index > 0
+    ? Math.max(...data.thoughts.slice(0, index).map((item) => item.processed_through)) : 0;
+  const newMessages = thought ? data.messages.filter((message) =>
+    message.sequence > previousThrough && message.sequence <= thought.processed_through) : [];
+
+  useEffect(() => {
+    if (!playing || data.thoughts.length < 2) return;
+    const timer = window.setInterval(() => setIndex((current) => {
+      if (current >= data.thoughts.length - 1) {
+        window.setTimeout(() => setPlaying(false), 0);
+        return current;
+      }
+      return current + 1;
+    }), 1800);
+    return () => window.clearInterval(timer);
+  }, [playing, data.thoughts.length]);
+
+  return <section className="replay-screen" aria-labelledby="replay-title">
+    <div className="replay-heading">
+      <div><p className="eyebrow">Round replay</p><h2 id="replay-title">How suspicions shifted</h2></div>
+      <div className="actions">
+        <button type="button" className="secondary-button" onClick={onBack}>Back to results</button>
+        <button type="button" onClick={onNewRound}>New round</button>
+      </div>
+    </div>
+    {data.thoughts.length === 0 ? <div className="replay-empty" role="status">
+      <p>No replay data is available for this round.</p>
+      <button type="button" className="secondary-button" onClick={onBack}>Back to results</button>
+    </div> : <>
+      <section className="replay-controls" aria-label="Replay controls">
+        <div className="actions">
+          <button type="button" className="secondary-button" disabled={index === 0}
+            onClick={() => { setPlaying(false); setIndex((current) => Math.max(0, current - 1)); }}>Previous update</button>
+          <button type="button" onClick={() => setPlaying((current) => !current)}>{playing ? "Pause" : "Play"}</button>
+          <button type="button" className="secondary-button" disabled={index >= data.thoughts.length - 1}
+            onClick={() => { setPlaying(false); setIndex((current) => Math.min(data.thoughts.length - 1, current + 1)); }}>Next update</button>
+        </div>
+        <label className="replay-range">
+          <span>Update {index + 1} of {data.thoughts.length}</span>
+          <input aria-label="Replay timeline" type="range" min={0} max={data.thoughts.length - 1}
+            value={index} onChange={(event) => { setPlaying(false); setIndex(Number(event.target.value)); }} />
+        </label>
+      </section>
+      {thought && <div className="replay-columns">
+        <section className="replay-card" aria-labelledby="suspicion-heading">
+          <p className="eyebrow">After comment {thought.processed_through}</p>
+          <h3>{thought.agent_name} <span className="replay-role">{thought.role === "imposter" ? "Imposter" : "Player"}</span></h3>
+          <h4 id="suspicion-heading">Current suspicions</h4>
+          {thought.suspicions.length ? <ul className="suspicion-list">{thought.suspicions.map((suspicion, suspicionIndex) => {
+            const prior = priorThought?.suspicions.find((item) => item.player_id === suspicion.player_id);
+            return <li key={`${suspicion.player_id}:${suspicionIndex}`}>
+              <strong>{suspicion.player_name}</strong><p>{suspicion.text}</p>
+              {prior && prior.text !== suspicion.text && <span className="suspicion-change">Updated since this agent’s previous turn</span>}
+              {suspicion.evidence.length > 0 && <div className="evidence-links">
+                <span>Evidence</span>{suspicion.evidence.map((sequence) => <a key={sequence}
+                  href={`#replay-message-${sequence}`}>Comment {sequence}</a>)}
+              </div>}
+            </li>;
+          })}</ul> : <p>No suspicions recorded at this point.</p>}
+          {priorThought && <p className="replay-prior">Previous update: {priorThought.suspicions.map((item) => item.player_name).join(", ") || "no named suspicions"}</p>}
+        </section>
+        <section className="replay-card" aria-labelledby="comments-heading">
+          <h3 id="comments-heading">Comments reviewed</h3>
+          <p className="replay-muted">This agent processed debate through comment {thought.processed_through}.</p>
+          {newMessages.length ? <ol className="replay-comments">{newMessages.map((message) => <li key={message.sequence}>
+            <strong>{message.player_name}</strong><p>{message.text}</p>
+          </li>)}</ol> : <p className="replay-muted">No newly processed comments since the previous update.</p>}
+        </section>
+      </div>}
+      <section className="replay-transcript" aria-labelledby="replay-transcript-heading">
+        <h3 id="replay-transcript-heading">Debate transcript</h3>
+        <ol>{data.messages.map((message) => <li id={`replay-message-${message.sequence}`} key={message.id}>
+          <span>Comment {message.sequence}</span><strong>{message.player_name}</strong><p>{message.text}</p>
+        </li>)}</ol>
+      </section>
+    </>}
+  </section>;
 }
 
 function TypingDots() {

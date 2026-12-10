@@ -45,6 +45,36 @@ class RoundResponse(BaseModel):
     created_at: datetime
 
 
+class ReplaySuspectedPlayer(BaseModel):
+    player_id: str
+    player_name: str
+    text: str
+    evidence: list[int]
+
+
+class ReplayAgent(BaseModel):
+    player_id: str
+    player_name: str
+    role: Literal["regular", "imposter"]
+
+
+class ReplayThought(BaseModel):
+    agent_id: str
+    agent_name: str
+    role: Literal["regular", "imposter"]
+    memory_version: int
+    processed_through: int
+    created_at: datetime
+    suspicions: list[ReplaySuspectedPlayer]
+
+
+class RoundReplayResponse(BaseModel):
+    round_id: str
+    agents: list[ReplayAgent]
+    messages: list[chat.DiscussionMessage]
+    thoughts: list[ReplayThought]
+
+
 class CreateRoundRequest(BaseModel):
     human_name: str | None = Field(default=None, min_length=1, max_length=40)
     secret_word: str | None = Field(default=None, min_length=1, max_length=80)

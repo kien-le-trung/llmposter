@@ -1,0 +1,15 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - region "llmposter" [ref=e4]:
+      - paragraph [ref=e5]: The Chameleon, but played with AI.
+      - heading "llmposter" [level=1] [ref=e6]
+      - paragraph [ref=e7]: One secret word. One imposter. Can you tell who is bluffing?
+      - generic [ref=e8]:
+        - generic [ref=e9]:
+          - generic [ref=e10]: Your name
+          - textbox "Your name" [ref=e11]:
+            - /placeholder: What should the players call you?
+        - button "Start" [disabled] [ref=e12]
+        - paragraph [ref=e15]: Give a clue. Talk it out. Cast your vote.
+      - button "How to play" [ref=e16] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=e22] [cursor=pointer]

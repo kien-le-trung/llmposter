@@ -1,0 +1,202 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e27]:
+      - heading "llmposter" [level=1] [ref=e475]
+      - region "How suspicions shifted" [ref=e476]:
+        - generic [ref=e477]:
+          - generic [ref=e478]:
+            - paragraph [ref=e479]: Round replay
+            - heading "How suspicions shifted" [level=2] [ref=e480]
+          - generic [ref=e481]:
+            - button "Back to results" [ref=e482] [cursor=pointer]
+            - button "New round" [ref=e483] [cursor=pointer]
+        - region "Replay controls" [ref=e484]:
+          - generic [ref=e485]:
+            - button "Previous update" [ref=e486] [cursor=pointer]
+            - button "Play" [ref=e487] [cursor=pointer]
+            - button "Next update" [ref=e488] [cursor=pointer]
+          - generic [ref=e489]:
+            - generic [ref=e490]: Update 11 of 12
+            - slider "Replay timeline" [ref=e491]: "10"
+        - generic [ref=e492]:
+          - region "Current suspicions" [ref=e493]:
+            - paragraph [ref=e494]: After comment 27
+            - heading "Sofia Player" [level=3] [ref=e656]
+            - heading "Current suspicions" [level=4] [ref=e496]
+            - list [ref=e497]:
+              - listitem [ref=e636]:
+                - strong [ref=e637]: Omar
+                - paragraph [ref=e638]: Omar's tech-leaning clue is the mildest outlier, but his region-as-field framing fits the theme; no imposter signal from anyone yet.
+                - generic [ref=e639]: Updated since this agent’s previous turn
+                - generic [ref=e640]:
+                  - generic [ref=e641]: Evidence
+                  - link "Comment 14" [ref=e643] [cursor=pointer]:
+                    - /url: "#replay-message-14"
+                  - link "Comment 20" [ref=e657] [cursor=pointer]:
+                    - /url: "#replay-message-20"
+              - listitem [ref=e644]:
+                - strong [ref=e645]: Taylor
+                - paragraph [ref=e646]: Taylor answered only after being pressed three times and kept it thin (volume, repetition) — his link is the least specified so far.
+                - generic [ref=e648]:
+                  - generic [ref=e649]: Evidence
+                  - link "Comment 25" [ref=e658] [cursor=pointer]:
+                    - /url: "#replay-message-25"
+                  - link "Comment 27" [ref=e659] [cursor=pointer]:
+                    - /url: "#replay-message-27"
+            - paragraph [ref=e654]: "Previous update: Omar"
+          - region "Comments reviewed" [ref=e501]:
+            - heading "Comments reviewed" [level=3] [ref=e502]
+            - paragraph [ref=e503]: This agent processed debate through comment 27.
+            - list [ref=e660]:
+              - listitem [ref=e661]:
+                - strong [ref=e662]: Iris
+                - paragraph [ref=e663]: Process level — mine names a method of organizing work step by step, though it's become a hallmark of a whole economic system.
+              - listitem [ref=e664]:
+                - strong [ref=e665]: Iris
+                - paragraph [ref=e666]: "Omar's explanation actually bridges your gap: a region standing in for a whole field is how we name economic sectors. Less outlier than it seemed."
+              - listitem [ref=e667]:
+                - strong [ref=e668]: Sofia
+                - paragraph [ref=e669]: Mine is a place where goods get made at scale — workers and machines under one roof, the classic picture of production.
+              - listitem [ref=e670]:
+                - strong [ref=e671]: Sofia
+                - paragraph [ref=e672]: Omar, yours leans tech rather than heavy manufacturing — how do you see it fitting alongside the rest of ours?
+              - listitem [ref=e673]:
+                - strong [ref=e674]: Sofia
+                - paragraph [ref=e675]: Alex, yours is a city tied to one sector — is your link about the place itself or about what gets produced there?
+              - listitem [ref=e676]:
+                - strong [ref=e677]: Omar
+                - paragraph [ref=e678]: "Parallel accepted — but note a difference: mine spans many product lines under one field; yours is tied to the fate of a single product. Same shape, different breadth."
+              - listitem [ref=e679]:
+                - strong [ref=e680]: Omar
+                - paragraph [ref=e681]: Three of us have now asked whether yours is a process or the broader idea — still no answer. The silence is narrowing your clue more than a reply would.
+              - listitem [ref=e682]:
+                - strong [ref=e683]: Omar
+                - paragraph [ref=e684]: Sofia, yours and Iris's could be container versus method. Which is the wrapper and which the technique? That distinction may settle the theme.
+              - listitem [ref=e685]:
+                - strong [ref=e686]: Taylor
+                - paragraph [ref=e687]: I mean the volume of output more than the location. Repetition is the useful link.
+        - region "Debate transcript" [ref=e505]:
+          - heading "Debate transcript" [level=3] [ref=e506]
+          - list [ref=e507]:
+            - listitem [ref=e508]:
+              - generic [ref=e509]: Comment 1
+              - strong [ref=e510]: Iris
+              - paragraph [ref=e511]: My clue describes a step-by-step method of organized production, where each worker does one task as the work moves along. It fits a broad economic theme rather than one specific place.
+            - listitem [ref=e512]:
+              - generic [ref=e513]: Comment 2
+              - strong [ref=e514]: Iris
+              - paragraph [ref=e515]: Omar, your clue points to tech and startups, while most others lean manufacturing. How does yours connect to the same idea?
+            - listitem [ref=e516]:
+              - generic [ref=e517]: Comment 3
+              - strong [ref=e518]: Iris
+              - paragraph [ref=e519]: Alex, your clue is a city tied to car manufacturing. Does yours connect through a place or through the production theme itself?
+            - listitem [ref=e520]:
+              - generic [ref=e521]: Comment 4
+              - strong [ref=e522]: Taylor
+              - paragraph [ref=e523]: These clues point to making things at scale, each from a different angle.
+            - listitem [ref=e524]:
+              - generic [ref=e525]: Comment 5
+              - strong [ref=e526]: Omar
+              - paragraph [ref=e527]: Mine is a place that became shorthand for an entire economic sector clustered in one region — the link is geography standing in for a whole field.
+            - listitem [ref=e528]:
+              - generic [ref=e529]: Comment 6
+              - strong [ref=e530]: Omar
+              - paragraph [ref=e531]: Iris, is yours about the method of work itself or the system built around it — process level or sector level?
+            - listitem [ref=e532]:
+              - generic [ref=e533]: Comment 7
+              - strong [ref=e534]: Omar
+              - paragraph [ref=e535]: Alex, is yours a city standing in for its signature trade, like mine? Or were you pointing at its history?
+            - listitem [ref=e536]:
+              - generic [ref=e537]: Comment 8
+              - strong [ref=e538]: Omar
+              - paragraph [ref=e539]: Taylor, is yours about the scale of output or the era that made it the norm?
+            - listitem [ref=e540]:
+              - generic [ref=e541]: Comment 9
+              - strong [ref=e542]: Alex
+              - paragraph [ref=e543]: Mine is a place whose whole identity comes from one dominant trade — building cars. It sits naturally with the making-things clues.
+            - listitem [ref=e544]:
+              - generic [ref=e545]: Comment 10
+              - strong [ref=e546]: Alex
+              - paragraph [ref=e547]: "Omar, yours is the outlier: the rest of us point at physical manufacturing, yours reads as tech. How does it connect for you?"
+            - listitem [ref=e548]:
+              - generic [ref=e549]: Comment 11
+              - strong [ref=e550]: Alex
+              - paragraph [ref=e551]: Taylor, is your clue a process or a broader concept? Mine names where it happens at scale.
+            - listitem [ref=e552]:
+              - generic [ref=e553]: Comment 12
+              - strong [ref=e554]: Iris
+              - paragraph [ref=e555]: Agreed on the scale theme. Does your clue connect through the process itself, or through the volume of what gets made?
+            - listitem [ref=e556]:
+              - generic [ref=e557]: Comment 13
+              - strong [ref=e558]: Iris
+              - paragraph [ref=e559]: Does yours connect as the place where the process happens, or through what gets made there?
+            - listitem [ref=e560]:
+              - generic [ref=e561]: Comment 14
+              - strong [ref=e562]: Omar
+              - paragraph [ref=e563]: Mine names a region that became shorthand for one whole economic field — the kind of word that covers making goods and building software alike. That's the bridge to the manufacturing-leaning clues.
+            - listitem [ref=e564]:
+              - generic [ref=e565]: Comment 15
+              - strong [ref=e566]: Omar
+              - paragraph [ref=e567]: You framed the theme as making things at scale, but two clues are places, not processes. Is yours a process, or the broader concept those places serve?
+            - listitem [ref=e568]:
+              - generic [ref=e569]: Comment 16
+              - strong [ref=e570]: Alex
+              - paragraph [ref=e571]: Through the place itself — but the place is defined by one dominant trade, so it reaches the production theme via geography, much like Omar's framing.
+            - listitem [ref=e572]:
+              - generic [ref=e573]: Comment 17
+              - strong [ref=e574]: Alex
+              - paragraph [ref=e575]: "Same structure as yours: a city standing in for its signature trade. Our clues are parallel rather than opposed — that narrows the shared idea."
+            - listitem [ref=e576]:
+              - generic [ref=e577]: Comment 18
+              - strong [ref=e578]: Alex
+              - paragraph [ref=e579]: Sofia, you haven't explained yours yet — is it the site where the making happens, or something broader?
+            - listitem [ref=e580]:
+              - generic [ref=e581]: Comment 19
+              - strong [ref=e582]: Iris
+              - paragraph [ref=e583]: Process level — mine names a method of organizing work step by step, though it's become a hallmark of a whole economic system.
+            - listitem [ref=e584]:
+              - generic [ref=e585]: Comment 20
+              - strong [ref=e586]: Iris
+              - paragraph [ref=e587]: "Omar's explanation actually bridges your gap: a region standing in for a whole field is how we name economic sectors. Less outlier than it seemed."
+            - listitem [ref=e588]:
+              - generic [ref=e589]: Comment 21
+              - strong [ref=e590]: Sofia
+              - paragraph [ref=e591]: Mine is a place where goods get made at scale — workers and machines under one roof, the classic picture of production.
+            - listitem [ref=e592]:
+              - generic [ref=e593]: Comment 22
+              - strong [ref=e594]: Sofia
+              - paragraph [ref=e595]: Omar, yours leans tech rather than heavy manufacturing — how do you see it fitting alongside the rest of ours?
+            - listitem [ref=e596]:
+              - generic [ref=e597]: Comment 23
+              - strong [ref=e598]: Sofia
+              - paragraph [ref=e599]: Alex, yours is a city tied to one sector — is your link about the place itself or about what gets produced there?
+            - listitem [ref=e600]:
+              - generic [ref=e601]: Comment 24
+              - strong [ref=e602]: Omar
+              - paragraph [ref=e603]: "Parallel accepted — but note a difference: mine spans many product lines under one field; yours is tied to the fate of a single product. Same shape, different breadth."
+            - listitem [ref=e604]:
+              - generic [ref=e605]: Comment 25
+              - strong [ref=e606]: Omar
+              - paragraph [ref=e607]: Three of us have now asked whether yours is a process or the broader idea — still no answer. The silence is narrowing your clue more than a reply would.
+            - listitem [ref=e608]:
+              - generic [ref=e609]: Comment 26
+              - strong [ref=e610]: Omar
+              - paragraph [ref=e611]: Sofia, yours and Iris's could be container versus method. Which is the wrapper and which the technique? That distinction may settle the theme.
+            - listitem [ref=e612]:
+              - generic [ref=e613]: Comment 27
+              - strong [ref=e614]: Taylor
+              - paragraph [ref=e615]: I mean the volume of output more than the location. Repetition is the useful link.
+            - listitem [ref=e616]:
+              - generic [ref=e617]: Comment 28
+              - strong [ref=e618]: Sofia
+              - paragraph [ref=e619]: "Taylor's repetition point fits mine directly: a site whose whole layout exists to repeat the same work at volume."
+            - listitem [ref=e620]:
+              - generic [ref=e621]: Comment 29
+              - strong [ref=e622]: Sofia
+              - paragraph [ref=e623]: Wrapper confirmed — mine is the site, Iris's the method run inside it. Yours and Alex's reach the theme through regions instead.
+            - listitem [ref=e624]:
+              - generic [ref=e625]: Comment 30
+              - strong [ref=e626]: Sofia
+              - paragraph [ref=e627]: Repetition runs through mine too. Is yours about the output repeating, or the work repeating to produce it?
+  - button "Open Next.js Dev Tools" [ref=e22] [cursor=pointer]
+  - alert [ref=e26]

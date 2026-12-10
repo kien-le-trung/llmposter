@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from app.services.game import engine
 from app.services.game import schemas, state as game_state
 from app.core.config import Settings
-from app.db.models import DiscussionMessageModel, VoteModel
+from app.db.models import DebateThoughtModel, DiscussionMessageModel, VoteModel
 from app.db.session import Base, get_db
 from app.main import create_app
 from app.services.agents import discussion as chat
@@ -110,6 +110,7 @@ def test_agent_publishes_one_atomic_batch_for_every_recipient(monkeypatch, confl
     other_players = [player for player in state.playing_order if player != agent]
     database = create_engine("sqlite:///:memory:")
     DiscussionMessageModel.__table__.create(database)
+    DebateThoughtModel.__table__.create(database)
     with Session(database) as db:
         chat.publish_comment(state, "human", "My clue is direct.", "human", db)
         if conflict:
@@ -139,6 +140,7 @@ def test_agent_publishes_one_atomic_batch_for_every_recipient(monkeypatch, confl
         assert runtime.memory.version == 0 and runtime.memory.recent_statements == []
         with Session(database) as db:
             assert list(db.scalars(select(DiscussionMessageModel.sequence).order_by(DiscussionMessageModel.sequence))) == [1, 3]
+            assert db.scalar(select(DebateThoughtModel)) is None
     else:
         assert chat.commit_turn(state, runtime, snapshot, result) == "published"
         messages = state.discussion.messages[1:]
@@ -150,6 +152,37 @@ def test_agent_publishes_one_atomic_batch_for_every_recipient(monkeypatch, confl
         with Session(database) as db:
             saved = db.scalars(select(DiscussionMessageModel).order_by(DiscussionMessageModel.sequence)).all()
             assert [m.id for m in saved] == [m.id for m in state.discussion.messages]
+            thought = db.scalar(select(DebateThoughtModel))
+            assert thought.processed_through == snapshot.batch_endpoint
+            assert thought.memory_version == 1
+            assert thought.role == ("imposter" if agent == state.imposter_player_id else "regular")
+            assert thought.agent_id == agent
+
+
+def test_silent_turn_persists_suspicions_with_processed_comment_prefix(monkeypatch):
+    state = make_state()
+    agent = state.imposter_player_id
+    database = create_engine("sqlite:///:memory:")
+    DiscussionMessageModel.__table__.create(database)
+    DebateThoughtModel.__table__.create(database)
+    monkeypatch.setattr(chat, "SessionLocal", lambda: Session(database))
+    with Session(database) as db:
+        chat.publish_comment(state, "human", "Your argument changed my mind.", "human", db)
+
+    runtime = chat.AgentRuntime(generation_id="silent-turn")
+    snapshot = capture_snapshot(state, agent, "silent-turn", runtime.memory)
+    decision = DebateDecision(
+        own_clue_comment=None, replies=[],
+        memory=DebateMemory(suspicions=[{"player_id": "human", "text": "May be bluffing", "evidence": [1]}]),
+    )
+    assert chat.commit_turn(state, runtime, snapshot, {"decision": decision, "inference_mode": "fake"}) == "silence"
+    with Session(database) as db:
+        thought = db.scalar(select(DebateThoughtModel))
+        assert thought.agent_id == agent
+        assert thought.role == "imposter"
+        assert thought.processed_through == 1
+        assert thought.suspicions == [{"player_id": "human", "text": "May be bluffing", "evidence": [1]}]
+    assert runtime.memory.version == 1
 
 
 def test_open_only_after_final_clue_and_deadline_does_not_reset():

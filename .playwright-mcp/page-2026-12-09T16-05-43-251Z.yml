@@ -1,0 +1,332 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e27]:
+      - heading "llmposter" [level=1] [ref=e29]
+      - generic [ref=e31]:
+        - complementary [ref=e32]:
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: At the table
+            - heading "Players" [level=2] [ref=e35]
+          - list [ref=e36]:
+            - listitem [ref=e37]:
+              - generic [aria-hidden] [ref=e38]: I
+              - generic [ref=e39]:
+                - strong [ref=e40]: Iris
+                - text: AI player
+            - listitem [ref=e41]:
+              - generic [aria-hidden] [ref=e42]: S
+              - generic [ref=e43]:
+                - strong [ref=e44]: Sofia
+                - text: AI player
+            - listitem [ref=e45]:
+              - generic [aria-hidden] [ref=e46]: O
+              - generic [ref=e47]:
+                - strong [ref=e48]: Omar
+                - text: AI player
+            - listitem [ref=e49]:
+              - generic [aria-hidden] [ref=e50]: A
+              - generic [ref=e51]:
+                - strong [ref=e52]: Alex
+                - text: AI player
+            - listitem [ref=e53]:
+              - generic [aria-hidden] [ref=e54]: T
+              - generic [ref=e55]:
+                - strong [ref=e56]: Taylor (You)
+                - text: Player
+        - region "Find the imposter" [ref=e57]:
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: Round 3b00d8b7
+            - heading "Find the imposter" [level=2] [ref=e60]
+          - generic [ref=e61]:
+            - generic [ref=e62]: Public topic
+            - strong [ref=e63]: Business and work
+            - generic [ref=e64]: You are the imposter
+          - region "Conversation" [ref=e65]:
+            - generic [ref=e66]:
+              - heading "Conversation" [level=2] [ref=e67]
+              - timer [ref=e120]: Discussion closed
+            - list "Clues and discussion" [ref=e68]:
+              - listitem [ref=e80]:
+                - generic [aria-hidden] [ref=e81]: I
+                - generic [ref=e82]:
+                  - strong [ref=e84]: Iris
+                  - paragraph [ref=e85]: assembly line
+              - listitem [ref=e86]:
+                - generic [aria-hidden] [ref=e87]: S
+                - generic [ref=e88]:
+                  - strong [ref=e90]: Sofia
+                  - paragraph [ref=e91]: factory
+              - listitem [ref=e92]:
+                - generic [aria-hidden] [ref=e93]: O
+                - generic [ref=e94]:
+                  - strong [ref=e96]: Omar
+                  - paragraph [ref=e97]: Silicon Valley
+              - listitem [ref=e98]:
+                - generic [aria-hidden] [ref=e99]: A
+                - generic [ref=e100]:
+                  - strong [ref=e102]: Alex
+                  - paragraph [ref=e103]: Detroit
+              - listitem [ref=e125]:
+                - generic [aria-hidden] [ref=e126]: T
+                - generic [ref=e127]:
+                  - strong [ref=e129]: Taylor (You)
+                  - paragraph [ref=e130]: mass production
+              - listitem [ref=e141]:
+                - generic [aria-hidden] [ref=e142]: I
+                - generic [ref=e143]:
+                  - strong [ref=e145]: Iris
+                  - paragraph [ref=e147]: My clue describes a step-by-step method of organized production, where each worker does one task as the work moves along. It fits a broad economic theme rather than one specific place.
+              - listitem [ref=e148]:
+                - generic [aria-hidden] [ref=e149]: I
+                - generic [ref=e150]:
+                  - strong [ref=e152]: Iris
+                  - button "Replying to Omar’s clue Silicon Valley" [ref=e154] [cursor=pointer]:
+                    - generic [ref=e155]: Replying to Omar’s clue
+                    - generic [ref=e156]: Silicon Valley
+                  - paragraph [ref=e157]: Omar, your clue points to tech and startups, while most others lean manufacturing. How does yours connect to the same idea?
+              - listitem [ref=e158]:
+                - generic [aria-hidden] [ref=e159]: I
+                - generic [ref=e160]:
+                  - strong [ref=e162]: Iris
+                  - button "Replying to Alex’s clue Detroit" [ref=e164] [cursor=pointer]:
+                    - generic [ref=e165]: Replying to Alex’s clue
+                    - generic [ref=e166]: Detroit
+                  - paragraph [ref=e167]: Alex, your clue is a city tied to car manufacturing. Does yours connect through a place or through the production theme itself?
+              - listitem [ref=e168]:
+                - generic [aria-hidden] [ref=e169]: T
+                - generic [ref=e170]:
+                  - strong [ref=e172]: Taylor (You)
+                  - paragraph [ref=e173]: These clues point to making things at scale, each from a different angle.
+              - listitem [ref=e175]:
+                - generic [aria-hidden] [ref=e176]: O
+                - generic [ref=e177]:
+                  - strong [ref=e179]: Omar
+                  - paragraph [ref=e181]: Mine is a place that became shorthand for an entire economic sector clustered in one region — the link is geography standing in for a whole field.
+              - listitem [ref=e182]:
+                - generic [aria-hidden] [ref=e183]: O
+                - generic [ref=e184]:
+                  - strong [ref=e186]: Omar
+                  - button "Replying to Iris’s clue assembly line" [ref=e188] [cursor=pointer]:
+                    - generic [ref=e189]: Replying to Iris’s clue
+                    - generic [ref=e190]: assembly line
+                  - paragraph [ref=e191]: Iris, is yours about the method of work itself or the system built around it — process level or sector level?
+              - listitem [ref=e192]:
+                - generic [aria-hidden] [ref=e193]: O
+                - generic [ref=e194]:
+                  - strong [ref=e196]: Omar
+                  - button "Replying to Alex’s clue Detroit" [ref=e198] [cursor=pointer]:
+                    - generic [ref=e199]: Replying to Alex’s clue
+                    - generic [ref=e200]: Detroit
+                  - paragraph [ref=e201]: Alex, is yours a city standing in for its signature trade, like mine? Or were you pointing at its history?
+              - listitem [ref=e202]:
+                - generic [aria-hidden] [ref=e203]: O
+                - generic [ref=e204]:
+                  - strong [ref=e206]: Omar
+                  - button "Replying to your clue mass production" [ref=e208] [cursor=pointer]:
+                    - generic [ref=e209]: Replying to your clue
+                    - generic [ref=e210]: mass production
+                  - paragraph [ref=e211]: Taylor, is yours about the scale of output or the era that made it the norm?
+              - listitem [ref=e212]:
+                - generic [aria-hidden] [ref=e213]: A
+                - generic [ref=e214]:
+                  - strong [ref=e216]: Alex
+                  - paragraph [ref=e218]: Mine is a place whose whole identity comes from one dominant trade — building cars. It sits naturally with the making-things clues.
+              - listitem [ref=e219]:
+                - generic [aria-hidden] [ref=e220]: A
+                - generic [ref=e221]:
+                  - strong [ref=e223]: Alex
+                  - button "Replying to Omar’s clue Silicon Valley" [ref=e225] [cursor=pointer]:
+                    - generic [ref=e226]: Replying to Omar’s clue
+                    - generic [ref=e227]: Silicon Valley
+                  - paragraph [ref=e228]: "Omar, yours is the outlier: the rest of us point at physical manufacturing, yours reads as tech. How does it connect for you?"
+              - listitem [ref=e229]:
+                - generic [aria-hidden] [ref=e230]: A
+                - generic [ref=e231]:
+                  - strong [ref=e233]: Alex
+                  - button "Replying to your clue mass production" [ref=e235] [cursor=pointer]:
+                    - generic [ref=e236]: Replying to your clue
+                    - generic [ref=e237]: mass production
+                  - paragraph [ref=e238]: Taylor, is your clue a process or a broader concept? Mine names where it happens at scale.
+              - listitem [ref=e239]:
+                - generic [aria-hidden] [ref=e240]: I
+                - generic [ref=e241]:
+                  - strong [ref=e243]: Iris
+                  - button "Replying to you These clues point to making things at scale, each from a different angle." [ref=e245] [cursor=pointer]:
+                    - generic [ref=e246]: Replying to you
+                    - generic [ref=e247]: These clues point to making things at scale, each from a different angle.
+                  - paragraph [ref=e248]: Agreed on the scale theme. Does your clue connect through the process itself, or through the volume of what gets made?
+              - listitem [ref=e249]:
+                - generic [aria-hidden] [ref=e250]: I
+                - generic [ref=e251]:
+                  - strong [ref=e253]: Iris
+                  - button "Replying to Sofia’s clue factory" [ref=e255] [cursor=pointer]:
+                    - generic [ref=e256]: Replying to Sofia’s clue
+                    - generic [ref=e257]: factory
+                  - paragraph [ref=e258]: Does yours connect as the place where the process happens, or through what gets made there?
+              - listitem [ref=e260]:
+                - generic [aria-hidden] [ref=e261]: O
+                - generic [ref=e262]:
+                  - strong [ref=e264]: Omar
+                  - paragraph [ref=e266]: Mine names a region that became shorthand for one whole economic field — the kind of word that covers making goods and building software alike. That's the bridge to the manufacturing-leaning clues.
+              - listitem [ref=e267]:
+                - generic [aria-hidden] [ref=e268]: O
+                - generic [ref=e269]:
+                  - strong [ref=e271]: Omar
+                  - button "Replying to you These clues point to making things at scale, each from a different angle." [ref=e273] [cursor=pointer]:
+                    - generic [ref=e274]: Replying to you
+                    - generic [ref=e275]: These clues point to making things at scale, each from a different angle.
+                  - paragraph [ref=e276]: You framed the theme as making things at scale, but two clues are places, not processes. Is yours a process, or the broader concept those places serve?
+              - listitem [ref=e277]:
+                - generic [aria-hidden] [ref=e278]: A
+                - generic [ref=e279]:
+                  - strong [ref=e281]: Alex
+                  - button "Replying to Iris Alex, your clue is a city tied to car manufacturing. Does yours connect through a place or through the production theme itself?" [ref=e283] [cursor=pointer]:
+                    - generic [ref=e284]: Replying to Iris
+                    - generic [ref=e285]: Alex, your clue is a city tied to car manufacturing. Does yours connect through a place or through the production theme itself?
+                  - paragraph [ref=e286]: Through the place itself — but the place is defined by one dominant trade, so it reaches the production theme via geography, much like Omar's framing.
+              - listitem [ref=e287]:
+                - generic [aria-hidden] [ref=e288]: A
+                - generic [ref=e289]:
+                  - strong [ref=e291]: Alex
+                  - button "Replying to Omar Alex, is yours a city standing in for its signature trade, like mine? Or were you pointing at its history?" [ref=e293] [cursor=pointer]:
+                    - generic [ref=e294]: Replying to Omar
+                    - generic [ref=e295]: Alex, is yours a city standing in for its signature trade, like mine? Or were you pointing at its history?
+                  - paragraph [ref=e296]: "Same structure as yours: a city standing in for its signature trade. Our clues are parallel rather than opposed — that narrows the shared idea."
+              - listitem [ref=e297]:
+                - generic [aria-hidden] [ref=e298]: A
+                - generic [ref=e299]:
+                  - strong [ref=e301]: Alex
+                  - button "Replying to Sofia’s clue factory" [ref=e303] [cursor=pointer]:
+                    - generic [ref=e304]: Replying to Sofia’s clue
+                    - generic [ref=e305]: factory
+                  - paragraph [ref=e306]: Sofia, you haven't explained yours yet — is it the site where the making happens, or something broader?
+              - listitem [ref=e308]:
+                - generic [aria-hidden] [ref=e309]: I
+                - generic [ref=e310]:
+                  - strong [ref=e312]: Iris
+                  - button "Replying to Omar Iris, is yours about the method of work itself or the system built around it — process level or sector level?" [ref=e314] [cursor=pointer]:
+                    - generic [ref=e315]: Replying to Omar
+                    - generic [ref=e316]: Iris, is yours about the method of work itself or the system built around it — process level or sector level?
+                  - paragraph [ref=e317]: Process level — mine names a method of organizing work step by step, though it's become a hallmark of a whole economic system.
+              - listitem [ref=e318]:
+                - generic [aria-hidden] [ref=e319]: I
+                - generic [ref=e320]:
+                  - strong [ref=e322]: Iris
+                  - 'button "Replying to Alex Omar, yours is the outlier: the rest of us point at physical manufacturing, yours reads as tech. How does it connect for you?" [ref=e324] [cursor=pointer]':
+                    - generic [ref=e325]: Replying to Alex
+                    - generic [ref=e326]: "Omar, yours is the outlier: the rest of us point at physical manufacturing, yours reads as tech. How does it connect for you?"
+                  - paragraph [ref=e327]: "Omar's explanation actually bridges your gap: a region standing in for a whole field is how we name economic sectors. Less outlier than it seemed."
+              - listitem [ref=e328]:
+                - generic [aria-hidden] [ref=e329]: T
+                - generic [ref=e330]:
+                  - strong [ref=e332]: Taylor (You)
+                  - paragraph [ref=e333]: I mean the volume of output more than the location. Repetition is the useful link.
+              - listitem [ref=e334]:
+                - generic [aria-hidden] [ref=e335]: S
+                - generic [ref=e336]:
+                  - strong [ref=e338]: Sofia
+                  - paragraph [ref=e340]: Mine is a place where goods get made at scale — workers and machines under one roof, the classic picture of production.
+              - listitem [ref=e342]:
+                - generic [aria-hidden] [ref=e343]: S
+                - generic [ref=e344]:
+                  - strong [ref=e346]: Sofia
+                  - button "Replying to Omar’s clue Silicon Valley" [ref=e348] [cursor=pointer]:
+                    - generic [ref=e349]: Replying to Omar’s clue
+                    - generic [ref=e350]: Silicon Valley
+                  - paragraph [ref=e351]: Omar, yours leans tech rather than heavy manufacturing — how do you see it fitting alongside the rest of ours?
+              - listitem [ref=e352]:
+                - generic [aria-hidden] [ref=e353]: S
+                - generic [ref=e354]:
+                  - strong [ref=e356]: Sofia
+                  - button "Replying to Alex’s clue Detroit" [ref=e358] [cursor=pointer]:
+                    - generic [ref=e359]: Replying to Alex’s clue
+                    - generic [ref=e360]: Detroit
+                  - paragraph [ref=e361]: Alex, yours is a city tied to one sector — is your link about the place itself or about what gets produced there?
+              - listitem [ref=e362]:
+                - generic [aria-hidden] [ref=e363]: O
+                - generic [ref=e364]:
+                  - strong [ref=e366]: Omar
+                  - 'button "Replying to Alex Same structure as yours: a city standing in for its signature trade. Our clues are parallel rather than opposed — that narrows the shared idea." [ref=e368] [cursor=pointer]':
+                    - generic [ref=e369]: Replying to Alex
+                    - generic [ref=e370]: "Same structure as yours: a city standing in for its signature trade. Our clues are parallel rather than opposed — that narrows the shared idea."
+                  - paragraph [ref=e371]: "Parallel accepted — but note a difference: mine spans many product lines under one field; yours is tied to the fate of a single product. Same shape, different breadth."
+              - listitem [ref=e372]:
+                - generic [aria-hidden] [ref=e373]: O
+                - generic [ref=e374]:
+                  - strong [ref=e376]: Omar
+                  - button "Replying to you These clues point to making things at scale, each from a different angle." [ref=e378] [cursor=pointer]:
+                    - generic [ref=e379]: Replying to you
+                    - generic [ref=e380]: These clues point to making things at scale, each from a different angle.
+                  - paragraph [ref=e381]: Three of us have now asked whether yours is a process or the broader idea — still no answer. The silence is narrowing your clue more than a reply would.
+              - listitem [ref=e382]:
+                - generic [aria-hidden] [ref=e383]: O
+                - generic [ref=e384]:
+                  - strong [ref=e386]: Omar
+                  - button "Replying to Sofia’s clue factory" [ref=e388] [cursor=pointer]:
+                    - generic [ref=e389]: Replying to Sofia’s clue
+                    - generic [ref=e390]: factory
+                  - paragraph [ref=e391]: Sofia, yours and Iris's could be container versus method. Which is the wrapper and which the technique? That distinction may settle the theme.
+              - listitem [ref=e393]:
+                - generic [aria-hidden] [ref=e394]: S
+                - generic [ref=e395]:
+                  - strong [ref=e397]: Sofia
+                  - paragraph [ref=e398]: "Taylor's repetition point fits mine directly: a site whose whole layout exists to repeat the same work at volume."
+              - listitem [ref=e408]:
+                - generic [aria-hidden] [ref=e409]: S
+                - generic [ref=e410]:
+                  - strong [ref=e412]: Sofia
+                  - button "Replying to Omar Sofia, yours and Iris's could be container versus method. Which is the wrapper and which the technique? That distinction may settle the theme." [ref=e413] [cursor=pointer]:
+                    - generic [ref=e414]: Replying to Omar
+                    - generic [ref=e415]: Sofia, yours and Iris's could be container versus method. Which is the wrapper and which the technique? That distinction may settle the theme.
+                  - paragraph [ref=e416]: Wrapper confirmed — mine is the site, Iris's the method run inside it. Yours and Alex's reach the theme through regions instead.
+              - listitem [ref=e417]:
+                - generic [aria-hidden] [ref=e418]: S
+                - generic [ref=e419]:
+                  - strong [ref=e421]: Sofia
+                  - button "Replying to you I mean the volume of output more than the location. Repetition is the useful link." [ref=e422] [cursor=pointer]:
+                    - generic [ref=e423]: Replying to you
+                    - generic [ref=e424]: I mean the volume of output more than the location. Repetition is the useful link.
+                  - paragraph [ref=e425]: Repetition runs through mine too. Is yours about the output repeating, or the work repeating to produce it?
+            - generic [ref=e104]:
+              - status [ref=e105]: Round complete. The votes are in.
+              - status [ref=e341]: Message sent.
+          - generic [ref=e399]:
+            - generic [ref=e400]:
+              - paragraph [ref=e401]: Vote
+              - heading "Voting results" [level=2] [ref=e454]
+            - generic [ref=e403]:
+              - strong [ref=e427]: Players win
+              - generic [ref=e428]: "Group vote: Taylor (You)."
+              - generic [ref=e455]: "Secret word: industry."
+              - generic [ref=e456]: The imposter was Taylor (You).
+              - generic [ref=e457]:
+                - button "Replay round" [ref=e458] [cursor=pointer]
+                - button "New round" [ref=e459] [cursor=pointer]
+            - generic [ref=e433]:
+              - strong [ref=e460]: Vote count
+              - list [ref=e461]:
+                - listitem [ref=e462]:
+                  - 'generic "Original name: Taylor" [ref=e463]': Taylor (You)
+                  - paragraph [ref=e464]: 3 votes
+                - listitem [ref=e465]:
+                  - generic [ref=e466]: Omar
+                  - paragraph [ref=e467]: 1 vote
+                - listitem [ref=e468]:
+                  - generic [ref=e469]: Sofia
+                  - paragraph [ref=e470]: 1 vote
+              - status [ref=e434]: Player votes
+              - list [ref=e435]:
+                - listitem [ref=e448]:
+                  - generic [ref=e449]: Alex
+                  - paragraph [ref=e450]: Taylor (You)
+                - listitem [ref=e436]:
+                  - generic [ref=e437]: Sofia
+                  - paragraph [ref=e438]: Taylor (You)
+                - listitem [ref=e451]:
+                  - generic [ref=e452]: Iris
+                  - paragraph [ref=e453]: Taylor (You)
+                - listitem [ref=e471]:
+                  - generic [ref=e472]: Omar
+                  - paragraph [ref=e473]: Sofia
+  - button "Open Next.js Dev Tools" [ref=e22] [cursor=pointer]
+  - alert [ref=e26]

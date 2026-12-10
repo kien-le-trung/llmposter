@@ -40,6 +40,17 @@ async def get_round(round_id: str) -> schemas.RoundResponse:
         raise _http_error(exc) from exc
 
 
+@router.get("/{round_id}/replay", response_model=schemas.RoundReplayResponse)
+async def get_round_replay(
+    round_id: str,
+    db: Session = Depends(get_db),
+) -> schemas.RoundReplayResponse:
+    try:
+        return await engine.get_round_replay(round_id, db)
+    except engine.GameError as exc:
+        raise _http_error(exc) from exc
+
+
 @router.post("/{round_id}/clue", response_model=schemas.RoundResponse)
 async def submit_clue(
     round_id: str,

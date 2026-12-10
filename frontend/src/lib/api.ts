@@ -93,6 +93,28 @@ export type VoteResult = {
   round_winner: "players" | "imposter";
 };
 
+export type ReplayThought = {
+  agent_id: string;
+  agent_name: string;
+  role: "regular" | "imposter";
+  memory_version: number;
+  processed_through: number;
+  created_at: string;
+  suspicions: {
+    player_id: string;
+    player_name: string;
+    text: string;
+    evidence: number[];
+  }[];
+};
+
+export type RoundReplay = {
+  round_id: string;
+  agents: { player_id: string; player_name: string; role: "regular" | "imposter" }[];
+  messages: Discussion["messages"];
+  thoughts: ReplayThought[];
+};
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${getApiBaseUrl()}${path}`, {
     ...init,
@@ -120,6 +142,10 @@ export function createRound(humanName: string) {
 
 export function getRound(roundId: string) {
   return request<Round>(`/rounds/${roundId}`);
+}
+
+export function getRoundReplay(roundId: string) {
+  return request<RoundReplay>(`/rounds/${roundId}/replay`);
 }
 
 export function submitRoundClue(roundId: string, clue: string) {

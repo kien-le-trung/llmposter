@@ -1,0 +1,106 @@
+- generic [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e27]:
+      - dialog "Quick word feedback" [ref=e112]:
+        - heading "Quick word feedback" [level=2] [ref=e113]
+        - paragraph [ref=e114]:
+          - text: "Topic:"
+          - strong [ref=e115]: Business and work
+        - paragraph [ref=e116]: Was this topic useful for the round?
+        - generic [ref=e117]:
+          - button "Yes" [active] [ref=e118] [cursor=pointer]
+          - button "No" [ref=e119] [cursor=pointer]
+      - generic [ref=e28]:
+        - heading "llmposter" [level=1] [ref=e29]
+        - button "New Round" [ref=e30] [cursor=pointer]
+      - generic [ref=e31]:
+        - complementary [ref=e32]:
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: At the table
+            - heading "Players" [level=2] [ref=e35]
+          - list [ref=e36]:
+            - listitem [ref=e37]:
+              - generic [aria-hidden] [ref=e38]: I
+              - generic [ref=e39]:
+                - strong [ref=e40]: Iris
+                - text: AI player
+            - listitem [ref=e41]:
+              - generic [aria-hidden] [ref=e42]: S
+              - generic [ref=e43]:
+                - strong [ref=e44]: Sofia
+                - text: AI player
+            - listitem [ref=e45]:
+              - generic [aria-hidden] [ref=e46]: O
+              - generic [ref=e47]:
+                - strong [ref=e48]: Omar
+                - text: AI player
+            - listitem [ref=e49]:
+              - generic [aria-hidden] [ref=e50]: A
+              - generic [ref=e51]:
+                - strong [ref=e52]: Alex
+                - text: AI player
+            - listitem [ref=e53]:
+              - generic [aria-hidden] [ref=e54]: T
+              - generic [ref=e55]:
+                - strong [ref=e56]: Taylor (You)
+                - text: Player
+        - region "Find the imposter" [ref=e57]:
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: Round 3b00d8b7
+            - heading "Find the imposter" [level=2] [ref=e60]
+          - generic [ref=e61]:
+            - generic [ref=e62]: Public topic
+            - strong [ref=e63]: Business and work
+            - generic [ref=e64]: You are the imposter
+          - region "Conversation" [ref=e65]:
+            - generic [ref=e66]:
+              - heading "Conversation" [level=2] [ref=e67]
+              - timer [ref=e120]: 120s remaining
+            - list "Clues and discussion" [ref=e68]:
+              - listitem [ref=e80]:
+                - generic [aria-hidden] [ref=e81]: I
+                - generic [ref=e82]:
+                  - generic [ref=e83]:
+                    - strong [ref=e84]: Iris
+                    - button "Reply to Iris’s clue" [ref=e121] [cursor=pointer]: Reply
+                  - paragraph [ref=e85]: assembly line
+              - listitem [ref=e86]:
+                - generic [aria-hidden] [ref=e87]: S
+                - generic [ref=e88]:
+                  - generic [ref=e89]:
+                    - strong [ref=e90]: Sofia
+                    - button "Reply to Sofia’s clue" [ref=e122] [cursor=pointer]: Reply
+                  - paragraph [ref=e91]: factory
+              - listitem [ref=e92]:
+                - generic [aria-hidden] [ref=e93]: O
+                - generic [ref=e94]:
+                  - generic [ref=e95]:
+                    - strong [ref=e96]: Omar
+                    - button "Reply to Omar’s clue" [ref=e123] [cursor=pointer]: Reply
+                  - paragraph [ref=e97]: Silicon Valley
+              - listitem [ref=e98]:
+                - generic [aria-hidden] [ref=e99]: A
+                - generic [ref=e100]:
+                  - generic [ref=e101]:
+                    - strong [ref=e102]: Alex
+                    - button "Reply to Alex’s clue" [ref=e124] [cursor=pointer]: Reply
+                  - paragraph [ref=e103]: Detroit
+              - listitem [ref=e125]:
+                - generic [aria-hidden] [ref=e126]: T
+                - generic [ref=e127]:
+                  - strong [ref=e129]: Taylor (You)
+                  - paragraph [ref=e130]: mass production
+            - generic [ref=e104]:
+              - status [ref=e105]: Talk it out. Who is bluffing?
+              - generic [ref=e131]:
+                - generic [ref=e132]:
+                  - generic [ref=e133]: Your comment
+                  - textbox "Your comment" [ref=e134]:
+                    - /placeholder: Ask a question or share a suspicion...
+                - generic [ref=e135]:
+                  - generic [ref=e136]: 0/500
+                  - generic [ref=e137]:
+                    - button "Dictate" [ref=e138] [cursor=pointer]
+                    - button "Send" [disabled] [ref=e139]
+  - button "Open Next.js Dev Tools" [ref=e22] [cursor=pointer]
+  - alert [ref=e26]

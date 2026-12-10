@@ -1,0 +1,56 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e27]:
+      - generic [ref=e28]:
+        - heading "llmposter" [level=1] [ref=e29]
+        - button "New Round" [ref=e30] [cursor=pointer]
+      - generic [ref=e31]:
+        - complementary [ref=e32]:
+          - generic [ref=e33]:
+            - paragraph [ref=e34]: At the table
+            - heading "Players" [level=2] [ref=e35]
+          - list [ref=e36]:
+            - listitem [ref=e37]:
+              - generic [aria-hidden] [ref=e38]: I
+              - generic [ref=e39]:
+                - strong [ref=e40]: Iris
+                - text: AI player
+            - listitem [ref=e41]:
+              - generic [aria-hidden] [ref=e42]: S
+              - generic [ref=e43]:
+                - strong [ref=e44]: Sofia
+                - text: AI player
+            - listitem [ref=e45]:
+              - generic [aria-hidden] [ref=e46]: O
+              - generic [ref=e47]:
+                - strong [ref=e48]: Omar
+                - text: AI player
+            - listitem [ref=e49]:
+              - generic [aria-hidden] [ref=e50]: A
+              - generic [ref=e51]:
+                - strong [ref=e52]: Alex
+                - text: AI player
+            - listitem [ref=e53]:
+              - generic [aria-hidden] [ref=e54]: T
+              - generic [ref=e55]:
+                - strong [ref=e56]: Taylor (You)
+                - text: Player
+        - region "Find the imposter" [ref=e57]:
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: Round 3b00d8b7
+            - heading "Find the imposter" [level=2] [ref=e60]
+          - generic [ref=e61]:
+            - generic [ref=e62]: Public topic
+            - strong [ref=e63]: Business and work
+            - generic [ref=e64]: You are the imposter
+          - region "Conversation" [ref=e65]:
+            - heading "Conversation" [level=2] [ref=e67]
+            - list "Clues and discussion" [ref=e68]:
+              - listitem [ref=e69]:
+                - generic [aria-hidden] [ref=e70]: I
+                - generic [ref=e71]:
+                  - strong [ref=e73]: Iris
+                  - status [ref=e74]:
+                    - generic [ref=e79]: Waiting for Iris's clue
+  - button "Open Next.js Dev Tools" [ref=e22] [cursor=pointer]
+  - alert [ref=e26]

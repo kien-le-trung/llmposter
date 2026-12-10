@@ -10,7 +10,7 @@ from weakref import WeakKeyDictionary
 from pydantic import BaseModel, Field, PrivateAttr
 
 from app.services import latency
-from app.db.models import DiscussionMessageModel
+from app.db.models import DebateThoughtModel, DiscussionMessageModel
 from app.db.session import SessionLocal
 from app.services.agents.inference import InferenceClient
 from app.services.agents import debate_episodes
@@ -261,6 +261,46 @@ def publish_comments(state, player_id, comments: list[PublicComment], inference_
         runtime.wake.set()
 
 
+def persist_agent_turn(state, player_id, comments, inference_mode, snapshot, proposed):
+    """Commit an agent's public messages and replay snapshot before advancing memory."""
+    discussion = state.discussion
+    created_at = datetime.now(UTC)
+    messages = [
+        DiscussionMessage(
+            id=str(uuid4()), player_id=player_id, player_name=state.player_names_by_id[player_id],
+            text=comment.text, sequence=sequence, inference_mode=inference_mode, created_at=created_at,
+            recipient_player_id=comment.recipient_player_id, reply_to=comment.reply_to,
+        )
+        for sequence, comment in enumerate(comments, start=len(discussion.messages) + 1)
+    ]
+    with SessionLocal() as db:
+        for message in messages:
+            db.add(DiscussionMessageModel(round_id=state.id, **message.model_dump()))
+        db.add(DebateThoughtModel(
+            round_id=state.id,
+            agent_id=player_id,
+            agent_name=state.player_names_by_id[player_id],
+            memory_version=proposed.version,
+            role="imposter" if player_id == state.imposter_player_id else "regular",
+            processed_through=snapshot.batch_endpoint,
+            suspicions=[entry.model_dump() for entry in proposed.memory.suspicions],
+            created_at=datetime.now(UTC),
+        ))
+        db.commit()
+
+    discussion.messages.extend(messages)
+    for message in messages:
+        latency.emit("message_published", round_id=state.id, phase="discussion",
+                     agent_id=player_id, message_id=message.id, sequence=message.sequence)
+    if messages:
+        discussion.error = None
+        discussion._last_message_at = monotonic()
+        for agent_id, runtime in discussion._agents.items():
+            if agent_id != player_id and runtime.pending_since is None:
+                runtime.pending_since = discussion._last_message_at
+            runtime.wake.set()
+
+
 def next_turn_delay(state, agent_id, runtime, settings, now):
     """Compute a fixed pending deadline; further notifications do not postpone it."""
     cooldown = runtime.last_completed + settings.discussion_cooldown_seconds
@@ -318,9 +358,7 @@ def commit_turn(state, runtime, snapshot: DebateSnapshot, result):
         memory=decision.memory.model_copy(deep=True),
         recent_statements=statements[-RECENT_STATEMENTS:],
     )
-    if comments:
-        with SessionLocal() as db:
-            publish_comments(state, snapshot.agent_id, comments, result["inference_mode"], db)
+    persist_agent_turn(state, snapshot.agent_id, comments, result["inference_mode"], snapshot, proposed)
     runtime.memory = proposed
     if scores := result.get("vote_probabilities"):
         state.discussion._vote_ballots[snapshot.agent_id] = CachedBallot(

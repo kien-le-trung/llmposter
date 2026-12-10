@@ -102,6 +102,21 @@ class DiscussionMessageModel(Base):
     episode: Mapped[dict | None] = mapped_column(JSON(none_as_null=True), nullable=True)
 
 
+class DebateThoughtModel(Base):
+    __tablename__ = "debate_thoughts"
+
+    round_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    agent_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    memory_version: Mapped[int] = mapped_column(Integer, primary_key=True)
+    agent_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    role: Mapped[str] = mapped_column(String(16), nullable=False)
+    processed_through: Mapped[int] = mapped_column(Integer, nullable=False)
+    suspicions: Mapped[list[dict]] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(),
+    )
+
+
 class WordFeedbackModel(Base):
     __tablename__ = "word_feedback"
     __table_args__ = (CheckConstraint("answer IN ('yes', 'no')", name="ck_word_feedback_answer"),)
