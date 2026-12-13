@@ -20,7 +20,7 @@ type TranscriptMessage = {
   sending?: boolean;
 };
 
-const aiMessageIntervalMs = 3000;
+const aiMessageIntervalMs = 5000;
 const emptyDiscussion: Discussion["messages"] = [];
 type PendingComment = {
   key: string;
