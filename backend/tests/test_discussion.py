@@ -169,20 +169,32 @@ def test_silent_turn_persists_suspicions_with_processed_comment_prefix(monkeypat
     with Session(database) as db:
         chat.publish_comment(state, "human", "Your argument changed my mind.", "human", db)
 
-    runtime = chat.AgentRuntime(generation_id="silent-turn")
-    snapshot = capture_snapshot(state, agent, "silent-turn", runtime.memory)
+    runtime = chat.AgentRuntime()
     decision = DebateDecision(
         own_clue_comment=None, replies=[],
         memory=DebateMemory(suspicions=[{"player_id": "human", "text": "May be bluffing", "evidence": [1]}]),
     )
-    assert chat.commit_turn(state, runtime, snapshot, {"decision": decision, "inference_mode": "fake"}) == "silence"
+    candidates = [player for player in state.playing_order if player != agent]
+    first = {player: float(player == "human") for player in candidates}
+    second = {player: float(player == candidates[-1]) for player in candidates}
+    for version, probabilities in enumerate((first, None, second)):
+        runtime.generation_id = f"silent-turn-{version}"
+        snapshot = capture_snapshot(state, agent, runtime.generation_id, runtime.memory)
+        result = {"decision": decision, "inference_mode": "fake"}
+        if probabilities is not None:
+            result["vote_probabilities"] = probabilities
+        assert chat.commit_turn(state, runtime, snapshot, result) == "silence"
     with Session(database) as db:
-        thought = db.scalar(select(DebateThoughtModel))
+        thoughts = db.scalars(select(DebateThoughtModel).order_by(DebateThoughtModel.memory_version)).all()
+        assert [(row.memory_version, row.probabilities) for row in thoughts] == [
+            (1, first), (2, None), (3, second),
+        ]
+        thought = thoughts[0]
         assert thought.agent_id == agent
         assert thought.role == "imposter"
         assert thought.processed_through == 1
         assert thought.suspicions == [{"player_id": "human", "text": "May be bluffing", "evidence": [1]}]
-    assert runtime.memory.version == 1
+    assert runtime.memory.version == 3
 
 
 def test_open_only_after_final_clue_and_deadline_does_not_reset():

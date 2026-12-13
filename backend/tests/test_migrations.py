@@ -30,7 +30,7 @@ def config_for(connection):
 
 @pytest.mark.parametrize("existing", [
     "empty", "baseline", "current", "0003_word_feedback", "0004_imposter_clue_examples",
-    "0005_non_imposter_clue_examples", "0006_discussion_replies",
+    "0005_non_imposter_clue_examples", "0006_discussion_replies", "0008_debate_thoughts",
 ])
 def test_upgrade_preserves_data_and_matches_models(existing):
     engine = create_engine("sqlite:///:memory:")
@@ -62,13 +62,23 @@ def test_upgrade_preserves_data_and_matches_models(existing):
         config = config_for(connection)
         if existing.startswith("000"):
             command.upgrade(config, existing)
+        if existing == "0008_debate_thoughts":
+            connection.execute(text("""
+                INSERT INTO debate_thoughts
+                (round_id, agent_id, memory_version, agent_name, role, processed_through, suspicions)
+                VALUES ('old-round', 'agent_a', 1, 'Alex', 'regular', 0, '[]')
+            """))
         command.upgrade(config, "head")
         command.upgrade(config, "head")
         assert (
             connection.scalar(text("SELECT version_num FROM alembic_version"))
-            == "0008_debate_thoughts"
+            == "0009_debate_probabilities"
         )
         assert compare_metadata(MigrationContext.configure(connection), Base.metadata) == []
+        if existing == "0008_debate_thoughts":
+            assert connection.execute(text(
+                "SELECT agent_name, probabilities FROM debate_thoughts WHERE round_id = 'old-round'"
+            )).one() == ("Alex", None)
         if existing != "empty":
             assert connection.scalar(select(ClueModel.clue)) == "preserved"
         if existing not in ("empty", "baseline"):

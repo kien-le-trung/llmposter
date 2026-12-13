@@ -112,6 +112,7 @@ class DebateThoughtModel(Base):
     role: Mapped[str] = mapped_column(String(16), nullable=False)
     processed_through: Mapped[int] = mapped_column(Integer, nullable=False)
     suspicions: Mapped[list[dict]] = mapped_column(JSON, nullable=False)
+    probabilities: Mapped[dict[str, float] | None] = mapped_column(JSON(none_as_null=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now(),
     )

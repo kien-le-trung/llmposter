@@ -14,7 +14,6 @@ PROBABILITY_INSTRUCTIONS = (
     "per other player, excluding yourself. The scores must sum to 1. "
     "If you are a regular player, score the likelihood each other player is the imposter. "
     "If you are the imposter, score the plausibility of voting for each alternative suspect. "
-    "Your highest score will be your vote. "
 )
 Probability = Annotated[float, Field(strict=True, ge=0, le=1, allow_inf_nan=False)]
 

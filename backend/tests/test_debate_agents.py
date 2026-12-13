@@ -102,12 +102,15 @@ def test_snapshot_is_detached_bounded_and_player_specific():
 
 
 @pytest.mark.parametrize("native", [False, True])
-def test_debate_commits_silent_ballot_and_publishes_comment_with_invalid_ballot(monkeypatch, native):
+@pytest.mark.parametrize("probability_vote", [False, True])
+def test_debate_commits_silent_ballot_and_publishes_comment_with_invalid_ballot(
+    monkeypatch, native, probability_vote,
+):
     async def run():
         state = make_state()
         agent = list_static_agent_configs()[0]
         runtime = chat.AgentRuntime(generation_id="first")
-        settings = Settings(_env_file=None, vote_probabilities_enabled=True,
+        settings = Settings(_env_file=None, vote_probabilities_enabled=probability_vote,
                             openrouter_strict_gameplay_schema_enabled=native)
         monkeypatch.setenv("OPENROUTER_API_KEY", "fixture")
         eligible = set(state.playing_order) - {agent.id}
@@ -123,6 +126,7 @@ def test_debate_commits_silent_ballot_and_publishes_comment_with_invalid_ballot(
                       json.JSONDecoder().raw_decode(prompt.rsplit("JSON schema:\n", 1)[1])[0])
             assert set(schema["$defs"]["PlayerProbabilities"]["required"]) == eligible
             assert "Include scores even when you stay silent" in prompt
+            assert ("Your highest score will be your vote" in prompt) == probability_vote
             attempts += 1
             data = {"own_clue_comment": None if attempts == 1 else "That explanation fits.", "replies": [],
                     "memory": {"summary": "updated"},
@@ -133,14 +137,14 @@ def test_debate_commits_silent_ballot_and_publishes_comment_with_invalid_ballot(
             client = InferenceClient(settings, http_client=transport)
             publish(state, "The clue describes an orbit.")
             first = graph.capture_snapshot(state, agent.id, "first", runtime.memory)
-            result = await graph.run_turn(first, agent, client)
+            result = await graph.run_turn(first, agent, client, include_probabilities=not probability_vote)
             assert chat.commit_turn(state, runtime, first, result) == "silence"
             cached = state.discussion._vote_ballots[agent.id]
             assert cached.scores == valid and cached.processed_through == 1
             runtime.generation_id = "second"
             publish(state, "That is what I meant.")
             second = graph.capture_snapshot(state, agent.id, "second", runtime.memory)
-            result = await graph.run_turn(second, agent, client)
+            result = await graph.run_turn(second, agent, client, include_probabilities=not probability_vote)
             assert "vote_probabilities" not in result
             assert chat.commit_turn(state, runtime, second, result) == "published"
             assert runtime.memory.processed_through == 2 and state.discussion._vote_ballots[agent.id] is cached
@@ -443,7 +447,8 @@ def test_concurrency_is_shared_across_rounds_and_deadline_cancels_waiters(monkey
         cancelled = asyncio.Event()
         calls = []
 
-        async def controlled(snapshot, agent, client):
+        async def controlled(snapshot, agent, client, *, include_probabilities):
+            assert include_probabilities
             calls.append(snapshot.round_id)
             started.set()
             try:
@@ -480,7 +485,7 @@ def test_failure_retries_and_silence_timer_reconsiders(monkeypatch, caplog):
         calls = []
         done = asyncio.Event()
 
-        async def controlled(snapshot, agent, client):
+        async def controlled(snapshot, agent, client, *, include_probabilities):
             calls.append(snapshot)
             if len(calls) == 1:
                 raise InferenceServiceError("private provider error")
@@ -535,7 +540,7 @@ def test_episode_queue_runs_after_publication_and_drops_overflow(monkeypatch):
         started = asyncio.Event()
         calls = []
 
-        async def controlled(snapshot, agent, client):
+        async def controlled(snapshot, agent, client, *, include_probabilities):
             return turn_result("My clue suggests a path.")
 
         async def wait_in_background(queue, token, sessions, live_capacity):
@@ -593,7 +598,7 @@ def test_arrivals_during_inference_are_coalesced_without_skipping(monkeypatch):
         release_first = asyncio.Event()
         release_second = asyncio.Event()
 
-        async def controlled(snapshot, agent, client):
+        async def controlled(snapshot, agent, client, *, include_probabilities):
             snapshots.append(snapshot)
             if len(snapshots) == 1:
                 first_started.set()

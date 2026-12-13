@@ -59,12 +59,25 @@ const replay = {
     {
       agent_id: "agent_a", agent_name: "Alex", role: "regular", memory_version: 1,
       processed_through: 1, created_at: "2026-12-09T12:00:02Z",
+      probabilities: { human: 0.75, agent_b: 0.25 },
       suspicions: [{ player_id: "human", player_name: "You", text: "The argument sounds rehearsed.", evidence: [1] }],
     },
     {
       agent_id: "agent_a", agent_name: "Alex", role: "regular", memory_version: 2,
       processed_through: 2, created_at: "2026-12-09T12:00:03Z",
+      probabilities: { human: 0, agent_b: 1 },
       suspicions: [{ player_id: "agent_b", player_name: "Morgan", text: "Morgan's reply avoided the detail.", evidence: [2] }],
+    },
+    {
+      agent_id: "agent_b", agent_name: "Morgan", role: "imposter", memory_version: 1,
+      processed_through: 2, created_at: "2026-12-09T12:00:04Z",
+      probabilities: { human: 0.4, agent_a: 0.6 },
+      suspicions: [{ player_id: "agent_a", player_name: "Alex", text: "Alex left too much unstated.", evidence: [1, 2] }],
+    },
+    {
+      agent_id: "agent_a", agent_name: "Alex", role: "regular", memory_version: 3,
+      processed_through: 2, created_at: "2026-12-09T12:00:05Z",
+      probabilities: null, suspicions: [],
     },
   ],
 };
@@ -95,11 +108,37 @@ test("completed round can replay suspicion changes, evidence, results, and new r
 
   await page.getByRole("button", { name: "Replay round" }).click();
   await expect(page.getByRole("heading", { name: "How suspicions shifted" })).toBeVisible();
+  const alexChart = page.getByRole("region", { name: "Alex", exact: true });
+  const morganChart = page.getByRole("region", { name: "Morgan", exact: true });
+  await expect(alexChart.getByText("75%", { exact: true })).toBeVisible();
+  await expect(alexChart.getByText("25%", { exact: true })).toBeVisible();
+  await expect(morganChart.getByText("Awaiting first update")).toBeVisible();
   await expect(page.getByText("The argument sounds rehearsed.")).toBeVisible();
+  const reviewedComment = page.locator(".replay-comments").getByText(round.discussion.messages[0].text);
+  const transcriptComment = page.locator("#replay-message-2");
+  await expect(reviewedComment).toBeHidden();
+  await expect(transcriptComment).toBeHidden();
+  await page.getByText("Comments reviewed (1)", { exact: true }).click();
+  await expect(reviewedComment).toBeVisible();
+  await page.getByText("Comments reviewed (1)", { exact: true }).click();
   await page.getByRole("button", { name: "Next update" }).click();
+  await expect(alexChart.getByText("100%", { exact: true })).toBeVisible();
+  await expect(alexChart.getByText("0%", { exact: true })).toBeVisible();
   await expect(page.getByText("Morgan's reply avoided the detail.")).toBeVisible();
   await page.getByRole("link", { name: "Comment 2" }).click();
   await expect(page).toHaveURL(/#replay-message-2$/);
+  await expect(transcriptComment).toBeVisible();
+  await page.getByText("Debate transcript (2)", { exact: true }).click();
+  await expect(transcriptComment).toBeHidden();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(morganChart.getByText("60%", { exact: true })).toBeVisible();
+  await expect(alexChart.getByText("Last update")).toBeVisible();
+  await page.getByRole("slider", { name: "Replay timeline" }).press("End");
+  await expect(alexChart.getByText("No probabilities recorded for this update.")).toBeVisible();
+  await expect(morganChart.getByText("60%", { exact: true })).toBeVisible();
+  await page.getByRole("slider", { name: "Replay timeline" }).press("Home");
+  await expect(morganChart.getByText("Awaiting first update")).toBeVisible();
+  await expect(alexChart.getByText("You", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Back to results" }).click();
   await expect(page.getByText("Players win")).toBeVisible();

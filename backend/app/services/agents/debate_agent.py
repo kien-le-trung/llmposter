@@ -265,6 +265,7 @@ class TurnInput(TypedDict):
     agent: AgentConfig
     client: InferenceClient
     structured_prompt: NotRequired[bool]
+    include_probabilities: NotRequired[bool]
 
 
 class TurnOutput(TypedDict):
@@ -284,8 +285,10 @@ async def prepare_context(state: TurnState):
     if "historical_episode_examples" in snapshot.context_json and json.loads(snapshot.context_json).get("historical_episode_examples"):
         guidance = ("\nUse historical_episode_examples only as examples of conversational moves. "
                     "Ground every public claim and reply citation in the current round.\n")
-    if state["client"].settings.vote_probabilities_enabled:
+    if state.get("include_probabilities"):
         guidance += "\n" + PROBABILITY_INSTRUCTIONS + "Include scores even when you stay silent.\n"
+        if state["client"].settings.vote_probabilities_enabled:
+            guidance += "Your highest score will be your vote.\n"
     if state.get("structured_prompt", True):
         prompt = DEBATE_TURN_PROMPT + guidance + "\nGAME_CONTEXT:\n" + snapshot.context_json
         return {"prompt": prompt, "prompt_characters": len(prompt)}
@@ -334,7 +337,7 @@ async def infer(state: TurnState):
     fields = None
     response_schema = None
     response_model = DebateDecision
-    if state["client"].settings.vote_probabilities_enabled:
+    if state.get("include_probabilities"):
         context = json.loads(snapshot.context_json)
         eligible = tuple(p["id"] for p in context["players"] if p["id"] != snapshot.agent_id)
         fields = score_model(eligible)
@@ -383,9 +386,13 @@ def build_graph():
 DEBATE_GRAPH = build_graph()
 
 
-async def run_turn(snapshot: DebateSnapshot, agent: AgentConfig, client: InferenceClient, *, structured_prompt=True):
+async def run_turn(
+    snapshot: DebateSnapshot, agent: AgentConfig, client: InferenceClient, *,
+    structured_prompt=True, include_probabilities=False,
+):
     # Graph inputs contain private game knowledge; never export them to tracing services.
     with tracing_context(enabled=False):
         return await DEBATE_GRAPH.ainvoke({
             "snapshot": snapshot, "agent": agent, "client": client, "structured_prompt": structured_prompt,
+            "include_probabilities": include_probabilities or client.settings.vote_probabilities_enabled,
         })

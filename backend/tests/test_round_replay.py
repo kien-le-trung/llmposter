@@ -38,6 +38,8 @@ def test_completed_round_replay_returns_thoughts_and_evidence(monkeypatch):
     ROUNDS[state.id] = state
     database = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
     Base.metadata.create_all(database, tables=[DiscussionMessageModel.__table__, DebateThoughtModel.__table__])
+    scores = {player: float(player == "human")
+              for player in state.playing_order if player != state.imposter_player_id}
     with Session(database) as db:
         db.add(DiscussionMessageModel(
             id="comment-1", round_id=state.id, player_id="human", player_name="You",
@@ -48,6 +50,7 @@ def test_completed_round_replay_returns_thoughts_and_evidence(monkeypatch):
             round_id=state.id, agent_id=state.imposter_player_id, agent_name=state.player_names_by_id[state.imposter_player_id],
             role="imposter", memory_version=1, processed_through=1,
             suspicions=[{"player_id": "human", "text": "Their argument was too polished", "evidence": [1]}],
+            probabilities=scores,
         ))
         db.commit()
 
@@ -65,6 +68,7 @@ def test_completed_round_replay_returns_thoughts_and_evidence(monkeypatch):
     assert replay["agents"][0]["role"] == "imposter"
     assert replay["messages"][0]["sequence"] == 1
     assert replay["thoughts"][0]["processed_through"] == 1
+    assert replay["thoughts"][0]["probabilities"] == scores
     assert replay["thoughts"][0]["suspicions"][0] == {
         "player_id": "human", "player_name": "You",
         "text": "Their argument was too polished", "evidence": [1],

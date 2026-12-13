@@ -163,6 +163,10 @@ def test_cancelled_waiter_does_not_leak_capacity(events):
 def test_discussion_telemetry_keeps_silence_and_expired_turns(events, monkeypatch, mode):
     from datetime import UTC, datetime, timedelta
 
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import Session
+
+    from app.db.models import DebateThoughtModel
     from app.services.agents import discussion as chat
     from app.services.agents.debate_agent import DebateDecision, DebateMemory
     from app.services.game.state import RoundState
@@ -178,10 +182,7 @@ def test_discussion_telemetry_keeps_silence_and_expired_turns(events, monkeypatc
         )
         state.discussion.deadline = datetime.now(UTC) + timedelta(seconds=.06)
 
-        async def enter(self):
-            return self  # Avoid TLS-context startup; this test isolates the scheduler.
-
-        async def decision(*args):
+        async def decision(*args, include_probabilities):
             if mode == "deadline":
                 await asyncio.Event().wait()
             return {"decision": DebateDecision(own_clue_comment=None, replies=[], memory=DebateMemory()),
@@ -194,7 +195,13 @@ def test_discussion_telemetry_keeps_silence_and_expired_turns(events, monkeypatc
         assert state.status == "ready_to_vote"
         await chat.shutdown_tasks()
 
-    asyncio.run(run())
+    database = create_engine("sqlite:///:memory:")
+    try:
+        DebateThoughtModel.__table__.create(database)
+        monkeypatch.setattr(chat, "SessionLocal", lambda: Session(database))
+        asyncio.run(run())
+    finally:
+        database.dispose()
     captured = rows(events)
     turns = [row for row in captured if row["event"] == "discussion_turn"]
     assert len(turns) == 2

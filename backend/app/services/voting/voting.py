@@ -153,7 +153,10 @@ async def _build_agent_votes(state, agents, settings, *, http_client=None):
                     raise ValueError("A probability ballot requires another participant")
                 model = _probability_ballot_model(eligible)
                 validate = _validate_probabilities
-                output_instructions = "Return only the ballot. " + PROBABILITY_INSTRUCTIONS
+                output_instructions = (
+                    "Return only the ballot. " + PROBABILITY_INSTRUCTIONS
+                    + "Your highest score will be your vote. "
+                )
             else:
                 model = DiscussionVote
                 validate = validate_target

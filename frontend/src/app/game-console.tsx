@@ -473,7 +473,8 @@ export function GameConsole() {
       <header className="header game-header">
         <h1><span className="brand-accent">llm</span>poster</h1>
       </header>
-      <RoundReplayView data={replayData} onBack={() => setReplayOpen(false)} onNewRound={resetRound} />
+      <RoundReplayView data={replayData} players={round.playing_order}
+        onBack={() => setReplayOpen(false)} onNewRound={resetRound} />
     </div>;
   }
 
@@ -639,13 +640,17 @@ export function GameConsole() {
   );
 }
 
-function RoundReplayView({ data, onBack, onNewRound }: {
+const replayPercent = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
+
+function RoundReplayView({ data, players, onBack, onNewRound }: {
   data: RoundReplay;
+  players: Round["playing_order"];
   onBack: () => void;
   onNewRound: () => void;
 }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const transcriptRef = useRef<HTMLDetailsElement>(null);
   const thought = data.thoughts[index];
   const priorThought = thought && [...data.thoughts.slice(0, index)].reverse()
     .find((item) => item.agent_id === thought.agent_id);
@@ -653,6 +658,10 @@ function RoundReplayView({ data, onBack, onNewRound }: {
     ? Math.max(...data.thoughts.slice(0, index).map((item) => item.processed_through)) : 0;
   const newMessages = thought ? data.messages.filter((message) =>
     message.sequence > previousThrough && message.sequence <= thought.processed_through) : [];
+  const latestThoughts = new Map<string, RoundReplay["thoughts"][number]>();
+  for (const update of data.thoughts.slice(0, index + 1)) {
+    latestThoughts.set(update.agent_id, update);
+  }
 
   useEffect(() => {
     if (!playing || data.thoughts.length < 2) return;
@@ -692,7 +701,44 @@ function RoundReplayView({ data, onBack, onNewRound }: {
             value={index} onChange={(event) => { setPlaying(false); setIndex(Number(event.target.value)); }} />
         </label>
       </section>
-      {thought && <div className="replay-columns">
+      <section className="replay-dashboard" aria-labelledby="replay-dashboard-title">
+        <h3 id="replay-dashboard-title">Agent suspicions</h3>
+        <p className="replay-muted">Bars show each player’s estimated chance of being the imposter.
+          For the imposter, they show how plausible it would be to accuse each player.</p>
+        <div className="replay-charts">
+          {data.agents.map((agent) => {
+            const latest = latestThoughts.get(agent.player_id);
+            const active = thought?.agent_id === agent.player_id;
+            return <section key={agent.player_id} className="replay-chart" data-active={active}
+              aria-labelledby={`replay-agent-${agent.player_id}`}>
+              <div className="replay-chart-heading">
+                <h4 id={`replay-agent-${agent.player_id}`}>{agent.player_name}</h4>
+                <span className="replay-role">{agent.role === "imposter" ? "Imposter" : "Player"}</span>
+              </div>
+              <p className="replay-chart-status">{latest
+                ? `${active ? "Current update" : "Last update"} · ${latest.processed_through === 0
+                  ? "After clues" : `After comment ${latest.processed_through}`}`
+                : "Awaiting first update"}</p>
+              {latest && (latest.probabilities ? <ul className="replay-bars">
+                {players.map((player) => {
+                  const probability = latest.probabilities?.[player.id];
+                  if (probability === undefined) return null;
+                  return <li key={player.id}>
+                    <span className="replay-bar-label">
+                      <span>{player.name}</span>
+                      <span>{replayPercent.format(probability)}</span>
+                    </span>
+                    <span className="replay-bar-track" aria-hidden="true">
+                      <span style={{ width: `${100 * probability}%` }} />
+                    </span>
+                  </li>;
+                })}
+              </ul> : <p className="replay-muted">No probabilities recorded for this update.</p>)}
+            </section>;
+          })}
+        </div>
+      </section>
+      {thought && <>
         <section className="replay-card" aria-labelledby="suspicion-heading">
           <p className="eyebrow">After comment {thought.processed_through}</p>
           <h3>{thought.agent_name} <span className="replay-role">{thought.role === "imposter" ? "Imposter" : "Player"}</span></h3>
@@ -704,26 +750,29 @@ function RoundReplayView({ data, onBack, onNewRound }: {
               {prior && prior.text !== suspicion.text && <span className="suspicion-change">Updated since this agent’s previous turn</span>}
               {suspicion.evidence.length > 0 && <div className="evidence-links">
                 <span>Evidence</span>{suspicion.evidence.map((sequence) => <a key={sequence}
-                  href={`#replay-message-${sequence}`}>Comment {sequence}</a>)}
+                  href={`#replay-message-${sequence}`}
+                  onClick={() => { if (transcriptRef.current) transcriptRef.current.open = true; }}>
+                  Comment {sequence}
+                </a>)}
               </div>}
             </li>;
           })}</ul> : <p>No suspicions recorded at this point.</p>}
           {priorThought && <p className="replay-prior">Previous update: {priorThought.suspicions.map((item) => item.player_name).join(", ") || "no named suspicions"}</p>}
         </section>
-        <section className="replay-card" aria-labelledby="comments-heading">
-          <h3 id="comments-heading">Comments reviewed</h3>
+        <details className="replay-card replay-disclosure">
+          <summary>Comments reviewed ({newMessages.length})</summary>
           <p className="replay-muted">This agent processed debate through comment {thought.processed_through}.</p>
           {newMessages.length ? <ol className="replay-comments">{newMessages.map((message) => <li key={message.sequence}>
             <strong>{message.player_name}</strong><p>{message.text}</p>
           </li>)}</ol> : <p className="replay-muted">No newly processed comments since the previous update.</p>}
-        </section>
-      </div>}
-      <section className="replay-transcript" aria-labelledby="replay-transcript-heading">
-        <h3 id="replay-transcript-heading">Debate transcript</h3>
+        </details>
+      </>}
+      <details className="replay-transcript replay-disclosure" ref={transcriptRef}>
+        <summary>Debate transcript ({data.messages.length})</summary>
         <ol>{data.messages.map((message) => <li id={`replay-message-${message.sequence}`} key={message.id}>
           <span>Comment {message.sequence}</span><strong>{message.player_name}</strong><p>{message.text}</p>
         </li>)}</ol>
-      </section>
+      </details>
     </>}
   </section>;
 }

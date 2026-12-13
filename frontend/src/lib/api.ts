@@ -100,6 +100,7 @@ export type ReplayThought = {
   memory_version: number;
   processed_through: number;
   created_at: string;
+  probabilities: Record<string, number> | null;
   suspicions: {
     player_id: string;
     player_name: string;

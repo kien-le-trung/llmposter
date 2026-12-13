@@ -516,6 +516,7 @@ async def get_round_replay(round_id: str, db: Session) -> RoundReplayResponse:
         memory_version=row.memory_version,
         processed_through=row.processed_through,
         created_at=row.created_at,
+        probabilities=row.probabilities,
         suspicions=[ReplaySuspectedPlayer(
             player_id=entry["player_id"],
             player_name=names.get(entry["player_id"], entry["player_id"]),

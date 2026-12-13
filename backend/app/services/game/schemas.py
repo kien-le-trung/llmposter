@@ -66,6 +66,7 @@ class ReplayThought(BaseModel):
     processed_through: int
     created_at: datetime
     suspicions: list[ReplaySuspectedPlayer]
+    probabilities: dict[str, float] | None = None
 
 
 class RoundReplayResponse(BaseModel):

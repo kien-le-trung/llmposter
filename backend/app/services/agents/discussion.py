@@ -261,7 +261,7 @@ def publish_comments(state, player_id, comments: list[PublicComment], inference_
         runtime.wake.set()
 
 
-def persist_agent_turn(state, player_id, comments, inference_mode, snapshot, proposed):
+def persist_agent_turn(state, player_id, comments, inference_mode, snapshot, proposed, probabilities):
     """Commit an agent's public messages and replay snapshot before advancing memory."""
     discussion = state.discussion
     created_at = datetime.now(UTC)
@@ -284,6 +284,7 @@ def persist_agent_turn(state, player_id, comments, inference_mode, snapshot, pro
             role="imposter" if player_id == state.imposter_player_id else "regular",
             processed_through=snapshot.batch_endpoint,
             suspicions=[entry.model_dump() for entry in proposed.memory.suspicions],
+            probabilities=probabilities,
             created_at=datetime.now(UTC),
         ))
         db.commit()
@@ -358,9 +359,10 @@ def commit_turn(state, runtime, snapshot: DebateSnapshot, result):
         memory=decision.memory.model_copy(deep=True),
         recent_statements=statements[-RECENT_STATEMENTS:],
     )
-    persist_agent_turn(state, snapshot.agent_id, comments, result["inference_mode"], snapshot, proposed)
+    scores = result.get("vote_probabilities")
+    persist_agent_turn(state, snapshot.agent_id, comments, result["inference_mode"], snapshot, proposed, scores)
     runtime.memory = proposed
-    if scores := result.get("vote_probabilities"):
+    if scores:
         state.discussion._vote_ballots[snapshot.agent_id] = CachedBallot(
             scores.copy(), snapshot.batch_endpoint, result["inference_mode"],
         )
@@ -417,7 +419,7 @@ async def ai_comment_loop(state, agent, settings, *, http_client=None):
                     try:
                         inference_snapshot = debate_episodes.with_examples(snapshot, corpus) if corpus else snapshot
                         with latency.span("discussion_graph"):
-                            result = await run_turn(inference_snapshot, agent, client)
+                            result = await run_turn(inference_snapshot, agent, client, include_probabilities=True)
                     finally:
                         metadata["inference_ms"] = (monotonic() - started) * 1000
                     metadata["prompt_characters"] = result["prompt_characters"]
